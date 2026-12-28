@@ -1,6 +1,6 @@
 /* Navigation, événements, chronomètres, installation. */
 const TABS = [['matieres', 'Matières', 'list'], ['reviser', 'Réviser', 'book'], ['brevet', 'Brevet blanc', 'clock'], ['progres', 'Progrès', 'bars'], ['reglages', 'Réglages', 'gear']];
-const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'reviser', automatismes: 'reviser', intensif: 'reviser', calendrier: 'reviser', methode: 'reviser', oral: 'reviser', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
+const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'reviser', automatismes: 'reviser', intensif: 'reviser', calendrier: 'reviser', methode: 'reviser', oral: 'reviser', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', schema: 'reviser', schemas: 'reviser', semaine: 'progres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
 function aller(h, remplace) { const u = '#/' + h; if (location.hash === u) return rendu(); if (remplace) { history.replaceState(null, '', u); rendu(); } else location.hash = u; }
 /* Ce qui est resté en route : une série de questions (gardée tant que l'app est ouverte) ou une épreuve (gardée sur l'appareil). */
 const LANCE = ['mini', 'flash', 'qcm', 'erreurs', 'evaluation', 'automatismes'];
@@ -16,9 +16,10 @@ A.seriefin = () => { SERIE = null; rendu(true); };
 A.reprex = e => { S.exam[e.dataset.k].pause = 0; save(); aller('epreuve/' + e.dataset.k); };
 function rendu(garde) {
   const [r, ...a] = location.hash.replace(/^#\/?/, '').split('/'), nom = V[r] ? r : 'matieres';
-  if (nom !== 'quiz' && Q && !garde && !Q.termine && Q.it && !LANCE.includes(nom)) { SERIE = Q; if (Q.fin) Q.reste = Math.max(1000, Q.fin - Date.now()); }
-  if (nom !== 'quiz' && Q && !garde) { if (Q.termine || !LANCE.includes(nom)) Q = null; }
-  if (nom !== 'epreuve') taire(); if (R0) couper(); if (nom !== 'reglages') O.raz = O.ann = 0; if (nom !== 'import') O.rmp = 0; if (nom !== 'epreuve' && E && st()?.etat === 'cours' && !st().pause) { st().pause = 1; save(); } if (nom !== 'oral') O.t = null; if (nom !== 'nouveau') O.nv = null;
+  const lance = LANCE.includes(nom) && (nom === 'automatismes' ? !!a[0] : nom !== 'erreurs' || !!a[0] || erreursDues().length > 0); /* ces deux pages ont aussi un simple menu */
+  if (nom !== 'quiz' && Q && !garde && !Q.termine && Q.it && !lance) { SERIE = Q; if (Q.fin) Q.reste = Math.max(1000, Q.fin - Date.now()); }
+  if (nom !== 'quiz' && Q && !garde) { if (Q.termine || !lance) Q = null; }
+  if (nom !== 'epreuve') taire(); if (R0) couper(); if (nom !== 'reglages') O.raz = O.ann = 0; if (nom !== 'import') O.rmp = 0; if (nom !== 'epreuve' && E && st()?.etat === 'cours' && !st().pause) { st().pause = 1; save(); } if (nom !== 'oral') O.t = null; if (nom !== 'nouveau') O.nv = null; if (nom !== 'schema') Z = null;
   const v = V[nom](...a.map(decodeURIComponent)); if (!v) return; /* la vue a redirigé */
   const app = $('#app'), y = scrollY, ouverts = garde ? [...app.querySelectorAll('details')].map(d => d.open) : null;
   app.className = 'c-' + v.c; const tab = v.tab || DE[nom] || nom;

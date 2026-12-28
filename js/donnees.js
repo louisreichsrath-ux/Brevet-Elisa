@@ -1,5 +1,5 @@
 /* Version, fichier d'agenda (.ics) et fichier de transfert des progrès. Aucun envoi : tout se passe sur l'appareil. */
-const APP = { v: '1.5.3', d: '2026-12-29' }; /* à changer à chaque publication, avec VERSION dans sw.js */
+const APP = { v: '2.0', d: '2026-12-29' }; /* à changer à chaque publication, avec VERSION dans sw.js */
 
 /* Agenda : un événement par jour de révision, et un par épreuve blanche. L'identifiant ne change pas d'un fichier à l'autre. */
 const icsTexte = t => String(t).replace(/\\/g, '\\\\').replace(/([;,])/g, '\\$1').replace(/\r?\n/g, '\\n');
@@ -7,7 +7,7 @@ function icsLigne(l) { /* 75 octets au plus par ligne (RFC 5545, 3.1) */
   const out = []; let c = '', n = 0; for (const x of l) { const o = unescape(encodeURIComponent(x)).length; if (n + o > 74) { out.push(c); c = ' '; n = 1; } c += x; n += o; } out.push(c); return out.join('\r\n');
 }
 const epreuveDe = k => { const [b, e] = String(k).split('/'), br = BREVETS.find(x => x.id === b), ep = br?.epreuves.find(x => x.id === e); return ep ? { br, ep } : null; };
-const libelle = p => p.t === 'ch' ? MATIERES[CH[p.id].mat].nom + ' : ' + CH[p.id].nom + (p.r ? ' (reprise)' : '') : p.t === 'auto' ? 'Automatismes de maths' : p.t === 'err' ? 'Mes erreurs à revoir' : 'Brevet blanc, ' + epreuveDe(p.id).ep.titre;
+const libelle = p => p.t === 'ch' ? MATIERES[CH[p.id].mat].nom + ' : ' + CH[p.id].nom + (p.r ? ' (reprise)' : '') : p.t === 'auto' ? 'Automatismes de maths' : p.t === 'err' ? 'Mes erreurs à revoir' : (p.r ? 'Refaire : brevet blanc, ' : 'Brevet blanc, ') + epreuveDe(p.id).ep.titre;
 const aVenir = () => (S.plan?.items || []).filter(p => p.d >= jour() && !planFait(p));
 function agendaIcs(url = '') {
   const js = {}, z = d => d.toISOString().replace(/[-:]|\.\d+/g, ''), now = z(new Date()), ev = [];
@@ -28,7 +28,7 @@ const _f = (o, ok, f) => Object.fromEntries(Object.entries(_o(o)).filter(([k, v]
 function nettoyer(D) {
   D = _o(D); const N = VIDE(), axeOK = k => typeof k === 'string' && /^[a-z]{2}$/.test(k), id = /^\d+-\d+$/;
   N.ver = 2; N.seen = _f(D.seen, (k, v) => _c(k) && _t(v) && v > 0);
-  N.log = _l(D.log).filter(x => x && _t(x.d) && _n(x.s, 0, 1) && (x.c == null || _c(x.c)) && (x.k == null || axeOK(x.k))).slice(-4000).map(x => ({ d: x.d, c: x.c, k: x.k, s: x.s, src: String(x.src ?? '').slice(0, 20), n: _n(x.n, 0, 3) ? x.n : 0 }));
+  N.log = _l(D.log).filter(x => x && _t(x.d) && _n(x.s, 0, 1) && (x.c == null || _c(x.c)) && (x.k == null || axeOK(x.k))).slice(-4000).map(x => ({ d: x.d, c: x.c, k: x.k, s: x.s, src: String(x.src ?? '').slice(0, 20), n: _n(x.n, 0, 3) ? x.n : 0, ...(Number.isInteger(x.i) && x.i >= 0 && x.i < 99 ? { i: x.i } : {}), ...(['s', 'l', 'c'].includes(x.w) ? { w: x.w } : {}) }));
   N.err = _f(D.err, (k, v) => /^\w+:\d+$/.test(k) && _c(k.split(':')[0]) && _d(v?.d) && _n(v.n, 0, 2), v => ({ d: v.d, n: v.n }));
   N.niv = _f(D.niv, (k, v) => _c(k) && [1, 2, 3].includes(v?.l), v => ({ l: v.l, s: _n(v.s, -2, 2) ? v.s : 0 }));
   N.et = _f(D.et, k => _c(k), v => _f(v, k => /^[a-z]$/.test(k), x => x ? 1 : 0));

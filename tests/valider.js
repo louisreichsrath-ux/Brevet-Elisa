@@ -7,9 +7,14 @@ vm.runInContext(`(() => {
   const vus0 = new Set();
   for (const m in MATIERES) for (const [, l] of MATIERES[m].themes) for (const [id] of l) { ok(!vus0.has(id), 'doublon ' + id); vus0.add(id); if (MATIERES[m].complet) ok(CONTENU[id], 'contenu absent ' + id); }
   for (const id in CONTENU) { const d = CONTENU[id], A = AXES[CH[id].mat]; ok(NIVEAUX[id]?.length === d.qcm.length, 'niveaux ' + id); if (d.fig) ok(FIGS[d.fig], 'figure ' + id);
-    d.qcm.forEach((q, i) => { ok(q.length === 7 && A[q[0]] && q.every(Boolean), 'qcm ' + id + ' ' + i); ok(new Set(q.slice(2, 6)).size === 4, 'choix identiques ' + id + ' ' + i); });
+    d.qcm.forEach((q, i) => { const f = typeof q === 'function'; for (let t = 0; t < (f ? 250 : 1); t++) { const x = f ? q() : q; ok(x.length === 7 && A[x[0]] && x.every(Boolean) && (!f || x[0] === q.k) && !/undefined|NaN|Infinity/.test(x.join()), 'qcm ' + id + ' ' + i); ok(new Set(x.slice(2, 6)).size === 4, 'choix identiques ' + id + ' ' + i + ' ' + x); } });
+    ok(d.qcm.length === (['maths', 'fr', 'svt'].includes(CH[id].mat) ? 15 : d.qcm.length), 'nombre de questions ' + id);
+    d.exos.forEach((e, i) => { const g = GRILLES[id + ':' + i]; ok(e[2] ? !g : g?.length >= 3 && g.every(x => x.split('|').length === 2 && x.split('|').every(Boolean)), 'grille ' + id + ' ' + i); });
     d.exos.forEach((e, i) => { ok(A[e[0]] && e[3], 'exo ' + id + ' ' + i); if (e[2]) e[2].forEach(r => ok(compare(r, e[2]) === 'oui', 'réponse refusée ' + id + ' ' + r)); }); }
   for (const id in CONTENU) { const l = LIENS[id]; ok(l && l.v.length && l.c.length, 'liens absents ' + id); l?.v.forEach(v => ok(/^[\\w-]{11}$/.test(v[0]) && v[1] && v[2], 'vidéo ' + id)); l?.c.forEach(c => ok(/^https:\\/\\/[^\\s"<>]+$/.test(c[0]) && c[1] && c[2], 'cours ' + id)); }
+  for (const k in GRILLES) ok(CONTENU[k.split(':')[0]]?.exos[k.split(':')[1]], 'grille sans exercice ' + k);
+  SCHEMAS.forEach(s => { ok(CONTENU[s[0]] && AXES[CH[s[0]].mat][s[1]] && s[4].length >= 3 && s[5].length, 'schéma ' + s[2]); const l = [...s[4].map(p => p[2]), ...s[5]]; ok(new Set(l).size === l.length, 'légendes en double ' + s[2]); s[4].forEach((p, i) => { ok(p[0] >= 12 && p[0] <= 308 && p[1] >= 12 && p[1] <= 208 && p[3], 'point hors du dessin ' + s[2] + ' ' + p[2]); s[4].slice(i + 1).forEach(q => ok(Math.hypot(p[0] - q[0], p[1] - q[1]) >= 34, 'points trop proches ' + s[2] + ' ' + p[2] + ' ' + q[2])); }); });
+  SEMAINES.flat().forEach(k => ok(epreuveDe(k), 'épreuve ' + k));
   for (const id in LIENS) ok(CONTENU[id], 'lien sans chapitre ' + id);
   AUTOS.forEach((a, i) => { for (let k = 0; k < 200; k++) { const q = a[3](); ok(!/undefined|NaN|− −|\\+ −/.test(q.join()), 'automatisme ' + i + ' ' + q); ok(compare(q[1][0], q[1]) === 'oui', 'automatisme refusé ' + i + ' ' + q[1]); } });
   METHODES.forEach(m => { ok(m.q.length === 6, m.id); m.src.forEach(s => ok(SOURCES[s], 'source ' + s)); });

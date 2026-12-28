@@ -28,7 +28,7 @@ const nivDepart = m => { const v = S.notes[m]?.v; return v == null ? 1 : v < 10 
 const niveau = id => S.niv[id]?.l || nivDepart(CH[id].mat);
 const NOMNIV = ['', 'Découverte', 'Consolidation', 'Niveau brevet'];
 function noter(it, score, src) {
-  S.log.push({ d: Date.now(), c: it.ch, k: it.k, s: score, src, n: it.n || 0 });
+  S.log.push({ d: Date.now(), c: it.ch, k: it.k, s: score, src, n: it.n || 0, ...(it.id ? { i: +it.id.split(':')[1] } : {}) });
   if (it.ch && CH[it.ch] && src !== 'exam') { const n = S.niv[it.ch] || { l: niveau(it.ch), s: 0 }; n.s = score >= .75 ? Math.max(1, n.s + 1) : score <= .25 ? Math.min(-1, n.s - 1) : 0; if (n.s >= 2 && n.l < 3) { n.l++; n.s = 0; } if (n.s <= -2 && n.l > 1) { n.l--; n.s = 0; } S.niv[it.ch] = n; }
   if (it.id) { /* Mes erreurs : retour le lendemain, puis 3 jours, puis 7 jours après */
     const e = S.err[it.id];
@@ -44,15 +44,19 @@ const axe = (m, k) => { const a = matLog(m).filter(l => l.k === k); return { n: 
 const palier = v => v == null ? ['Pas assez de réponses', 'x'] : v >= .8 ? ['Acquis', 'a'] : v >= .5 ? ['En bonne voie', 'b'] : ['À travailler', 'c'];
 
 /* Questions */
-const item = (id, i) => { const q = CONTENU[id]?.qcm[i]; return q && { id: id + ':' + i, ch: id, k: q[0], q: q[1], bon: q[2], choix: melange(q.slice(2, 6)), exp: q[6], n: +NIVEAUX[id][i], type: 'qcm' }; };
+/* Une question à valeurs variables est une fonction : elle donne de nouveaux nombres à chaque appel. */
+const axeQ = q => q.k || q[0];
+const item = (id, i) => { let q = CONTENU[id]?.qcm[i]; if (typeof q === 'function') q = q(); return q && { id: id + ':' + i, ch: id, k: q[0], q: q[1], bon: q[2], choix: melange(q.slice(2, 6)), exp: q[6], n: +NIVEAUX[id][i], type: 'qcm' }; };
 const itemId = s => { const [c, i] = s.split(':'); return CONTENU[c] && !i.startsWith('e') ? item(c, +i) : null; };
 const items = id => (CONTENU[id]?.qcm || []).map((_, i) => item(id, i));
 const auto = (g) => { const [c, n, k, f] = g, [q, r, e, u] = f(); return { ch: c, k, n, q, rep: r, exp: e, u, type: 'num' }; };
 function autos(n, chs) { let l = AUTOS.filter(a => !chs || chs.includes(a[0])); if (!l.length) return []; const out = []; while (out.length < n) out.push(...melange(l)); return out.slice(0, n).map(auto); }
 /* File adaptative : la question suivante est celle dont le niveau est le plus proche du niveau actuel du chapitre. */
 function fileAdapt(chs, n) {
+  /* À niveau égal, les questions les moins posées passent d'abord. */
+  const deja = {}; S.log.forEach(l => { if (l.i != null) deja[l.c + ':' + l.i] = (deja[l.c + ':' + l.i] || 0) + 1; });
   let pool = chs.flatMap(items), faits = 0, tour = melange(chs);
-  return () => { if (faits >= n || !pool.length) return null; tour = tour.filter(c => pool.some(p => p.ch === c)); const c = tour[faits % tour.length], l = niveau(c); const cand = melange(pool.filter(p => p.ch === c)).sort((a, b) => Math.abs(a.n - l) - Math.abs(b.n - l)); const q = cand[0]; pool = pool.filter(p => p !== q); faits++; return q; };
+  return () => { if (faits >= n || !pool.length) return null; tour = tour.filter(c => pool.some(p => p.ch === c)); const c = tour[faits % tour.length], l = niveau(c); const cand = melange(pool.filter(p => p.ch === c)).map(p => [p, Math.abs(p.n - l) + Math.min(3, deja[p.id] || 0) * 1.1]).sort((a, b) => a[1] - b[1]).map(x => x[0]); const q = cand[0]; pool = pool.filter(p => p !== q); faits++; return q; };
 }
 /* Évaluation : on interroge en priorité trois axes encore peu connus (il faut 3 réponses pour placer un axe sur le radar), en variant les chapitres. */
 function fileDiag(m, chs, n) {
@@ -70,7 +74,9 @@ const erreursDues = () => Object.keys(S.err).filter(i => S.err[i].d <= jour() &&
 const priorite = m => { const r = {}; return vusOK(m).sort((a, b) => (r[a.id] ??= (maitrise(a.id) ?? .55) + Math.random() * .01) - (r[b.id] ??= (maitrise(b.id) ?? .55) + Math.random() * .01)); };
 
 /* Calendrier : chapitres fragiles d'abord, matières alternées, reprise espacée, brevets blancs de plus en plus difficiles. */
-const JOUR_BREVET = '2027-06-24';
+const JOUR_BREVET = '2027-06-24', DROITE = plusJours(JOUR_BREVET, -42); /* dernière ligne droite : six semaines */
+/* Un brevet blanc par semaine pendant cinq semaines, puis une semaine légère. */
+const SEMAINES = [['b1/maths', 'b1/fr', 'b1/svt'], ['b2/maths', 'b2/fr', 'b2/svt'], ['b3/fr', 'b3/maths', 'b3/hg'], ['b4/maths', 'b3/svt', 'b3/pc'], ['b3/fr', 'b3/maths', 'b3/hg'], []];
 function faireplan() {
   const { cible, jours, min } = S.pref, fin = cible && cible > jour() ? cible : JOUR_BREVET, par = min >= 45 ? 2 : 1, jrs = [];
   for (let d = jour(), i = 0; d < fin && i < 400; d = plusJours(d, 1), i++) if (jours.includes(new Date(d + 'T12:00').getDay())) jrs.push(d);
@@ -78,8 +84,9 @@ function faireplan() {
   const second = AUTRES.map(m => priorite(m).map(c => c.id)), sec = []; for (let i = 0; second.some(l => l[i]); i++) second.forEach(l => l[i] && sec.push(l[i]));
   const listes = [...PRINC.map(m => priorite(m).map(c => c.id)), sec], file = [];
   for (let i = 0; listes.some(l => l[i]); i++) listes.forEach(l => l[i] && file.push({ t: 'ch', id: l[i], p: maitrise(l[i]) }));
-  const total = jrs.length * par, items = [], reprises = []; let cpt = 0;
-  const ex = [['b1', .3], ['b2', .6], ['b3', .85]].map(([b, f]) => [Math.floor(jrs.length * f), b]);
+  const droite = fin === JOUR_BREVET, serre = droite ? jrs.filter(d => d >= DROITE) : []; if (droite) jrs.splice(jrs.length - serre.length);
+  const items = [], reprises = []; let cpt = 0;
+  const ex = (droite ? [['b1', .5]] : [['b1', .3], ['b2', .6], ['b3', .85]]).map(([b, f]) => [Math.floor(jrs.length * f), b]);
   const EP = b => b === 'b3' ? ['maths', 'fr', 'hg', 'svt', 'pc'] : ['maths', 'fr', 'svt'];
   jrs.forEach((d, i) => { for (let j = 0; j < par; j++) {
     cpt++; const b = !j && jrs.length > 8 && ex.find(e => i >= e[0] && i < e[0] + EP(e[1]).length);
@@ -91,6 +98,16 @@ function faireplan() {
     if (c) { items.push({ d, t: 'ch', id: c.id }); reprises.push({ d: plusJours(d, c.p != null && c.p < .5 ? 5 : 14), id: c.id }); }
     else items.push({ d, t: i % 2 ? 'auto' : 'err' });
   } });
+  /* Les six dernières semaines : une activité de plus par jour, un brevet blanc par semaine, les chapitres fragiles et les erreurs. */
+  const pris = new Set(items.filter(p => p.t === 'ep').map(p => p.id)), fragiles = MATS.flatMap(m => priorite(m).slice(0, PRINC.includes(m) ? 4 : 1).map(c => c.id)), sem = {}; let fr = 0;
+  serre.forEach(d => (sem[Math.min(5, Math.floor((new Date(d + 'T12:00') - new Date(DROITE + 'T12:00')) / 6048e5))] ||= []).push(d));
+  for (const w in sem) { const eps = SEMAINES[w]; sem[w].forEach((d, k) => {
+    const e = eps[k]; if (e) { const deja = pris.has(e) || S.exam[e]?.etat === 'fini'; pris.add(e); items.push({ d, t: 'ep', id: e, ...(deja ? { r: 1 } : {}) }); }
+    for (let j = e ? 1 : 0; j < (w === '5' ? par : par + 1); j++) {
+      cpt++; const c = cpt % 3 && (file.shift() || (fragiles.length && { id: fragiles[fr++ % fragiles.length], r: 1 }));
+      items.push(c ? { d, t: 'ch', id: c.id, ...(c.r ? { r: 1 } : {}) } : { d, t: cpt % 2 ? 'err' : 'auto' });
+    }
+  }); }
   S.plan = { cree: Date.now(), fin, items, reste: file.length }; save();
 }
 /* Le programme vu change : on complète le calendrier sans toucher à ce qui est déjà fait. */
@@ -104,7 +121,7 @@ function majPlan() {
   });
   P.items.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
 }
-const planFait = p => p.ok || (p.t === 'ch' && S.log.some(l => l.c === p.id && jour(new Date(l.d)) === p.d)) || (p.t === 'ep' && S.exam[p.id]?.etat === 'fini');
+const planFait = p => p.ok || (p.t === 'ch' && S.log.some(l => l.c === p.id && jour(new Date(l.d)) === p.d)) || (p.t === 'ep' && S.exam[p.id]?.etat === 'fini' && (!p.r || jour(new Date(S.exam[p.id].fin || 0)) >= plusJours(p.d, -6))); /* une épreuve à refaire doit avoir été refaite récemment */
 
 /* Notes d'un brevet blanc : barème officiel sur tout le sujet, puis seulement sur les chapitres vus. */
 function noteExam(ep, st) {
