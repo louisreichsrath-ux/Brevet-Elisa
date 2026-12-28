@@ -1,7 +1,7 @@
 /* Vérifie les contenus et les calculs. Lancer : node tests/valider.js */
 const fs = require('fs'), path = require('path'), vm = require('vm'), R = path.join(__dirname, '..'), lire = f => fs.readFileSync(path.join(R, f), 'utf8');
-const mem = {}, ctx = { console, localStorage: { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } } }; ctx.window = ctx; vm.createContext(ctx);
-vm.runInContext([...lire('index.html').matchAll(/src="((?:content|js\/(?:util|moteur)).*?)"/g)].map(m => lire(m[1])).join('\n;'), ctx);
+const mem = {}, ctx = { console, Buffer, localStorage: { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; }, removeItem: k => { delete mem[k]; } } }; ctx.window = ctx; vm.createContext(ctx);
+vm.runInContext([...lire('index.html').matchAll(/src="((?:content|js\/(?:util|moteur|donnees)).*?)"/g)].map(m => lire(m[1])).join('\n;'), ctx);
 let ko = 0, n = 0; ctx.ok = (c, m) => { n++; if (!c) { ko++; console.log('ERREUR', m); } }; ctx.existe = f => fs.existsSync(path.join(R, f));
 vm.runInContext(`(() => {
   const vus0 = new Set();
@@ -22,7 +22,20 @@ vm.runInContext(`(() => {
   const avant = S.plan.items.length; S.diag.hg = { d: jour(), t: Date.now() - 5 }; S.plan.cree = Date.now() - 5; S.seen.guerre14 = Date.now(); majPlan(); ok(S.plan.items.length === avant + 1 && nouveaux('hg').length === 1, 'nouveau chapitre ajouté au calendrier'); majPlan(); ok(S.plan.items.length === avant + 1, 'pas de doublon'); delete S.seen.guerre14; majPlan(); ok(S.plan.items.length === avant, 'chapitre décoché retiré');
   { const sv = S; S = VIDE(); ok(pret('svt').e === 0, 'pas commencé'); const v = chMat('svt').slice(0, 4); v.forEach(c => { S.seen[c.id] = 1; S.niv[c.id] = { l: 2, s: 0 }; }); const j = Date.now(), pose = (d, s) => v.forEach(c => { for (let i = 0; i < 5; i++) S.log.push({ d: j - d * 864e5, c: c.id, k: 'co', s }); });
     pose(3, 0); pose(0, 1); ok(pret('svt').n === 2 || pret('svt').n === 3, 'trois conditions sans note ' + pret('svt').n); const P = progression('svt'); ok(P.length === 2 && P[0].v === 0 && P[1].v === 100, 'courbe'); S.log = S.log.slice(20); ok(pret('svt').e === 2, 'presque prête'); S.notes.svt = { v: 11 }; ok(pret('svt').e === 2, 'note insuffisante'); S.notes.svt = { v: 14 }; ok(pret('svt').e === 3, 'prête'); v.forEach(c => { S.niv[c.id].l = 1; }); ok(pret('svt').e === 2, 'niveau découverte insuffisant'); S = sv; }
+  { /* Transfert et agenda */
+    const sv = S, cl = x => JSON.parse(JSON.stringify(x)), base = VIDE(); base.ver = 2; S = base; const c = chMat('maths').slice(0, 4).map(x => x.id); c.forEach(i => S.seen[i] = 5); for (let i = 0; i < 6; i++) S.log.push({ d: 1000 + (i >> 1), c: c[0], k: 'ca', s: 1, src: 'qcm', n: 1 }); /* deux réponses identiques dans la même milliseconde */
+    S.exam['b1/maths'] = { etat: 'cours', rest: 60, rep: { '0-0': 'ici' }, part: 0, pts: {}, aide: 0 }; S.notes.maths = { v: 14, d: '2026-12-01', h: [['2026-12-01', 14]] }; S.tour = { b: 4, m: 1 }; faireplan();
+    const f = lireTransfert(exporter()); ok(!f.err && f.d.log.length === 6 && f.d.plan.items.length === S.plan.items.length, 'aller-retour'); const un = reunir(S, f.d); ok(un.log.length === 6 && JSON.stringify(un.log) === JSON.stringify(S.log), 'réunir le même fichier ne double rien');
+    const B = cl(f.d); B.log.push({ d: 5000, c: c[1], k: 'ca', s: 0, src: 'qcm', n: 1 }); B.niv[c[1]] = { l: 3, s: 0 }; B.exam['b1/maths'] = { etat: 'fini', fin: 9, rep: {}, pts: {}, part: 0 }; B.notes.maths = { v: 15, d: '2026-12-20', h: [['2026-12-01', 14], ['2026-12-20', 15]] };
+    const R = reunir(S, B); ok(R.log.length === 7 && R.niv[c[1]].l === 3 && R.notes.maths.v === 15 && R.notes.maths.h.length === 2 && R.exam['b1/maths'].rep['0-0'] === 'ici', 'réunir'); ok(S.log.length === 6, 'réunir ne modifie pas l’appareil');
+    const av = JSON.stringify(S); ok(importer(R) && S.log.length === 7 && copieImport(), 'import'); ok(annulerImport() && JSON.stringify(S) === av, 'annulation exacte');
+    for (const x of ['', 'bonjour', '[]', '{}', 'null', '{"app":"objectif-brevet","format":2,"donnees":{}}', '{"app":"autre","format":1,"donnees":{}}']) ok(lireTransfert(x).err, 'fichier refusé ' + x);
+    const mal = lireTransfert(JSON.stringify({ app: 'objectif-brevet', format: 1, donnees: { seen: { zzz: 1, [c[0]]: 'x' }, log: [{ d: 'a' }, null, { d: 1, c: c[0], k: '<b>', s: 1 }], pref: { cible: '"><img src=x>', jours: ['<'], min: 9 }, notes: { maths: { v: '<', d: 1 } }, plan: { cree: 1, fin: '2027-01-01', items: [{ d: '2027-01-01', t: 'ch', id: 'zzz' }, { d: '2027-01-01', t: 'ep', id: 'b9/x' }, null] }, exam: { 'b1/maths': { etat: 'cours', part: 99 } } } })).d;
+    ok(!Object.keys(mal.seen).length && !mal.log.length && !mal.plan.items.length && !JSON.stringify(mal).includes('<') && mal.exam['b1/maths'].part < 9, 'fichier piégé nettoyé');
+    const t = agendaIcs('https://exemple.fr/'), l = t.split('\\r\\n'), nbj = new Set(aVenir().map(p => p.d)).size; ok(l.every(x => Buffer.byteLength(x) <= 75), 'lignes de 75 octets'); ok(l.filter(x => x === 'BEGIN:VEVENT').length >= nbj + 1 && t.split('BEGIN:VEVENT').length === t.split('END:VEVENT').length, 'événements'); const u = l.filter(x => x.startsWith('UID:')); ok(new Set(u).size === u.length, 'identifiants uniques'); ok(l.filter(x => /^DT(START|END)/.test(x)).every(x => /:\\d{8}(T\\d{6}Z)?$/.test(x)), 'dates');
+    S = sv; }
   chMat('emc').forEach(c => S.seen[c.id] = 1); ok(partVue('emc') === 100 && partVue('hg') === 0, 'part du programme vue');
 })()`, ctx);
 for (const [, f] of lire('sw.js').split('self.')[0].matchAll(/'([\w./-]+\.\w+)'/g)) ctx.ok(ctx.existe(f), 'fichier hors connexion ' + f);
+{ const h = lire('index.html'), w = lire('sw.js'); for (const [, f] of h.matchAll(/src="((?:js|content)\/.*?)"/g)) ctx.ok(w.includes("'" + f + "'"), 'absent hors connexion ' + f); }
 console.log(n + ' vérifications, ' + ko + ' erreur' + (ko > 1 ? 's' : '')); process.exit(ko ? 1 : 0);

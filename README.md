@@ -5,6 +5,7 @@ Application web de révision du brevet 2027 (DNB, série générale), pour un us
 - **Matières** : cocher les chapitres déjà vus en classe, voir la part du programme vue, puis faire une courte évaluation de départ. Un bouton ajoute les nouveaux chapitres.
 - **Réviser** : Flash (5 ou 10 min), séance (30 min ou 1 h), automatismes, « Mes erreurs », maths intensif, méthode, oral, calendrier.
 - **Brevet blanc** : quatre marches de difficulté croissante, chronométrées et corrigées, notées au barème de l’examen.
+- **Réglages** : installation, version et mises à jour, transfert des progrès par fichier (réunir ou remplacer, avec confirmation), calendrier vers Google Agenda (.ics).
 - **Progrès** : radar et courbe dans le temps par matière, repère « Je suis prête » calculé sur les résultats, axes à travailler, repère face au brevet.
 
 Les fiches, les quiz et le radar couvrent les sept matières (99 chapitres). Les vidéos et la synchronisation entre appareils sont prévues pour une version suivante.
