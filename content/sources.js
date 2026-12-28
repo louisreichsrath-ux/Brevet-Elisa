@@ -1,0 +1,17 @@
+/* Sources citées dans l'application. */
+(function () {
+  const E = 'https://eduscol.education.gouv.fr/', D = E + 'sites/default/files/document/', P = D + 'programme-d-enseignement-du-cycle-4-67722.pdf';
+  window.SOURCES = {
+    progm:['Programme officiel de cycle 4, mathématiques', P + '#page=131'], progf:['Programme officiel de cycle 4, français', P + '#page=22'], progs:['Programme officiel de cycle 4, SVT', P + '#page=109'],
+    attm:['Attendus de fin de 3e, mathématiques', D + '18-maths-3e-attendus-eduscol1114748pdf-74688.pdf'], attf:['Attendus de fin de 3e, français', D + '17-francais-3e-attendus-eduscolpdf-74685.pdf'],
+    epreuves:['Les épreuves du DNB, Éduscol', E + '5607/les-epreuves-du-dnb'], sujets:['Sujets de référence 2027 du ministère, Éduscol', E + '5607/les-epreuves-du-dnb'], svtpre:['Préambule des sujets de référence de SVT 2027', E + '5607/les-epreuves-du-dnb'],
+    dates:['Dates des examens 2027, Éduscol', E + '5697/dates-des-examens-2027'], attrib:['Modalités d’attribution du DNB, Éduscol', E + '5604/modalites-d-attribution-du-diplome-national-du-brevet'],
+    csen:['Le Passeur, Conseil scientifique de l’éducation nationale', 'https://www.csen.education.gouv.fr/wp-content/uploads/2025/11/005ef64c-b66b-45c0-b842-e0581b701a1b-VERSIONPDF6.pdf'],
+    grenoble:['Travail sur documents, académie de Grenoble', 'https://histoire-geographie-pedagogie.web.ac-grenoble.fr/sites/default/files/Media/document/5_%20travail%20sur%20documents.pdf'],
+    smhg:['L’épreuve d’histoire-géographie-EMC, SchoolMouv', 'https://www.schoolmouv.fr/methodes-brevet/l-epreuve-d-histoire-geographie-emc-au-brevet/fiche-methode-brevet'],
+    smfr:['L’épreuve de français, SchoolMouv', 'https://www.schoolmouv.fr/methodes-brevet/epreuve-de-francais-au-brevet/fiche-methode'],
+    giec:['Résumé pour tous du rapport 2021, GIEC', 'https://www.ipcc.ch/report/ar6/wg1/downloads/outreach/IPCC_AR6_WGI_SummaryForAll_French.pdf']
+  };
+  window.SRC_MAT = { maths:['progm','attm'], fr:['progf','attf'], svt:['progs'] };
+  window.SRC_CH = { climat:['giec'] };
+})();

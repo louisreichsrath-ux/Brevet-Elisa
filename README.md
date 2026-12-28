@@ -1,2 +1,33 @@
-# Brevet-Elisa
-Révision Brevet
+# Objectif brevet
+
+Application web de révision du brevet 2027 (DNB, série générale), pour un usage familial.
+
+- **Matières** : cocher les chapitres déjà vus en classe.
+- **Réviser** : Flash (5 ou 10 min), séance (30 min ou 1 h), automatismes, « Mes erreurs », maths intensif, méthode, oral, calendrier.
+- **Brevet blanc** : quatre marches de difficulté croissante, chronométrées et corrigées, notées au barème de l’examen.
+- **Progrès** : radar par matière, axes à travailler, repère face au brevet.
+
+Les fiches et les quiz couvrent les maths, le français et la SVT. Les vidéos, les autres matières et la synchronisation entre appareils sont prévues pour une version suivante.
+
+## Lancer l’application
+
+Ouvrir `index.html` dans un navigateur suffit pour l’essayer. Pour l’installer sur un téléphone et l’utiliser sans connexion, il faut la servir en HTTPS, par exemple avec GitHub Pages. Il n’y a rien à compiler.
+
+En local : `python3 -m http.server`, puis http://localhost:8000.
+
+## Données
+
+Les réponses et les moyennes restent dans le navigateur de l’appareil. Un bulletin PDF est lu sur place, puis oublié. **Ce dépôt est public : n’y déposer ni bulletin, ni photo, ni nom.**
+
+## Modifier
+
+- `content/` : chapitres, fiches, quiz, brevets blancs et sources.
+- `js/` : `moteur.js` (niveaux, calendrier, notes), `vues.js` et `examen.js` (écrans), `app.js` (navigation).
+- `sw.js` : changer `VERSION` à chaque modification, et ajouter les nouveaux fichiers à la liste.
+- `node tests/valider.js` vérifie les contenus et les calculs.
+
+## Sources et licences
+
+Les contenus s’appuient sur les programmes et attendus officiels (Éduscol). Les marches 3 et 4 reprennent les sujets de référence 2027 du ministère, avec des corrections rédigées pour l’application. Toutes les sources sont listées dans `content/sources.js` et dans l’application (« Aide »). Les documents officiels restent la propriété de leurs auteurs.
+
+Polices Atkinson Hyperlegible et Bricolage Grotesque, et bibliothèque pdf.js : licences dans `fonts/` et `vendor/`.
