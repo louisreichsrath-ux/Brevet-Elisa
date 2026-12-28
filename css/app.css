@@ -162,3 +162,4 @@ dialog{border:0;border-radius:24px;padding:22px;width:min(92vw,430px);color:var(
 .marque{background:#070A14;border-radius:22px;padding:10px;text-align:center}.marque img{width:min(100%,220px);height:auto;display:block;margin:auto}
 .sch{width:100%;max-height:340px;display:block}.sch text{font-size:14px;fill:var(--ink)}.sch .num{cursor:pointer}.sch .r{fill:var(--ink);stroke:#fff;stroke-width:2}.sch .num text{fill:#fff;font-weight:700;pointer-events:none}.sch .la .r{fill:var(--hi);stroke:var(--ink);stroke-width:3}.sch .la text{fill:var(--ink)}.sch .ok .r{fill:var(--ok)}
 .cause{background:#fff;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}.cause .jr{font-weight:400;padding:4px 12px}
+@media(max-width:899px){#nav{padding-inline:2px}#nav a{flex:1 1 auto;font-size:12px;letter-spacing:-.01em}#nav a span{padding:4px 10px}}

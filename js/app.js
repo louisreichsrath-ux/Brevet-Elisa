@@ -1,5 +1,5 @@
 /* Navigation, événements, chronomètres, installation. */
-const TABS = [['matieres', 'Matières', 'list'], ['reviser', 'Réviser', 'book'], ['brevet', 'Brevet blanc', 'clock'], ['progres', 'Progrès', 'bars'], ['reglages', 'Réglages', 'gear']];
+const TABS = [['matieres', 'Matières', 'list'], ['reviser', 'Réviser', 'book'], ['videos', 'Vidéos', 'lire'], ['brevet', 'Brevet blanc', 'clock'], ['progres', 'Progrès', 'bars'], ['reglages', 'Réglages', 'gear']];
 const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'reviser', automatismes: 'reviser', intensif: 'reviser', calendrier: 'reviser', methode: 'reviser', oral: 'reviser', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', schema: 'reviser', schemas: 'reviser', semaine: 'progres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
 function aller(h, remplace) { const u = '#/' + h; if (location.hash === u) return rendu(); if (remplace) { history.replaceState(null, '', u); rendu(); } else location.hash = u; }
 /* Ce qui est resté en route : une série de questions (gardée tant que l'app est ouverte) ou une épreuve (gardée sur l'appareil). */
