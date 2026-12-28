@@ -34,13 +34,15 @@ async function ecouter() {
   const C = SR(); if (!C || R0) return; taire(); const r = new C(), cible = Q?.it || X?.id + '/' + X?.i; r.lang = 'fr-FR'; r.maxAlternatives = 5; r.interimResults = false; r.continuous = false; R0 = r;
   /* Si l'appareil sait reconnaître la voix sans internet, on l'impose : le son ne sort pas de l'appareil. */
   try { if (await C.available?.({ langs: ['fr-FR'], processLocally: true }) === 'available') r.processLocally = true; } catch { /* non proposé par ce navigateur */ }
+  /* Android refuse de demander l'accès au micro quand la bulle d'une autre appli flotte sur l'écran. */
+  let demande = false; try { demande = (await navigator.permissions.query({ name: 'microphone' })).state === 'prompt'; } catch { /* non proposé par ce navigateur */ }
   if (R0 !== r) return;
   const bouton = on => { const b = $('[data-act=micro]'); if (b) { b.setAttribute('aria-pressed', on); b.lastChild.textContent = on ? ' Je t’écoute…' : ' Répondre à voix haute'; } };
   let recu = false;
   r.onresult = e => { recu = true; const l = [...e.results[0]].map(a => a.transcript.trim()).filter(Boolean); R0 = null; if ((Q?.it || X?.id + '/' + X?.i) === cible) entendu(l); };
-  r.onerror = e => { if (e.error === 'aborted') return; recu = true; micMsg({ 'not-allowed': 'Le micro est bloqué. Autorise-le dans les réglages du navigateur, ou réponds avec les boutons.', 'service-not-allowed': 'La reconnaissance vocale est bloquée ici. Réponds avec les boutons.', 'no-speech': 'Je n’ai rien entendu. Réessaie, plus près du micro.', network: 'Il faut internet pour reconnaître ta voix. Réponds avec les boutons.', 'audio-capture': 'Je ne trouve pas de micro.' }[e.error] || 'Ça n’a pas marché. Réessaie ou réponds avec les boutons.'); };
+  r.onerror = e => { if (e.error === 'aborted') return; recu = true; micMsg({ 'not-allowed': 'Le micro n’est pas autorisé. Si une bulle d’une autre appli flotte sur l’écran, ferme-la, puis réessaie. Sinon, autorise le micro dans les réglages du navigateur, ou réponds avec les boutons.', 'service-not-allowed': 'La reconnaissance vocale est bloquée ici. Réponds avec les boutons.', 'no-speech': 'Je n’ai rien entendu. Réessaie, plus près du micro.', network: 'Il faut internet pour reconnaître ta voix. Réponds avec les boutons.', 'audio-capture': 'Je ne trouve pas de micro.' }[e.error] || 'Ça n’a pas marché. Réessaie ou réponds avec les boutons.'); };
   r.onend = () => { if (R0 === r) R0 = null; bouton(false); if (!recu) micMsg('Je n’ai rien entendu. Réessaie, plus près du micro.'); };
-  try { r.start(); bouton(true); micMsg(Q?.it?.type === 'qcm' ? 'Dis « réponse A », ou dis la réponse.' : 'Dis ta réponse.'); } catch { R0 = null; bouton(false); micMsg('Le micro ne démarre pas. Réponds avec les boutons.'); }
+  try { r.start(); bouton(true); micMsg(Q?.it?.type === 'qcm' ? 'Dis « réponse A », ou dis la réponse.' : 'Dis ta réponse.'); if (demande) micMsg('Ton appareil va demander l’accès au micro : accepte. S’il refuse de demander, ferme la bulle de l’autre appli qui flotte sur l’écran, puis réessaie.'); } catch { R0 = null; bouton(false); micMsg('Le micro ne démarre pas. Réponds avec les boutons.'); }
 }
 const simple = t => enMots(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 /* Quelle réponse a été dite ? D'abord le texte exact, puis la lettre ou le rang, puis les mots en commun. -1 si on n'est pas sûr. */
