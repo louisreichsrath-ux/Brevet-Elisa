@@ -3,6 +3,8 @@ const CLE = 'brevet-v1';
 const VIDE = () => ({ seen: {}, log: [], err: {}, niv: {}, et: {}, exam: {}, notes: {}, diag: {}, plan: null, tour: { b: 0, m: 0 }, rep: [], pref: { cible: '', jours: [1, 3, 6], min: 30 }, seance: null, oral: {} });
 let S = VIDE(), saveOK = true;
 try { S = { ...S, ...JSON.parse(localStorage.getItem(CLE) || '{}') }; } catch { saveOK = false; }
+/* Une mise à jour garde toujours la même clé et les mêmes champs. Par prudence, on copie les données avant la première écriture de la version 2. */
+if (saveOK && !S.ver) { try { const v = localStorage.getItem(CLE); if (v) localStorage.setItem(CLE + '-copie', v); } catch { /* pas de place : les données d'origine restent en place */ } S.ver = 2; }
 const save = () => { if (S.log.length > 4000) S.log = S.log.slice(-4000); try { localStorage.setItem(CLE, JSON.stringify(S)); saveOK = true; } catch { saveOK = false; } };
 
 /* Index des chapitres */
@@ -11,7 +13,13 @@ for (const m in MATIERES) for (const [t, l] of MATIERES[m].themes) for (const [i
 const chMat = m => Object.values(CH).filter(c => c.mat === m);
 const vus = m => Object.values(CH).filter(c => S.seen[c.id] && (!m || c.mat === m));
 const vusOK = m => vus(m).filter(c => CONTENU[c.id]);
-const PRINC = ['maths', 'fr', 'svt'];
+const PRINC = ['maths', 'fr', 'svt'], AUTRES = ['hg', 'emc', 'pc', 'techno'], MATS = [...PRINC, ...AUTRES];
+const nomBas = m => ({ svt: 'SVT', emc: 'EMC' })[m] || MATIERES[m].nom.toLowerCase();
+/* Part du programme déjà vue : un compte de chapitres, à ne pas confondre avec la maîtrise. */
+const partVue = m => { const t = m ? chMat(m).length : Object.keys(CH).length; return Math.round(vus(m).length / t * 100); };
+const aEvaluer = () => MATS.filter(m => !S.diag[m] && vusOK(m).length);
+/* Chapitres cochés après l'évaluation de la matière, sans aucune réponse pour l'instant. */
+const nouveaux = m => vusOK(m).filter(c => S.diag[c.mat] && S.seen[c.id] > (S.diag[c.mat].t || 1) && !S.log.some(l => l.c === c.id));
 
 /* Niveau adapté : deux réussites de suite font monter, deux erreurs de suite font redescendre. */
 const nivDepart = m => { const v = S.notes[m]?.v; return v == null ? 1 : v < 10 ? 1 : 2; };
@@ -44,6 +52,16 @@ function fileAdapt(chs, n) {
   let pool = chs.flatMap(items), faits = 0, tour = melange(chs);
   return () => { if (faits >= n || !pool.length) return null; tour = tour.filter(c => pool.some(p => p.ch === c)); const c = tour[faits % tour.length], l = niveau(c); const cand = melange(pool.filter(p => p.ch === c)).sort((a, b) => Math.abs(a.n - l) - Math.abs(b.n - l)); const q = cand[0]; pool = pool.filter(p => p !== q); faits++; return q; };
 }
+/* Évaluation : on interroge en priorité trois axes encore peu connus (il faut 3 réponses pour placer un axe sur le radar), en variant les chapitres. */
+function fileDiag(m, chs, n) {
+  let pool = melange(chs.flatMap(items)), i = 0; const fois = {}, c0 = {}; matLog(m).forEach(l => { c0[l.k] = (c0[l.k] || 0) + 1; });
+  const nq = k => pool.filter(p => p.k === k).length, ks = Object.keys(AXES[m]).filter(k => nq(k) >= 3).sort((a, b) => (c0[a] || 0) - (c0[b] || 0) || nq(b) - nq(a)).slice(0, 3);
+  return () => {
+    if (i >= n || !pool.length) return null; const k = ks[i % ks.length]; let c = pool.filter(p => p.k === k); if (!c.length) c = pool;
+    const q = c.slice().sort((a, b) => (fois[a.ch] || 0) - (fois[b.ch] || 0) || Math.abs(a.n - niveau(a.ch)) - Math.abs(b.n - niveau(b.ch)))[0];
+    fois[q.ch] = (fois[q.ch] || 0) + 1; pool = pool.filter(p => p !== q); i++; return q;
+  };
+}
 const fileListe = l => { l = l.slice(); return () => l.shift() || null; };
 const erreursDues = () => Object.keys(S.err).filter(i => S.err[i].d <= jour() && itemId(i));
 /* Du chapitre le plus fragile au plus solide. Un chapitre jamais testé compte comme moyen. */
@@ -54,13 +72,16 @@ const JOUR_BREVET = '2027-06-24';
 function faireplan() {
   const { cible, jours, min } = S.pref, fin = cible && cible > jour() ? cible : JOUR_BREVET, par = min >= 45 ? 2 : 1, jrs = [];
   for (let d = jour(), i = 0; d < fin && i < 400; d = plusJours(d, 1), i++) if (jours.includes(new Date(d + 'T12:00').getDay())) jrs.push(d);
-  const listes = PRINC.map(m => priorite(m).map(c => c.id)), file = [];
+  /* À chaque tour, un chapitre de maths, de français et de SVT, puis un chapitre d'une autre matière. */
+  const second = AUTRES.map(m => priorite(m).map(c => c.id)), sec = []; for (let i = 0; second.some(l => l[i]); i++) second.forEach(l => l[i] && sec.push(l[i]));
+  const listes = [...PRINC.map(m => priorite(m).map(c => c.id)), sec], file = [];
   for (let i = 0; listes.some(l => l[i]); i++) listes.forEach(l => l[i] && file.push({ t: 'ch', id: l[i], p: maitrise(l[i]) }));
   const total = jrs.length * par, items = [], reprises = []; let cpt = 0;
   const ex = [['b1', .3], ['b2', .6], ['b3', .85]].map(([b, f]) => [Math.floor(jrs.length * f), b]);
+  const EP = b => b === 'b3' ? ['maths', 'fr', 'hg', 'svt', 'pc'] : ['maths', 'fr', 'svt'];
   jrs.forEach((d, i) => { for (let j = 0; j < par; j++) {
-    cpt++; const b = !j && jrs.length > 8 && ex.find(e => i >= e[0] && i < e[0] + 3);
-    if (b) { items.push({ d, t: 'ep', id: b[1] + '/' + ['maths', 'fr', 'svt'][i - b[0]] }); continue; }
+    cpt++; const b = !j && jrs.length > 8 && ex.find(e => i >= e[0] && i < e[0] + EP(e[1]).length);
+    if (b) { items.push({ d, t: 'ep', id: b[1] + '/' + EP(b[1])[i - b[0]] }); continue; }
     if (cpt % 5 === 0) { items.push({ d, t: cpt % 10 ? 'auto' : 'err' }); continue; }
     const r = reprises.findIndex(r => r.d <= d);
     if (r >= 0 && (cpt % 3 === 0 || !file.length)) { items.push({ d, t: 'ch', id: reprises.splice(r, 1)[0].id, r: 1 }); continue; }
@@ -69,6 +90,17 @@ function faireplan() {
     else items.push({ d, t: i % 2 ? 'auto' : 'err' });
   } });
   S.plan = { cree: Date.now(), fin, items, reste: file.length }; save();
+}
+/* Le programme vu change : on complète le calendrier sans toucher à ce qui est déjà fait. */
+function majPlan() {
+  const P = S.plan; if (!P) return; const j = jour();
+  P.items = P.items.filter(p => p.t !== 'ch' || S.seen[p.id] || p.d < j || planFait(p));
+  const max = (S.pref.min >= 45 ? 2 : 1) + 1, ds = {}; P.items.forEach(p => { if (p.d > j) ds[p.d] = (ds[p.d] || 0) + 1; });
+  P.hors = 0;
+  vusOK().filter(c => S.seen[c.id] > P.cree && !P.items.some(p => p.t === 'ch' && p.id === c.id)).forEach(c => {
+    const d = Object.keys(ds).filter(d => ds[d] < max).sort()[0]; if (!d) { P.hors++; return; } ds[d]++; P.items.push({ d, t: 'ch', id: c.id, nv: 1 });
+  });
+  P.items.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
 }
 const planFait = p => p.ok || (p.t === 'ch' && S.log.some(l => l.c === p.id && jour(new Date(l.d)) === p.d)) || (p.t === 'ep' && S.exam[p.id]?.etat === 'fini');
 
