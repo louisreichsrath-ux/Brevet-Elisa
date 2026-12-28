@@ -59,4 +59,5 @@ addEventListener('hashchange', () => rendu()); addEventListener('pagehide', save
 history.replaceState(null, '', location.pathname + location.search + '#/matieres'); /* on ouvre toujours sur les matières */
 enCours().forEach(k => { S.exam[k].pause = 1; }); /* une épreuve interrompue attend qu'on la reprenne */
 rendu();
+{ const o = $('#ouv'); if (o) { o.onclick = () => o.remove(); o.addEventListener('animationend', () => o.remove()); } } /* écran d'ouverture : une seconde et demie, ou un appui pour passer */
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { const deja = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!deja) return; MAJ = true; if (location.hash === '#/reglages') rendu(true); else toast('Une nouvelle version est prête. Ferme l’application, puis rouvre-la.'); }); }
