@@ -17,6 +17,8 @@ const PRINC = ['maths', 'fr', 'svt'], AUTRES = ['hg', 'emc', 'pc', 'techno'], MA
 const nomBas = m => ({ svt: 'SVT', emc: 'EMC' })[m] || MATIERES[m].nom.toLowerCase();
 /* Part du programme déjà vue : un compte de chapitres, à ne pas confondre avec la maîtrise. */
 const partVue = m => { const t = m ? chMat(m).length : Object.keys(CH).length; return Math.round(vus(m).length / t * 100); };
+/* « Révisé » : un chapitre vu, avec au moins quatre réponses. C'est cette part que montrent les barres, jamais les cases cochées. */
+const revises = m => { const k = {}; S.log.forEach(l => { k[l.c] = (k[l.c] || 0) + 1; }); return vusOK(m).filter(c => k[c.id] >= 4).length; };
 const aEvaluer = () => MATS.filter(m => !S.diag[m] && vusOK(m).length);
 /* Chapitres cochés après l'évaluation de la matière, sans aucune réponse pour l'instant. */
 const nouveaux = m => vusOK(m).filter(c => S.diag[c.mat] && S.seen[c.id] > (S.diag[c.mat].t || 1) && !S.log.some(l => l.c === c.id));
