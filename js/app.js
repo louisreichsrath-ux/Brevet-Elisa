@@ -22,6 +22,10 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-act]
 document.addEventListener('submit', e => { const f = e.target; if (f.dataset.act) { e.preventDefault(); A[f.dataset.act](f); } });
 document.addEventListener('input', e => { const r = e.target.dataset.rep; if (r && E) { st().rep[r] = e.target.value; clearTimeout(document._s); document._s = setTimeout(save, 400); } });
 document.addEventListener('change', e => { const c = e.target.dataset.chg; if (c === 'cible') { S.pref.cible = e.target.value; save(); } if (c === 'pdf' && e.target.files[0]) lirePdf(e.target.files[0]); });
+/* Courbe : le point le plus proche du doigt ou de la souris affiche sa valeur. */
+const survol = e => { const c = e.target.closest?.('.courbe'); document.querySelectorAll('.courbe').forEach(x => { if (x !== c) lache(x); }); if (!c) return; const s = $('svg', c), r = s.getBoundingClientRect(), k = 340 / r.width, x = (e.clientX - r.left) * k, P = JSON.parse(c.dataset.pts), p = P.reduce((a, b) => Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a), v = $('.vis', c), l = $('.cur', c), b = $('.bulle', c); v.removeAttribute('hidden'); l.removeAttribute('hidden'); v.setAttribute('cx', p.x); v.setAttribute('cy', p.y); l.setAttribute('transform', `translate(${p.x} 0)`); b.hidden = false; b.innerHTML = `<b>${esc(p.t)}</b> ${esc(p.d)}`; b.style.left = Math.min(r.width - 70, Math.max(60, p.x / k)) + 'px'; };
+const lache = c => { $('.bulle', c).hidden = true; $('.vis', c).setAttribute('hidden', ''); $('.cur', c).setAttribute('hidden', ''); };
+document.addEventListener('pointermove', survol); document.addEventListener('pointerdown', survol);
 /* Une seconde : chrono du quiz, de l'épreuve et de l'oral */
 let dern = Date.now();
 function tic() {

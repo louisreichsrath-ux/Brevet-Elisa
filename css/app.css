@@ -122,6 +122,10 @@ span.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-ali
 .vu{padding-right:4px}.vu p{margin:0 0 6px}.vu .jauge{background:color-mix(in srgb,var(--on) 18%,transparent)}.barre .vu{padding:8px 0 0 10px}.vu .jauge i{background:#0A7A4B}.c-maths .vu i,.c-fr .vu i,.c-svt .vu i{background:var(--hi)}
 .ajout{box-shadow:0 5px 0 var(--line)}a.lienb{display:flex;align-items:center}.evc{background:#FFF8D6;box-shadow:0 4px 0 #E8D583}.ev .pic{background:var(--c);color:var(--on)}.vue{gap:8px}
 .onglets{overflow-x:auto;margin:0 -14px 0 -20px;padding:4px 14px 6px 20px;scrollbar-width:none}.onglet{flex:none}
+.courbe{position:relative;max-width:560px;width:100%}.courbe svg{width:100%;display:block;touch-action:pan-y}.courbe path{fill:none}.courbe .gr{stroke:var(--line)}.courbe .but{stroke:var(--sub);stroke-width:1.5;stroke-dasharray:4 4}.courbe .li{stroke:var(--r,var(--c));stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.courbe .cur{stroke:var(--sub)}.courbe circle{fill:var(--r,var(--c));stroke:#fff;stroke-width:2}.courbe text{font-size:12.5px;fill:var(--sub)}.courbe .val{font-size:14px;font-weight:700;fill:var(--ink)}
+.bulle{position:absolute;top:-14px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:4px 10px;font-size:14px;white-space:nowrap;pointer-events:none}
+.cond{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}.cond li{display:flex;gap:12px;line-height:1.35}.cond i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:#ECEEF8;color:var(--sub)}.cond .ok i{background:#0A7A4B;color:#fff}.cond small{display:block}
+.prete.fo{gap:12px;padding:18px}.prete.fo p{font:inherit}.niv .ic{vertical-align:-3px}
 dialog{border:0;border-radius:24px;padding:22px;width:min(92vw,430px);color:var(--ink)}dialog::backdrop{background:rgba(26,29,71,.6)}dialog>div{display:flex;flex-direction:column;gap:12px}
 @media(max-width:350px){.g2:not(.gros){grid-template-columns:1fr}#nav a span{padding:4px 12px}}
 @media(min-width:620px){.tuiles{grid-template-columns:1fr 1fr}}

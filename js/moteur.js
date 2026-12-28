@@ -26,7 +26,7 @@ const nivDepart = m => { const v = S.notes[m]?.v; return v == null ? 1 : v < 10 
 const niveau = id => S.niv[id]?.l || nivDepart(CH[id].mat);
 const NOMNIV = ['', 'Découverte', 'Consolidation', 'Niveau brevet'];
 function noter(it, score, src) {
-  S.log.push({ d: Date.now(), c: it.ch, k: it.k, s: score, src });
+  S.log.push({ d: Date.now(), c: it.ch, k: it.k, s: score, src, n: it.n || 0 });
   if (it.ch && CH[it.ch] && src !== 'exam') { const n = S.niv[it.ch] || { l: niveau(it.ch), s: 0 }; n.s = score >= .75 ? Math.max(1, n.s + 1) : score <= .25 ? Math.min(-1, n.s - 1) : 0; if (n.s >= 2 && n.l < 3) { n.l++; n.s = 0; } if (n.s <= -2 && n.l > 1) { n.l--; n.s = 0; } S.niv[it.ch] = n; }
   if (it.id) { /* Mes erreurs : retour le lendemain, puis 3 jours, puis 7 jours après */
     const e = S.err[it.id];
@@ -108,6 +108,31 @@ const planFait = p => p.ok || (p.t === 'ch' && S.log.some(l => l.c === p.id && j
 function noteExam(ep, st) {
   let a = 0, va = 0, vt = 0; ep.parts.forEach((p, i) => p.qs.forEach((q, j) => { const r = st.pts?.[i + '-' + j] ?? 0, vu = !q[5].length || q[5].some(c => S.seen[c]); a += r * q[1]; if (vu) { va += r * q[1]; vt += q[1]; } }));
   return { brut: a, n20: a / ep.sur * 20, vu20: vt ? va / vt * 20 : null, partVu: vt / ep.sur };
+}
+/* Dernière note de brevet blanc d'une matière, au barème officiel. L'EMC est notée avec l'histoire-géo. */
+function derniereNote(m) {
+  const id = m === 'emc' ? 'hg' : m, l = BREVETS.flatMap(b => b.epreuves.filter(e => e.id === id).map(e => ({ b, e, st: S.exam[b.id + '/' + e.id] }))).filter(x => x.st?.etat === 'fini').sort((a, b) => b.st.fin - a.st.fin)[0];
+  return l ? { v: noteExam(l.e, l.st).n20, t: l.b.titre } : null;
+}
+/* « Je suis prête » : quatre conditions calculées sur ses résultats. Les seuils sont ceux de l'application. */
+function pret(m) {
+  const v = vusOK(m), L = matLog(m).slice(-20), r = moy(L.map(l => l.s)), nb75 = Math.ceil(v.length * .75);
+  const tenus = v.filter(c => maitrise(c.id) >= .5).length, forts = v.filter(c => maitrise(c.id) != null && niveau(c.id) >= 2).length;
+  const bb = derniereNote(m), col = S.notes[m === 'emc' ? 'hg' : m]?.v, note = bb ? bb.v : col ?? null, aEp = m !== 'techno';
+  const C = [
+    { ok: L.length >= 20 && r >= .8, t: 'Au moins 80 % de réussite sur mes 20 dernières réponses', s: L.length < 20 ? pl(L.length, 'réponse') + ' sur 20 pour l’instant' : Math.round(r * 100) + ' % aujourd’hui', h: 'reviser', a: 'Répondre à d’autres questions' },
+    { ok: v.length > 0 && tenus >= nb75, t: 'Trois chapitres vus sur quatre en bonne voie', s: tenus + ' sur ' + v.length + ', il en faut ' + nb75, h: 'fiche/', a: 'Travailler le chapitre le plus fragile' },
+    { ok: v.length > 0 && forts >= nb75, t: 'Trois chapitres vus sur quatre au niveau Consolidation ou Niveau brevet', s: forts + ' sur ' + v.length + ', il en faut ' + nb75, h: 'qcm/', a: 'Faire monter un chapitre de niveau' },
+    { ok: note != null && note >= 12, t: 'Au moins 12 sur 20', s: bb ? nb(bb.v) + ' au brevet blanc « ' + bb.t + ' »' : col != null ? nb(col, 2) + ' de moyenne au collège' : 'pas encore de note', h: aEp ? 'brevet' : 'profil', a: aEp ? 'Faire un brevet blanc' : 'Ajouter ma moyenne' }];
+  const n = C.filter(c => c.ok).length, x = priorite(m), fr = x[0], bas = x.find(c => niveau(c.id) < 2) || fr;
+  if (fr) { C[1].h += fr.id; C[2].h += bas.id; }
+  const e = !v.length || !matLog(m).length ? 0 : n === 4 ? 3 : n >= 2 ? 2 : 1;
+  return { C, n, e, nom: ['Pas commencé', 'En route', 'Presque prête', 'Je suis prête'][e] };
+}
+/* Courbe : à la fin de chaque jour travaillé, réussite moyenne sur les 20 dernières réponses de la matière. */
+function progression(m) {
+  const L = matLog(m), out = []; L.forEach((l, i) => { const d = jour(new Date(l.d)), a = L.slice(Math.max(0, i - 19), i + 1), p = { d, v: moy(a.map(x => x.s)) * 100, n: a.length }; if (out.length && out[out.length - 1].d === d) out[out.length - 1] = p; else out.push(p); });
+  return out;
 }
 /* Lecture d'un bulletin : cherche une matière puis la première moyenne sur la même ligne ou juste après. */
 const NOMS = { maths: /math/i, fr: /fran[cç]ais/i, svt: /s\.?\s?v\.?\s?t\b|sciences?\s+(de\s+la\s+)?vie/i, hg: /hist/i, pc: /phys/i, techno: /techno/i, gen: /moyenne\s+g[ée]n[ée]rale/i };
