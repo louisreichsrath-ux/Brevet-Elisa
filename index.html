@@ -13,7 +13,8 @@
 </head>
 <body>
 <div id="app"></div>
-<nav id="nav" aria-label="Menu principal"></nav>
+<div id="bas"><button id="voix" type="button" role="switch" data-act="rlire"></button>
+<nav id="nav" aria-label="Menu principal"></nav></div>
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg" aria-labelledby="dlgt"><div>
   <h2 id="dlgt">Qu’est-ce qui te gêne ?</h2>
@@ -21,6 +22,14 @@
   <button class="btn gris" data-act="sig">Je ne comprends pas</button>
   <button class="btn gris" data-act="sig">Il y a une faute ou un bug</button>
   <button class="lienb" data-act="fermer">Annuler</button>
+</div></dialog>
+<dialog id="dlgmic" aria-labelledby="dlgmt"><div>
+  <h2 id="dlgmt">Répondre à voix haute ?</h2>
+  <p>Pour comprendre ta voix, le navigateur peut l’envoyer à son éditeur, par exemple Google avec Chrome. L’application, elle, n’enregistre pas ta voix.</p>
+  <p>L’écoute commence seulement quand tu touches le bouton. Ne dis ni ton nom, ni ton adresse. Demande l’accord d’un parent avant d’accepter.</p>
+  <p>Tu peux tout arrêter dans Réglages.</p>
+  <button class="btn" data-act="micoui">Nous sommes d’accord</button>
+  <button class="btn gris" data-act="micnon">Non, je réponds avec les boutons</button>
 </div></dialog>
 <noscript>Cette application a besoin de JavaScript.</noscript>
 <script src="content/chapitres.js"></script>
@@ -42,6 +51,7 @@
 <script src="js/vues.js"></script>
 <script src="js/examen.js"></script>
 <script src="js/reglages.js"></script>
+<script src="js/aides.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

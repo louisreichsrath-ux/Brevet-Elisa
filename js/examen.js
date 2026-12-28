@@ -49,7 +49,7 @@ A.refaire = () => aller('epreuve/' + E.k + '/refaire');
 /* Dictée : lecture par la voix de l'appareil */
 let D = { i: -1 };
 const taire = () => { try { speechSynthesis.cancel(); } catch { /* pas de voix */ } D.i = -1; };
-const voix = () => window.speechSynthesis ? speechSynthesis.getVoices().find(v => /^fr/i.test(v.lang)) : null;
+const voix = () => window.speechSynthesis ? (l => l.find(v => v.localService && /^fr[-_]FR/i.test(v.lang)) || l.find(v => v.localService) || l[0])(speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang))) : null;
 function parler(t, lent) { const m = $('#sonm'); if (!window.speechSynthesis) { m.textContent = 'Ton navigateur ne sait pas lire à voix haute. Demande à quelqu’un de te dicter le texte.'; return; } speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; u.rate = lent ? .65 : .85; const v = voix(); if (v) u.voice = v; u.onerror = ev => { if (ev.error !== 'canceled' && ev.error !== 'interrupted') m.textContent = 'La lecture ne fonctionne pas ici. Demande à quelqu’un de te dicter le texte.'; }; speechSynthesis.speak(u); }
 const texteD = e => e.closest('.son').dataset.txt, phrases = t => t.match(/[^.!?;,]+[.!?;,]+/g).reduce((a, p) => { if (a.length && a[a.length - 1].length < 30) a[a.length - 1] += p; else a.push(p); return a; }, []);
 const lirep = p => p.trim().replace(/,/g, ', virgule,').replace(/;/g, ', point-virgule,').replace(/\.$/, '. Point.');

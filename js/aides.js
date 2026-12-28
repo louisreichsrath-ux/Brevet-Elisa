@@ -1,0 +1,113 @@
+/* Lecture à voix haute, réponse orale (après accord), tutoriel et aide de chaque page. */
+const HAUT = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+/* Un texte écrit devient un texte à dire : fractions, puissances, symboles. */
+function enMots(t) {
+  return String(t).replace(/\[\[(.+?)\|(.+?)\]\]/g, ' $1 sur $2 ').replace(/\*\*|<[^>]+>/g, '').replace(/\bcm²/g, 'centimètres carrés').replace(/\bcm³/g, 'centimètres cubes').replace(/\bm²/g, 'mètres carrés').replace(/\bm³/g, 'mètres cubes')
+    .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => m === '²' ? ' au carré' : m === '³' ? ' au cube' : ' puissance ' + [...m].map(c => HAUT[c]).join('').replace('-', 'moins '))
+    .replace(/_{2,}|…{2,}|\.{4,}/g, ' à compléter ').replace(/×/g, ' fois ').replace(/÷/g, ' divisé par ').replace(/=/g, ' égale ').replace(/≈/g, ' environ égal à ').replace(/≤/g, ' inférieur ou égal à ').replace(/≥/g, ' supérieur ou égal à ').replace(/√/g, ' racine carrée de ').replace(/(^|[\s(])[−–-]\s?(?=[\dxa-z])/g, '$1 moins ').replace(/−/g, ' moins ').replace(/→/g, ' donne ').replace(/[«»]/g, '').replace(/\s+/g, ' ').trim();
+}
+function dis(t) {
+  if (!S.pref.lire) return;
+  if (!window.speechSynthesis) return toast('Ce navigateur ne sait pas lire à voix haute.');
+  taire(); const l = t.match(/[^.!?:;]+[.!?:;]*/g) || [], v = voix(); /* phrase par phrase : certains navigateurs coupent les textes longs */
+  l.forEach(p => { const u = new SpeechSynthesisUtterance(p.trim()); u.lang = 'fr-FR'; u.rate = .95; if (v) u.voice = v; speechSynthesis.speak(u); });
+}
+const texteQuestion = () => { if (Q?.it) { const it = Q.it; return enMots(it.q) + (/[.?!]$/.test(it.q) ? ' ' : '. ') + (it.type === 'qcm' ? it.choix.map((c, i) => 'Réponse ' + 'ABCD'[i] + ' : ' + enMots(c)).join('. ') + '.' : ''); } return X ? enMots(CONTENU[X.id].exos[X.i][1]) : ''; };
+A.lireq = () => dis(texteQuestion());
+A.lirec = () => { if (Q?.rep) dis((Q.rep.s >= .75 ? 'Bien vu. ' : 'La réponse est : ' + enMots(Q.it.type === 'qcm' ? Q.it.bon : Q.it.rep[0]) + '. ') + enMots(Q.it.exp)); else if (X?.r) dis(enMots(CONTENU[X.id].exos[X.i][3])); };
+const lireAussi = t => S.pref.lire ? `<button class="lienb" data-act="lirec">${ic('son', 18)} ${t}</button>` : '';
+A.liref = e => { const d = CONTENU[e.dataset.id]; dis('L’essentiel. ' + d.e.map(enMots).join('. ') + '. Exemple. ' + enMots(d.x) + '. Le piège. ' + enMots(d.p)); };
+/* Bouton visible sur tous les écrans : il autorise ou coupe la lecture. Coupé au départ. */
+const barreVoix = () => { const b = $('#voix'); b.setAttribute('aria-checked', !!S.pref.lire); b.innerHTML = `${ic('son', 20)}<span>Lecture à voix haute</span><i></i>`; };
+function lectureAuto(nom) { if (S.pref.lire && nom === 'quiz' && Q?.it && !Q.rep && Q.lu !== Q.it) { Q.lu = Q.it; dis(texteQuestion()); } }
+
+/* Réponse orale. Rien n'est écouté avant l'accord, et chaque écoute commence par un appui. */
+const SR = () => window.SpeechRecognition || window.webkitSpeechRecognition;
+let R0 = null; /* écoute en cours */
+const barreAudio = () => !S.pref.lire && !SR() ? '' : `<div class="row wrap audio">${S.pref.lire ? `<button class="btn gris" data-act="lireq">${ic('son', 20)} Réécouter</button>` : ''}${SR() ? `<button class="btn gris" data-act="micro" aria-pressed="${!!R0}">${ic('mic', 20)} ${R0 ? 'Je t’écoute…' : 'Répondre à voix haute'}</button>` : ''}</div><p class="info" id="micm" role="status"></p>`;
+const micMsg = t => { const e = $('#micm'); if (e) e.textContent = t; };
+const couper = () => { const r = R0; R0 = null; try { r?.abort(); } catch { /* déjà arrêtée */ } };
+A.micro = () => { if (R0) { try { R0.stop(); } catch { couper(); } return; } if (!S.pref.micro) { const d = $('#dlgmic'); d.dataset.go = 1; return d.showModal(); } ecouter(); };
+A.micoui = () => { const d = $('#dlgmic'), go = d.dataset.go; S.pref.micro = 1; save(); d.close(); if (go) ecouter(); else rendu(true); };
+A.micnon = () => { $('#dlgmic').close(); };
+async function ecouter() {
+  const C = SR(); if (!C || R0) return; taire(); const r = new C(), cible = Q?.it || X?.id + '/' + X?.i; r.lang = 'fr-FR'; r.maxAlternatives = 5; r.interimResults = false; r.continuous = false; R0 = r;
+  /* Si l'appareil sait reconnaître la voix sans internet, on l'impose : le son ne sort pas de l'appareil. */
+  try { if (await C.available?.({ langs: ['fr-FR'], processLocally: true }) === 'available') r.processLocally = true; } catch { /* non proposé par ce navigateur */ }
+  if (R0 !== r) return;
+  const bouton = on => { const b = $('[data-act=micro]'); if (b) { b.setAttribute('aria-pressed', on); b.lastChild.textContent = on ? ' Je t’écoute…' : ' Répondre à voix haute'; } };
+  let recu = false;
+  r.onresult = e => { recu = true; const l = [...e.results[0]].map(a => a.transcript.trim()).filter(Boolean); R0 = null; if ((Q?.it || X?.id + '/' + X?.i) === cible) entendu(l); };
+  r.onerror = e => { if (e.error === 'aborted') return; recu = true; micMsg({ 'not-allowed': 'Le micro est bloqué. Autorise-le dans les réglages du navigateur, ou réponds avec les boutons.', 'service-not-allowed': 'La reconnaissance vocale est bloquée ici. Réponds avec les boutons.', 'no-speech': 'Je n’ai rien entendu. Réessaie, plus près du micro.', network: 'Il faut internet pour reconnaître ta voix. Réponds avec les boutons.', 'audio-capture': 'Je ne trouve pas de micro.' }[e.error] || 'Ça n’a pas marché. Réessaie ou réponds avec les boutons.'); };
+  r.onend = () => { if (R0 === r) R0 = null; bouton(false); if (!recu) micMsg('Je n’ai rien entendu. Réessaie, plus près du micro.'); };
+  try { r.start(); bouton(true); micMsg(Q?.it?.type === 'qcm' ? 'Dis « réponse A », ou dis la réponse.' : 'Dis ta réponse.'); } catch { R0 = null; bouton(false); micMsg('Le micro ne démarre pas. Réponds avec les boutons.'); }
+}
+const simple = t => enMots(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+/* Quelle réponse a été dite ? D'abord le texte exact, puis la lettre ou le rang, puis les mots en commun. -1 si on n'est pas sûr. */
+function choixDit(l, choix) {
+  const C = choix.map(simple), D = l.map(simple).filter(Boolean);
+  for (const d of D) { const i = C.indexOf(d); if (i >= 0) return i; }
+  const LET = [['a', 'ah', 'as'], ['b', 'be', 'bee', 'bes'], ['c', 'ce', 'ces', 'ses', 'sait', 'c est'], ['d', 'de', 'des', 'dee']], RG = [['premiere', 'premier', '1', '1re', '1ere', 'un', 'une'], ['deuxieme', 'seconde', '2', '2e', 'deux'], ['troisieme', '3', '3e', 'trois'], ['quatrieme', 'derniere', '4', '4e', 'quatre']];
+  for (const d of D) { const m = d.match(/^(?:(?:c est |je dis |je choisis )?(?:la )?(?:reponse|lettre|proposition) )(?:la )?(.+)$/), x = m ? m[1] : d; let i = LET.findIndex(L => L.includes(x)); if (i < 0 && m) i = RG.findIndex(L => L.includes(x)); if (i < 0) i = RG.findIndex(L => 'la ' + L[0] === x || L[0] === x); if (i >= 0 && i < choix.length) return i; }
+  let best = [-1, 0], sec = 0; for (const d of D) { const M = new Set(d.split(' ')); C.forEach((c, i) => { const W = [...new Set(c.split(' '))], n = W.filter(w => M.has(w)).length, s = 2 * n / (W.length + M.size); if (i === best[0]) best[1] = Math.max(best[1], s); else if (s > best[1]) { sec = best[1]; best = [i, s]; } else sec = Math.max(sec, s); }); }
+  return best[1] >= .6 && best[1] - sec >= .15 ? best[0] : -1;
+}
+const MOTSN = { zero: 0, un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16, vingt: 20, trente: 30, quarante: 40, cinquante: 50, soixante: 60, cent: 100, mille: 1000 };
+const nombreDit = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').replace(/[a-z]+/g, m => m in MOTSN ? MOTSN[m] : m).replace(/\bmoins\s*/g, '-').replace(/\s*\bplus\b\s*/g, '+').replace(/\s*\bvirgule\b\s*/g, ',').replace(/\s*\bsur\b\s*/g, '/').replace(/\s*\bfois\b\s*/g, '×').replace(/\s*\bau carre\b/g, '²').replace(/\s*\bau cube\b/g, '³').replace(/\s*\begale?\b\s*/g, '=').replace(/(\d) (?=\d{3}\b)/g, '$1').trim();
+/* On montre toujours ce qui a été compris. C'est l'élève qui valide : une mauvaise écoute ne compte jamais comme une erreur. */
+function entendu(l) {
+  if (!l.length) return micMsg('Je n’ai rien entendu. Réessaie.');
+  if (Q?.it && !Q.rep && Q.it.type === 'qcm') { const i = choixDit(l, Q.it.choix); if (i < 0) return micMsg('J’ai entendu « ' + l[0] + ' », mais je ne sais pas quelle réponse choisir. Dis « réponse A », B, C ou D.'); Q.voc = { i, it: Q.it }; rendu(true); micMsg('J’ai entendu « ' + l[0] + ' ». Si c’est bien ça, valide.'); return $('[data-act=vocok]')?.focus(); }
+  const c = $('#rep'), t = $('#txt'); if (c && !c.disabled) { c.value = /\d/.test(nombreDit(l[0])) ? nombreDit(l[0]) : l[0]; micMsg('J’ai entendu « ' + l[0] + ' ». Corrige si besoin, puis valide.'); c.focus(); } else if (t && !t.disabled) { t.value = (t.value ? t.value.trimEnd() + ' ' : '') + l[0]; micMsg('C’est ajouté. Relis et corrige si besoin.'); }
+}
+A.vocok = () => { const v = Q?.voc; if (!v || v.it !== Q.it || Q.rep) return; Q.voc = null; repondre(Q.it.choix[v.i] === Q.it.bon ? 1 : 0, { i: v.i }); };
+
+/* Aide de chaque page : une phrase ou deux, repliable, et désactivable dans Réglages. */
+const AIDES = {
+  matieres: 'Touche une matière et coche les chapitres vus en classe. Tout le reste de l’application s’adapte à ces choix.',
+  matiere: 'La case à gauche dit que tu as vu le chapitre. La flèche à droite ouvre le chapitre.',
+  nouveau: 'Coche ce que tu viens de voir en classe. Quelques questions vérifient ensuite que c’est bien compris.',
+  evaluer: 'Choisis une matière et réponds sans chercher la réponse ailleurs. Le but est de savoir par où commencer.',
+  reviser: 'Choisis selon ton temps : Flash pour 5 ou 10 minutes, une séance pour 30 minutes ou une heure.',
+  ch: 'Suis les étapes dans l’ordre : la fiche, le QCM, puis les exercices.',
+  fiche: 'Lis l’essentiel, puis l’exemple. Le piège est l’erreur la plus fréquente à éviter.',
+  exos: 'Essaie d’abord sans l’indice. Pour les réponses rédigées, compare-toi honnêtement à la correction.',
+  erreurs: 'Tes questions ratées reviennent le lendemain, puis 3 jours et 7 jours après. Elles partent quand tu les réussis.',
+  automatismes: 'Des calculs rapides, sans calculatrice, comme dans la première partie de l’épreuve de maths.',
+  intensif: 'Chaque bonne réponse d’une mission ajoute une brique à ta tour. Une mission mélange calculs rapides et chapitres fragiles.',
+  methode: 'Ces méthodes servent dans plusieurs matières. Lis-en une avant de faire un exercice du même type.',
+  oral: 'Prépare ta soutenance étape par étape, puis chronomètre-toi.',
+  calendrier: 'Choisis tes jours et ton temps, puis crée ton calendrier. Les chapitres fragiles passent en premier.',
+  agenda: 'Tu enregistres un fichier, puis tu l’ouvres dans Google Agenda sur un ordinateur.',
+  brevet: 'Les épreuves sont chronométrées et de plus en plus difficiles. Tu peux faire une pause et reprendre plus tard.',
+  progres: 'Change de matière en haut. Le radar montre tes points forts, la courbe montre ton évolution.',
+  profil: 'Ajoute ton bulletin en PDF ou écris tes moyennes. Elles servent à choisir ton niveau de départ.',
+  reglages: 'Tu peux installer l’application, la mettre à jour, changer d’appareil, et choisir les aides.' };
+const aideActive = () => S.pref.aide !== 0;
+const aidePage = nom => aideActive() && AIDES[nom] ? `<details class="aidec" ${S.pref.aidevu?.[nom] ? '' : 'open'}><summary data-act="aidec" data-n="${nom}">${ic('bulb', 20)} Aide sur cette page</summary><p>${AIDES[nom]}</p></details>` : '';
+A.aidec = e => { const ferme = e.parentElement.open; (S.pref.aidevu ||= {})[e.dataset.n] = ferme ? 1 : 0; save(); };
+
+/* Tutoriel : court, à passer quand on veut, à revoir dans Réglages. */
+const TUTO = [
+  ['wow', 'Bonjour, moi c’est Baghera !', 'Je t’accompagne jusqu’au brevet. Je te montre l’application en sept petites étapes.', null],
+  ['ok', '1. Coche ce que tu as vu', 'Dans Matières, ouvre une matière et coche les chapitres vus en classe. Je ne te questionne que sur ceux-là. Au collège, tu avances ? Touche « J’ai vu un nouveau chapitre ».', 'list'],
+  ['ok', '2. Fais une petite évaluation', 'Dix questions au maximum par matière. Ce n’est pas une note : c’est pour savoir par où commencer.', 'check'],
+  ['ok', '3. Révise selon ton temps', 'Dans Réviser, choisis 5 minutes, 30 minutes ou une heure. Chaque chapitre a sa fiche, son QCM et ses exercices. Les questions s’adaptent à ton niveau.', 'book'],
+  ['hm', '4. Tes erreurs t’aident', 'Une question ratée revient le lendemain, puis quelques jours après. Quand tu la réussis plusieurs fois, elle disparaît.', 'loop'],
+  ['ok', '5. Entraîne-toi en vrai', 'Dans Brevet blanc, les épreuves sont chronométrées et notées comme à l’examen. Commence par la première marche.', 'clock'],
+  ['ok', '6. Regarde tes progrès', 'Dans Progrès, ton radar et ta courbe avancent avec toi. « Je suis prête » s’affiche quand une matière est solide.', 'bars'],
+  ['wow', '7. À toi de jouer', 'Active « Lecture à voix haute », en bas de l’écran, pour entendre les questions. Dans Réglages, tu peux aussi répondre à voix haute et couper les aides.', 'son']];
+V.tuto = n => {
+  const i = Math.min(TUTO.length - 1, Math.max(0, +n || 0)), [m, t, x, p] = TUTO[i], fin = i === TUTO.length - 1;
+  return { c: 'jaune', tab: 'reglages', haut: barre(i ? 'tuto/' + (i - 1) : 'matieres', 'Découvrir l’application', (i + 1) + ' sur ' + TUTO.length, `<div class="pts" aria-hidden="true">${TUTO.map((_, j) => `<i class="${j <= i ? 'ok' : ''}"></i>`).join('')}</div>`), h: `<div class="etroit tuto">${baghera(170, m)}<h2>${p ? ic(p, 26) + ' ' : ''}${t}</h2><p>${x}</p>${fin ? '<button class="btn" data-act="tutofin">C’est parti !</button>' : lien('tuto/' + (i + 1), 'Suivant')}${fin ? '' : '<button class="lienb" data-act="tutofin">Passer le tutoriel</button>'}</div>` };
+};
+A.tutofin = () => { S.pref.tuto = 1; save(); aller('matieres'); };
+A.tutonon = () => { S.pref.tuto = 1; save(); rendu(true); toast('Tu le retrouveras dans Réglages.'); };
+const inviteTuto = () => S.pref.tuto ? '' : `<section class="card tutoi"><h2>Première visite ?</h2><p>Je te montre l’application en une minute.</p><a class="btn" href="#/tuto">Voir le tutoriel</a><button class="lienb" data-act="tutonon">Non merci</button></section>`;
+
+/* Réglages : interrupteurs */
+const inter = (act, on, t, s) => `<button class="inter" role="switch" aria-checked="${!!on}" data-act="${act}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`;
+const reglagesAide = () => `<section class="card"><h2>Aide et voix</h2>${inter('raide', aideActive(), 'Aide sur chaque page', 'Une phrase d’explication en haut des pages.')}${inter('rlire', S.pref.lire, 'Lecture à voix haute', 'Les questions des quiz sont lues, et un bouton lit les fiches et les corrections. Le même bouton est visible sur tous les écrans.')}${SR() ? inter('rmicro', S.pref.micro, 'Répondre à voix haute', 'Demande ton accord. Ta voix peut être envoyée à l’éditeur du navigateur, par exemple Google.') : '<p class="info">Ce navigateur ne permet pas de répondre à voix haute.</p>'}<a class="btn gris" href="#/tuto">Revoir le tutoriel</a></section>`;
+A.raide = () => { S.pref.aide = aideActive() ? 0 : 1; if (S.pref.aide) S.pref.aidevu = {}; save(); rendu(true); };
+A.rlire = () => { S.pref.lire = S.pref.lire ? 0 : 1; if (!S.pref.lire) taire(); if (Q) Q.lu = null; save(); rendu(true); };
+A.rmicro = () => { if (S.pref.micro) { couper(); S.pref.micro = 0; save(); return rendu(true); } const d = $('#dlgmic'); delete d.dataset.go; d.showModal(); };
