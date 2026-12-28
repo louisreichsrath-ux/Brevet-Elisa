@@ -24,6 +24,7 @@ Les réponses et les moyennes restent dans le navigateur de l’appareil. Un bul
 ## Modifier
 
 - `content/` : chapitres, fiches, quiz, brevets blancs et sources.
+- `content/liens.js` : vidéos et cours gratuits par chapitre (titre, chaîne et accès vérifiés en décembre 2026).
 - `js/` : `moteur.js` (niveaux, calendrier, notes), `vues.js` et `examen.js` (écrans), `app.js` (navigation).
 - `sw.js` : changer `VERSION` à chaque modification, et ajouter les nouveaux fichiers à la liste.
 - `node tests/valider.js` vérifie les contenus et les calculs.

@@ -3,7 +3,7 @@ window.METHODES = [
   { id:'consigne', t:'Comprendre une consigne', ou:'Toutes les matières', src:['svtpre','sujets'],
     e:['Souligne le **verbe** : c’est lui qui dit quoi faire.','**Définir** : donner le sens précis. **Relever** ou **citer** : recopier un élément. **Décrire** : dire ce qu’on observe.','**Comparer** : donner des points communs et des différences, avec des valeurs. **Expliquer** : donner les causes, avec « car », « donc ».','**Justifier** : prouver par un document, un calcul ou une citation. **Démontrer** : enchaîner des propriétés.','Compte les réponses attendues. « Deux éléments justifiés » veut dire deux idées et deux preuves.'],
     t2:'Avant d’écrire, reformule la question avec tes mots.',
-    q:['La consigne dit « Comparez les deux courbes ». Que faut-il faire ?','Donner une ressemblance ou une différence avec des valeurs des deux courbes','Décrire une seule courbe','Expliquer le cours sans les courbes','Dire laquelle est la plus jolie','« Comparer » oblige à parler des deux, avec des chiffres.'] },
+    q:['La consigne dit « Comparez les deux courbes ». Que faut-il faire ?','Donner une ressemblance ou une différence avec des valeurs des deux courbes','Décrire une seule courbe','Expliquer le cours sans les courbes','Donner le titre et les axes de chaque courbe','« Comparer » oblige à parler des deux, avec des chiffres.'] },
   { id:'document', t:'Analyser un document', ou:'Histoire-géo, EMC, SVT, français', src:['grenoble','smhg'],
     e:['**Présente** : nature, auteur, date, sujet, destinataire.','**Prélève** : noms, dates, chiffres, mots importants. Cite entre guillemets.','**Explique** avec tes connaissances : pourquoi, dans quel contexte ?','**Relie** : que montrent les documents ensemble ?'],
     t2:'Une bonne réponse mélange toujours une information du document et une explication.',
@@ -11,11 +11,11 @@ window.METHODES = [
   { id:'graphique', t:'Lire un graphique ou un tableau', ou:'SVT, maths, physique, géographie', src:['svtpre','sujets'],
     e:['Lis le **titre**, les **axes** et les **unités**.','Donne la tendance générale : augmente, diminue, reste stable.','Appuie-toi sur **deux valeurs** au moins, avec l’unité.','Termine par une déduction : « j’en déduis que… ».'],
     t2:'Structure à retenir : je vois que… (valeurs), or je sais que… (cours), donc j’en déduis que…',
-    q:['Quelle phrase analyse le mieux une courbe ?','La proportion passe de 0 % à 70 % quand il y a 16 parasites, donc elle augmente fortement.','La courbe monte.','On voit une courbe bleue.','La proportion change.','Elle donne la tendance et des valeurs précises.'] },
+    q:['Quelle phrase analyse le mieux une courbe ?','La proportion passe de 0 % à 70 % quand il y a 16 parasites, donc elle augmente fortement.','La courbe monte.','La proportion dépend du nombre de parasites.','La proportion change.','Elle donne la tendance et des valeurs précises.'] },
   { id:'rediger', t:'Rédiger une réponse complète', ou:'Toutes les matières', src:['sujets','svtpre'],
     e:['Reprends les mots de la question dans ta première phrase.','Une idée par phrase, reliée par un **connecteur** : car, donc, en effet, cependant.','En maths : **je sais que… or… donc…**, puis une phrase de conclusion avec l’unité.','Évite « ça », « il y a », « des choses ». Cherche le mot précis.'],
     t2:'La qualité de la langue compte dans toutes les épreuves du brevet 2027.',
-    q:['Quelle conclusion est la meilleure en maths ?','Donc la longueur AC mesure environ 6,9 cm.','6,9','AC','Voilà.','On conclut par une phrase qui répond à la question, avec l’unité.'] },
+    q:['Quelle conclusion est la meilleure en maths ?','Donc la longueur AC mesure environ 6,9 cm.','6,9','La longueur AC mesure environ 6,9.','AC = 6,9 d’après la calculatrice.','On conclut par une phrase qui répond à la question, avec l’unité.'] },
   { id:'construit', t:'Réussir un développement construit', ou:'Histoire-géo', src:['smhg','sujets'],
     e:['Entoure les mots du sujet, puis note tes idées au brouillon.','Classe-les en **2 à 4 parties**, avec une idée principale chacune.','Une phrase d’introduction, un paragraphe par partie, une courte conclusion.','Histoire : au moins une **date** par partie. Géographie : un **exemple localisé** par affirmation.','Pas de « etc. » ni d’abréviations.'],
     t2:'Le sujet de référence 2027 demande au moins 30 lignes et compte 18 points sur 40.',
@@ -23,11 +23,11 @@ window.METHODES = [
   { id:'brouillon', t:'Utiliser son brouillon', ou:'Rédaction, développement construit, problèmes', src:['smfr','smhg'],
     e:['Le brouillon sert à **chercher et organiser**, pas à écrire deux fois tout le texte.','Mots-clés, flèches, tirets, tableau en deux colonnes.','Écris le plan, une phrase d’ouverture et une phrase de fin.','En maths, teste, fais un schéma, essaie des valeurs.'],
     t2:'Au brevet, laisse aussi des traces de recherche sur ta copie de maths : elles sont prises en compte.',
-    q:['À quoi sert surtout le brouillon ?','À organiser ses idées rapidement','À écrire tout au propre deux fois','À dessiner','À rien','Recopier un long texte fait perdre un temps précieux.'] },
+    q:['À quoi sert surtout le brouillon ?','À organiser ses idées rapidement','À écrire tout au propre deux fois','À recopier les questions du sujet','À écrire des idées que le correcteur lira aussi','Recopier un long texte fait perdre un temps précieux.'] },
   { id:'temps', t:'Gérer son temps', ou:'Toutes les épreuves', src:['epreuves','smfr'],
     e:['Lis **tout** le sujet avant de commencer.','Répartis ton temps selon les points. En français : 1 h 10 pour les questions, 20 min de dictée, 1 h 30 de rédaction.','Bloquée ? Laisse un espace, passe à la suite, reviens après.','Garde **10 minutes** pour relire.'],
     t2:'En maths, la partie 1 dure 20 minutes pour 6 points et se fait sans calculatrice.',
-    q:['Tu bloques depuis 5 minutes. Que fais-tu ?','Je laisse de la place et je continue','Je reste jusqu’à trouver','Je rends ma copie','Je barre tout','Les questions suivantes sont souvent indépendantes.'] },
+    q:['Tu bloques depuis 5 minutes. Que fais-tu ?','Je laisse de la place et je continue','Je reste jusqu’à trouver','Je recommence tout l’exercice','Je barre ce que j’ai écrit et je passe','Les questions suivantes sont souvent indépendantes.'] },
   { id:'relire', t:'Se relire et se corriger', ou:'Toutes les matières', src:['smfr','sujets'],
     e:['Fais plusieurs relectures courtes, avec **un seul objectif** à chaque fois.','1. Le verbe et son sujet. 2. Les pluriels et les féminins. 3. a/à, et/est, ce/se, ou/où. 4. La ponctuation.','En maths : l’unité, l’ordre de grandeur, la question posée.','Lis le texte à l’envers, phrase par phrase, pour mieux voir les fautes.'],
     t2:'Garde la liste de tes trois erreurs les plus fréquentes et cherche-les en premier.',
@@ -47,7 +47,7 @@ window.METHODES = [
   { id:'stress', t:'Garder confiance le jour J', ou:'Avant et pendant l’examen', src:['csen'],
     e:['La veille : prépare tes affaires, relis tes fiches courtes, couche-toi tôt.','Commence par une question que tu sais faire.','Si le stress monte : pose ton stylo, inspire doucement, souffle plus longtemps que tu n’inspires, trois fois.','Une question ratée ne fait pas une épreuve ratée.'],
     t2:'Si l’inquiétude dure ou t’empêche de dormir, parles-en à un adulte de confiance ou à l’infirmière du collège.',
-    q:['Que faire en premier quand le sujet te paraît difficile ?','Commencer par une question que tu sais faire','Quitter la salle','Tout écrire très vite','Attendre la fin','Un premier succès aide à se lancer.'] }
+    q:['Que faire en premier quand le sujet te paraît difficile ?','Commencer par une question que tu sais faire','Rester sur la première question jusqu’à la réussir','Tout écrire très vite','Répondre au hasard partout','Un premier succès aide à se lancer.'] }
 ];
 
 /* Oral du brevet. Règles : page officielle « Les épreuves du DNB » (Éduscol). */

@@ -2,15 +2,29 @@
 const TABS = [['matieres', 'Matières', 'list'], ['reviser', 'Réviser', 'book'], ['brevet', 'Brevet blanc', 'clock'], ['progres', 'Progrès', 'bars'], ['reglages', 'Réglages', 'gear']];
 const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'reviser', automatismes: 'reviser', intensif: 'reviser', calendrier: 'reviser', methode: 'reviser', oral: 'reviser', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
 function aller(h, remplace) { const u = '#/' + h; if (location.hash === u) return rendu(); if (remplace) { history.replaceState(null, '', u); rendu(); } else location.hash = u; }
+/* Ce qui est resté en route : une série de questions (gardée tant que l'app est ouverte) ou une épreuve (gardée sur l'appareil). */
+const LANCE = ['mini', 'flash', 'qcm', 'erreurs', 'evaluation', 'automatismes'];
+let SERIE = null;
+const enCours = () => Object.keys(S.exam).filter(k => S.exam[k].etat === 'cours' && trouveEp(k)[1]);
+function reprises(nom) {
+  if (['quiz', 'epreuve', 'tuto', 'import'].includes(nom)) return '';
+  const k = ['matieres', 'reviser', 'brevet'].includes(nom) && enCours()[0], [br, ep] = k ? trouveEp(k) : [], carte = (t, s, a) => `<section class="card reprise"><p><b>${t}</b><br>${s}</p><div class="row wrap">${a}</div></section>`;
+  return (SERIE ? carte(SERIE.titre + ' en pause', SERIE.total ? `Question ${SERIE.i} sur ${SERIE.total}.` : pl(SERIE.res.length, 'réponse donnée', 'réponses données') + '.', '<button class="btn" data-act="serie">Reprendre ma série</button><button class="lienb" data-act="seriefin">Arrêter</button>') : '') + (ep ? carte(ep.titre + ' en pause', `${br.titre}. Il te reste ${mmss(S.exam[k].rest)}.`, `<button class="btn" data-act="reprex" data-k="${k}">Reprendre mon épreuve</button>`) : '');
+}
+A.serie = () => { if (!SERIE) return; Q = SERIE; SERIE = null; if (Q.fin) Q.fin = Date.now() + Q.reste; aller('quiz'); };
+A.seriefin = () => { SERIE = null; rendu(true); };
+A.reprex = e => { S.exam[e.dataset.k].pause = 0; save(); aller('epreuve/' + e.dataset.k); };
 function rendu(garde) {
   const [r, ...a] = location.hash.replace(/^#\/?/, '').split('/'), nom = V[r] ? r : 'matieres';
-  if (nom !== 'quiz' && Q && !garde) { if (Q.termine || !['mini', 'flash', 'qcm', 'erreurs', 'evaluation', 'automatismes'].includes(nom)) Q = null; }
-  if (nom !== 'epreuve') taire(); if (R0) couper(); if (nom !== 'exos') X = null; if (nom !== 'oral') O.t = null; if (nom !== 'nouveau') O.nv = null;
+  if (nom !== 'quiz' && Q && !garde && !Q.termine && Q.it && !LANCE.includes(nom)) { SERIE = Q; if (Q.fin) Q.reste = Math.max(1000, Q.fin - Date.now()); }
+  if (nom !== 'quiz' && Q && !garde) { if (Q.termine || !LANCE.includes(nom)) Q = null; }
+  if (nom !== 'epreuve') taire(); if (R0) couper(); if (nom !== 'reglages') O.raz = O.ann = 0; if (nom !== 'import') O.rmp = 0; if (nom !== 'epreuve' && E && st()?.etat === 'cours' && !st().pause) { st().pause = 1; save(); } if (nom !== 'oral') O.t = null; if (nom !== 'nouveau') O.nv = null;
   const v = V[nom](...a.map(decodeURIComponent)); if (!v) return; /* la vue a redirigé */
   const app = $('#app'), y = scrollY, ouverts = garde ? [...app.querySelectorAll('details')].map(d => d.open) : null;
   app.className = 'c-' + v.c; const tab = v.tab || DE[nom] || nom;
-  app.innerHTML = v.haut + `<main id="contenu">${aidePage(nom)}${v.h}</main>`;
+  app.innerHTML = v.haut + `<main id="contenu">${reprises(nom)}${aidePage(nom)}${v.h}</main>`;
   if (ouverts) app.querySelectorAll('details').forEach((d, i) => { if (ouverts[i] != null) d.open = ouverts[i]; });
+  document.body.classList.toggle('seul', (nom === 'quiz' && !!Q?.it) || nom === 'exos' && !!X || (nom === 'epreuve' && !!E && st()?.etat === 'cours'));
   $('#nav').innerHTML = `<span class="logo">${baghera(64)}<b>Objectif brevet</b></span>` + TABS.map(([h, t, i]) => `<a href="#/${h}" ${h === tab ? 'aria-current="page"' : ''}><span>${ic(i)}</span>${t}</a>`).join('');
   document.title = ($('h1', app)?.textContent || 'Révisions') + ' · Objectif brevet';
   const on = $('.onglet[aria-current]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - 60;
@@ -21,11 +35,17 @@ let tt; const toast = t => { const e = $('#toast'); e.textContent = t; e.hidden 
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && b.tagName !== 'FORM') A[b.dataset.act]?.(b); });
 document.addEventListener('submit', e => { const f = e.target; if (f.dataset.act) { e.preventDefault(); A[f.dataset.act](f); } });
 document.addEventListener('input', e => { const r = e.target.dataset.rep; if (r && E) { st().rep[r] = e.target.value; clearTimeout(document._s); document._s = setTimeout(save, 400); } });
+document.addEventListener('focusout', e => { if (e.target.dataset?.rep && E) save(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 document.addEventListener('change', e => { const c = e.target.dataset.chg; if (c === 'cible') { S.pref.cible = e.target.value; save(); } if (c === 'pdf' && e.target.files[0]) lirePdf(e.target.files[0]); if (c === 'imp' && e.target.files[0]) { lireImport(e.target.files[0]); e.target.value = ''; } if (c === 'heure' && e.target.value) { S.pref.heure = e.target.value; save(); } });
 /* Courbe : le point le plus proche du doigt ou de la souris affiche sa valeur. */
-const survol = e => { const c = e.target.closest?.('.courbe'); document.querySelectorAll('.courbe').forEach(x => { if (x !== c) lache(x); }); if (!c) return; const s = $('svg', c), r = s.getBoundingClientRect(), k = 340 / r.width, x = (e.clientX - r.left) * k, P = JSON.parse(c.dataset.pts), p = P.reduce((a, b) => Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a), v = $('.vis', c), l = $('.cur', c), b = $('.bulle', c); v.removeAttribute('hidden'); l.removeAttribute('hidden'); v.setAttribute('cx', p.x); v.setAttribute('cy', p.y); l.setAttribute('transform', `translate(${p.x} 0)`); b.hidden = false; b.innerHTML = `<b>${esc(p.t)}</b> ${esc(p.d)}`; b.style.left = Math.min(r.width - 70, Math.max(60, p.x / k)) + 'px'; };
+const survol = e => { if (!$('.courbe')) return; const c = e.target.closest?.('.courbe'); document.querySelectorAll('.courbe').forEach(x => { if (x !== c) lache(x); }); if (!c) return; const s = $('svg', c), r = s.getBoundingClientRect(), k = 340 / r.width, x = (e.clientX - r.left) * k, P = JSON.parse(c.dataset.pts), p = P.reduce((a, b) => Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a), v = $('.vis', c), l = $('.cur', c), b = $('.bulle', c); v.removeAttribute('hidden'); l.removeAttribute('hidden'); v.setAttribute('cx', p.x); v.setAttribute('cy', p.y); l.setAttribute('transform', `translate(${p.x} 0)`); b.hidden = false; b.innerHTML = `<b>${esc(p.t)}</b> ${esc(p.d)}`; b.style.left = Math.min(r.width - 70, Math.max(60, p.x / k)) + 'px'; };
 const lache = c => { $('.bulle', c).hidden = true; $('.vis', c).setAttribute('hidden', ''); $('.cur', c).setAttribute('hidden', ''); };
 document.addEventListener('pointermove', survol); document.addEventListener('pointerdown', survol);
+/* Clavier d'ordinateur : A, B, C, D ou 1, 2, 3, 4 pour répondre à un QCM. Entrée passe à la suite. */
+document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('input,textarea,select,dialog') || !Q?.it || Q.rep || Q.it.type !== 'qcm') return; const k = e.key.toLowerCase(), i = Math.max('abcd'.indexOf(k), '1234'.indexOf(k)), b = i >= 0 && k.length === 1 && document.querySelectorAll('.choix button')[i]; if (b) { e.preventDefault(); b.click(); } });
+/* Barre de symboles : le clavier du téléphone reste ouvert et le signe s'ajoute à l'endroit du curseur. */
+document.addEventListener('pointerdown', e => { if (e.target.closest('.symb button')) e.preventDefault(); });
+A.symb = b => { const c = b.closest('form,.q')?.querySelector('input'); if (!c || c.disabled) return; if (document.activeElement !== c) c.focus({ preventScroll: true }); c.setRangeText(b.dataset.s, c.selectionStart, c.selectionEnd, 'end'); c.dispatchEvent(new Event('input', { bubbles: true })); };
 /* Une seconde : chrono du quiz, de l'épreuve et de l'oral */
 let dern = Date.now();
 function tic() {
@@ -37,5 +57,6 @@ setInterval(() => { const n = Date.now(), d = (n - dern) / 1000; dern = n; if ($
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); INST = e; if (location.hash === '#/reglages') rendu(true); }); addEventListener('appinstalled', () => { INST = null; toast('L’application est installée.'); });
 addEventListener('hashchange', () => rendu()); addEventListener('pagehide', save);
 history.replaceState(null, '', location.pathname + location.search + '#/matieres'); /* on ouvre toujours sur les matières */
+enCours().forEach(k => { S.exam[k].pause = 1; }); /* une épreuve interrompue attend qu'on la reprenne */
 rendu();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { const deja = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('controllerchange', () => { if (!deja) return; MAJ = true; if (location.hash === '#/reglages') rendu(true); else toast('Une nouvelle version est prête. Ferme l’application, puis rouvre-la.'); }); }
