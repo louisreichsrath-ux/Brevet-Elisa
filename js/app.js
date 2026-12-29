@@ -1,6 +1,6 @@
 /* Navigation, événements, chronomètres, installation. */
 const TABS = [['matieres', 'Matières', 'list'], ['reviser', 'Réviser', 'book'], ['autrement', 'Autrement', 'bulb'], ['videos', 'Vidéos', 'lire'], ['brevet', 'Brevet', 'clock'], ['progres', 'Progrès', 'bars'], ['reglages', 'Réglages', 'gear']];
-const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'autrement', automatismes: 'autrement', intensif: 'autrement', calendrier: 'autrement', methode: 'autrement', oral: 'autrement', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', schema: 'autrement', schemas: 'autrement', semaine: 'progres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
+const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'autrement', automatismes: 'autrement', intensif: 'autrement', calendrier: 'autrement', methode: 'autrement', oral: 'autrement', jeu: 'autrement', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', schema: 'autrement', schemas: 'autrement', semaine: 'progres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
 function aller(h, remplace) { const u = '#/' + h; if (location.hash === u) return rendu(); if (remplace) { history.replaceState(null, '', u); rendu(); } else location.hash = u; }
 /* Ce qui est resté en route : une série de questions (gardée tant que l'app est ouverte) ou une épreuve (gardée sur l'appareil). */
 const LANCE = ['mini', 'flash', 'qcm', 'erreurs', 'evaluation', 'automatismes'];
@@ -23,12 +23,12 @@ function retrouverSerie() {
     const suite = q.suite, orig = q.next; delete q.suite; q.next = () => suite.shift() || (q.total ? null : orig?.() || null); SERIE = q;
   } catch { /* série illisible : on l'oublie */ }
 }
-alerteSauve = () => toast('Attention : tes réponses ne sont plus enregistrées sur cet appareil. Ouvre Réglages, avec la roue dentée en haut.', 9000);
+alerteSauve = () => toast('Attention : tes réponses ne sont plus enregistrées sur cet appareil. Ouvre Réglages.', 9000);
 const enCours = () => Object.keys(S.exam).filter(k => S.exam[k].etat === 'cours' && trouveEp(k)[1]);
 function reprises(nom) {
   if (['quiz', 'epreuve', 'tuto', 'import'].includes(nom)) return '';
   const k = ['matieres', 'reviser', 'autrement', 'brevet'].includes(nom) && enCours()[0], [br, ep] = k ? trouveEp(k) : [], carte = (t, s, a) => `<section class="card reprise"><p><b>${t}</b><br>${s}</p><div class="row wrap">${a}</div></section>`;
-  return (saveOK ? '' : carte('Tes réponses ne sont plus enregistrées', 'La mémoire de cet appareil est pleine ou bloquée. Libère de la place, et garde une copie de tes progrès avant de fermer l’application.', '<a class="btn" href="#/reglages">Garder une copie</a>')) + (SERIE ? carte(SERIE.titre + ' en pause', SERIE.total ? `Question ${SERIE.i} sur ${SERIE.total}.` : pl(SERIE.res.length, 'réponse donnée', 'réponses données') + '.', '<button class="btn" data-act="serie">Reprendre ma série</button><button class="lienb" data-act="seriefin">Arrêter</button>') : '') + (ep ? carte(ep.titre + ' en pause', `${br.titre}. Il te reste ${mmss(S.exam[k].rest)}.`, `<button class="btn" data-act="reprex" data-k="${k}">Reprendre mon épreuve</button>`) : '');
+  return (saveOK ? '' : carte('Tes réponses ne sont plus enregistrées', 'La mémoire de cet appareil est pleine ou bloquée. Libère de la place, et garde une copie de tes progrès avant de fermer l’application.', '<a class="btn" href="#/reglages/copie">Garder une copie</a>')) + (SERIE ? carte(SERIE.titre + ' en pause', SERIE.total ? `Question ${SERIE.i} sur ${SERIE.total}.` : pl(SERIE.res.length, 'réponse donnée', 'réponses données') + '.', '<button class="btn" data-act="serie">Reprendre ma série</button><button class="lienb" data-act="seriefin">Arrêter</button>') : '') + (ep ? carte(ep.titre + ' en pause', `${br.titre}. Il te reste ${mmss(S.exam[k].rest)}.`, `<button class="btn" data-act="reprex" data-k="${k}">Reprendre mon épreuve</button>`) : '');
 }
 A.serie = () => { if (!SERIE) return; Q = SERIE; SERIE = null; if (Q.fin) Q.fin = Date.now() + Q.reste; aller('quiz'); };
 A.seriefin = () => { SERIE = null; rendu(true); };
@@ -50,6 +50,7 @@ function rendu(garde) {
   document.title = ($('h1', app)?.textContent || 'Révisions') + ' · Objectif brevet';
   const on = $('.onglet[aria-current]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - 60;
   if (garde) scrollTo(0, y); else { scrollTo(0, 0); const h = $('h1', app); if (h && document.activeElement !== document.body) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  if (!garde && AIDES[nom] && S.pref.aidevu?.[nom] == null) { (S.pref.aidevu ||= {})[nom] = 1; save(); } /* l'aide s'ouvre seule la première fois, puis reste repliée */
   tic(); barreVoix(); lectureAuto(nom);
 }
 let tt; const toast = (t, ms = 3500) => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, ms); };

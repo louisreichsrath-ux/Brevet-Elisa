@@ -66,12 +66,12 @@ A.vocok = () => { const v = Q?.voc; if (!v || v.it !== Q.it || Q.rep) return; Q.
 
 /* Aide de chaque page : une phrase ou deux, repliable, et désactivable dans Réglages. */
 const AIDES = {
-  matieres: 'Touche une matière et coche les chapitres vus en classe. Tout le reste de l’application s’adapte à ces choix.',
-  matiere: 'La case à gauche dit que tu as vu le chapitre. La flèche à droite ouvre le chapitre.',
+  matieres: 'Touche une matière, puis coche les chapitres vus en classe.',
+  matiere: 'La case : je l’ai vu en classe. La flèche : j’ouvre le chapitre.',
   nouveau: 'Coche ce que tu viens de voir en classe. Quelques questions vérifient ensuite que c’est bien compris.',
-  evaluer: 'Choisis une matière et réponds sans chercher la réponse ailleurs. Le but est de savoir par où commencer.',
-  reviser: 'Choisis selon ton temps : Flash pour 5 ou 10 minutes, une séance pour 30 minutes ou une heure.',
-  autrement: 'Ici, tu revois tes erreurs, tu suis ton calendrier, tu apprends des méthodes et tu prépares l’oral.',
+  evaluer: 'Choisis une matière. Réponds sans chercher ailleurs, même si tu hésites.',
+  reviser: 'Choisis selon le temps que tu as.',
+  autrement: 'Tes erreurs, ton calendrier, l’oral, et des petits jeux pour faire une pause utile.',
   videos: 'Choisis une matière, puis touche un chapitre pour voir ses vidéos et ses cours. Ils s’ouvrent en dehors de l’application.',
   ch: 'Suis les étapes dans l’ordre : la fiche, le QCM, puis les exercices.',
   fiche: 'Lis l’essentiel, puis l’exemple. Le piège est l’erreur la plus fréquente à éviter.',
@@ -89,7 +89,7 @@ const AIDES = {
   brevet: 'Les épreuves sont chronométrées et de plus en plus difficiles. Tu peux faire une pause et reprendre plus tard.',
   progres: 'Change de matière en haut. Le radar montre tes points forts, la courbe montre ton évolution.',
   profil: 'Ajoute ton bulletin en PDF ou écris tes moyennes. Elles servent à choisir ton niveau de départ.',
-  reglages: 'Tu peux installer l’application, la mettre à jour, changer d’appareil, et choisir les aides.' };
+  reglages: 'Touche un titre pour l’ouvrir.' };
 const aideActive = () => S.pref.aide !== 0;
 const aidePage = nom => aideActive() && AIDES[nom] ? `<details class="aidec" ${S.pref.aidevu?.[nom] ? '' : 'open'}><summary data-act="aidec" data-n="${nom}">${ic('bulb', 20)} Aide sur cette page</summary><p>${AIDES[nom]}</p></details>` : '';
 A.aidec = e => { const ferme = e.parentElement.open; (S.pref.aidevu ||= {})[e.dataset.n] = ferme ? 1 : 0; save(); };
@@ -103,18 +103,18 @@ const TUTO = [
   ['hm', '4. Tes erreurs t’aident', 'Une question ratée revient le lendemain, puis quelques jours après. Quand tu la réussis plusieurs fois, elle disparaît.', 'loop'],
   ['ok', '5. Entraîne-toi en vrai', 'Dans Brevet blanc, les épreuves sont chronométrées et notées comme à l’examen. Commence par la première marche.', 'clock'],
   ['ok', '6. Regarde tes progrès', 'Dans Progrès, ton radar et ta courbe avancent avec toi. « Je suis prête » s’affiche quand une matière est solide.', 'bars'],
-  ['wow', '7. À toi de jouer', 'Active « Lecture à voix haute », en bas de l’écran, pour entendre les questions. Dans Réglages (la roue dentée en haut), tu peux aussi répondre à voix haute et couper les aides.', 'son']];
+  ['wow', '7. À toi de jouer', 'Active « Lecture à voix haute », en bas de l’écran, pour entendre les questions. Dans Réglages, tu peux aussi répondre à voix haute et couper les aides.', 'son']];
 V.tuto = n => {
   const i = Math.min(TUTO.length - 1, Math.max(0, +n || 0)), [m, t, x, p] = TUTO[i], fin = i === TUTO.length - 1;
   return { c: 'jaune', tab: 'reglages', haut: barre(i ? 'tuto/' + (i - 1) : 'matieres', 'Découvrir l’application', (i + 1) + ' sur ' + TUTO.length, `<div class="pts" aria-hidden="true">${TUTO.map((_, j) => `<i class="${j <= i ? 'ok' : ''}"></i>`).join('')}</div>`), h: `<div class="etroit tuto">${baghera(170, m)}<h2>${p ? ic(p, 26) + ' ' : ''}${t}</h2><p>${x}</p>${fin ? '<button class="btn" data-act="tutofin">C’est parti !</button>' : lien('tuto/' + (i + 1), 'Suivant')}${fin ? '' : '<button class="lienb" data-act="tutofin">Passer le tutoriel</button>'}</div>` };
 };
 A.tutofin = () => { S.pref.tuto = 1; save(); aller('matieres'); };
-A.tutonon = () => { S.pref.tuto = 1; save(); rendu(true); toast('Tu le retrouveras dans Réglages, avec la roue dentée en haut.'); };
-const inviteTuto = () => S.pref.tuto ? '' : `<section class="card tutoi"><h2>Première visite ?</h2><p>Je te montre l’application en une minute.</p><a class="btn" href="#/tuto">Voir le tutoriel</a><button class="lienb" data-act="tutonon">Non merci</button></section>`;
+A.tutonon = () => { S.pref.tuto = 1; save(); rendu(true); toast('Tu le retrouveras dans Réglages.'); };
+const inviteTuto = () => S.pref.tuto ? '' : `<section class="card tutoi"><p><b>Première visite ?</b> Je te montre tout en une minute.</p><div class="row wrap"><a class="btn gris" href="#/tuto">Voir le tutoriel</a><button class="lienb" data-act="tutonon">Non merci</button></div></section>`;
 
 /* Réglages : interrupteurs */
 const inter = (act, on, t, s) => `<button class="inter" role="switch" aria-checked="${!!on}" data-act="${act}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`;
-const reglagesAide = () => `<section class="card"><h2>Barre d’onglets</h2>${choixBarre()}</section><section class="card"><h2>Aide et voix</h2>${inter('raide', aideActive(), 'Aide sur chaque page', 'Une phrase d’explication en haut des pages.')}${inter('rlire', S.pref.lire, 'Lecture à voix haute', 'Les questions des quiz sont lues, et un bouton lit les fiches et les corrections. Le même bouton est visible sur tous les écrans.')}${SR() ? inter('rmicro', S.pref.micro, 'Répondre à voix haute', 'Demande ton accord. Ta voix peut être envoyée à l’éditeur du navigateur, par exemple Google.') : '<p class="info">Ce navigateur ne permet pas de répondre à voix haute.</p>'}${inter('rron', S.pref.ron !== 0, 'Ronron de Baghera', 'Un petit son quand tu la touches.')}${inter('rest', S.pref.est !== 0, 'Estimation sur 20', 'Dans Progrès, une estimation face au brevet. Tu peux la masquer si elle te stresse.')}<a class="btn gris" href="#/tuto">Revoir le tutoriel</a></section>`;
+const reglagesAide = () => pli(`<section class="card"><h2>Barre d’onglets</h2>${choixBarre()}</section>`) + pli(`<section class="card"><h2>Aide et voix</h2>${inter('raide', aideActive(), 'Aide sur chaque page', 'Une phrase d’explication en haut des pages.')}${inter('rlire', S.pref.lire, 'Lecture à voix haute', 'Les questions des quiz sont lues, et un bouton lit les fiches et les corrections. Le même bouton est visible sur tous les écrans.')}${SR() ? inter('rmicro', S.pref.micro, 'Répondre à voix haute', 'Demande ton accord. Ta voix peut être envoyée à l’éditeur du navigateur, par exemple Google.') : '<p class="info">Ce navigateur ne permet pas de répondre à voix haute.</p>'}${inter('rron', S.pref.ron !== 0, 'Ronron de Baghera', 'Un petit son quand tu la touches.')}${inter('rest', S.pref.est !== 0, 'Estimation sur 20', 'Dans Progrès, une estimation face au brevet. Tu peux la masquer si elle te stresse.')}<a class="btn gris" href="#/tuto">Revoir le tutoriel</a></section>`);
 A.raide = () => { S.pref.aide = aideActive() ? 0 : 1; if (S.pref.aide) S.pref.aidevu = {}; save(); rendu(true); };
 A.rron = () => { S.pref.ron = S.pref.ron === 0 ? 1 : 0; save(); rendu(true); if (S.pref.ron) ronronner(); };
 A.rest = () => { S.pref.est = S.pref.est === 0 ? 1 : 0; save(); rendu(true); };

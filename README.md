@@ -4,12 +4,12 @@ Application web de révision du brevet 2027 (DNB, série générale), pour un us
 
 - **Matières** : cocher les chapitres déjà vus en classe, voir la part du programme vue, puis faire une courte évaluation de départ. Un bouton ajoute les nouveaux chapitres.
 - **Réviser** : Flash (5 ou 10 min), séance (30 min ou 1 h), chapitres.
-- **Réviser autrement** (onglet « Autrement ») : « Mes erreurs », automatismes, maths intensif, calendrier, méthode, schémas, oral, bilan de la semaine.
+- **Réviser autrement** (onglet « Autrement ») : « Mes erreurs », automatismes, maths intensif, calendrier, méthode, schémas, oral, bilan de la semaine. Trois mini-jeux non notés : le compte est bon, l’intrus, dans l’ordre (`js/jeux.js`).
 - **Vidéos** : les vidéos et les cours gratuits, par matière et par chapitre. Ces médias sont indépendants, proposés en complément, ni relus ni validés sur le plan pédagogique.
 - **Brevet blanc** : quatre marches de difficulté croissante, chronométrées et corrigées, notées au barème de l’examen.
 - **Aides** : tutoriel, aide sur chaque page (désactivable), lecture à voix haute, réponse orale après accord (le navigateur peut envoyer la voix à son éditeur).
 - **Baghera**, la mascotte : image générée avec Gemini et fournie pour le projet, découpée puis animée dans `js/baghera.js`. Elle s'endort après 30 secondes sans activité, sauf pendant un chronomètre.
-- **Réglages** (la roue dentée, en haut de chaque page) : place de la barre d'onglets (haut, bas, gauche, droite, masquée), installation, version et mises à jour, transfert des progrès par fichier (réunir ou remplacer, avec confirmation), calendrier vers Google Agenda (.ics).
+- **Réglages** (dernier onglet) : place de la barre d'onglets (haut, bas, gauche, droite, masquée), installation, version et mises à jour, transfert des progrès par fichier (réunir ou remplacer, avec confirmation), calendrier vers Google Agenda (.ics).
 - **Progrès** : radar et courbe dans le temps par matière, repère « Je suis prête » calculé sur les résultats, axes à travailler, repère face au brevet.
 
 Les fiches, les quiz et le radar couvrent les sept matières (99 chapitres). Chaque chapitre renvoie vers des vidéos et des cours gratuits. 15 questions ou plus par chapitre en maths, français et SVT, 12 en histoire-géo et physique-chimie, grilles de relecture pour les réponses rédigées, causes des erreurs, schémas à compléter, bilan de la semaine et dernière ligne droite.
