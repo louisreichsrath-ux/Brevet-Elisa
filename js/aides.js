@@ -109,7 +109,7 @@ const TUTO = [
   ['wow', '8. Règle l’application à ton goût', 'Balaye la page pour changer d’onglet. Tu peux masquer ou déplacer la barre. Dans Réglages, choisis la lecture à voix haute, la réponse orale ou l’écran allumé.', 'gear']];
 V.tuto = n => {
   const i = Math.min(TUTO.length - 1, Math.max(0, +n || 0)), [m, t, x, p] = TUTO[i], fin = i === TUTO.length - 1;
-  return { c: 'jaune', tab: 'reglages', haut: barre(i ? 'tuto/' + (i - 1) : 'matieres', 'Découvrir l’application', (i + 1) + ' sur ' + TUTO.length, `<div class="pts" aria-hidden="true">${TUTO.map((_, j) => `<i class="${j <= i ? 'ok' : ''}"></i>`).join('')}</div>`), h: `<div class="etroit tuto">${baghera(170, m)}<h2>${p ? ic(p, 26) + ' ' : ''}${t}</h2><p>${x}</p>${fin ? '<button class="btn" data-act="tutofin">C’est parti !</button>' : lien('tuto/' + (i + 1), 'Suivant')}${fin ? '' : '<button class="lienb" data-act="tutofin">Passer le tutoriel</button>'}</div>` };
+  return { c: 'jaune', tab: 'reglages', haut: barre(i ? 'tuto/' + (i - 1) : 'matieres', 'Découvrir l’application', (i + 1) + ' sur ' + TUTO.length, `<div class="pts" aria-hidden="true">${TUTO.map((_, j) => `<i class="${j <= i ? 'ok' : ''}"></i>`).join('')}</div>`), h: `<div class="etroit tuto">${baghera(170, m, null)}<h2>${p ? ic(p, 26) + ' ' : ''}${t}</h2><p>${x}</p>${fin ? '<button class="btn" data-act="tutofin">C’est parti !</button>' : lien('tuto/' + (i + 1), 'Suivant')}${fin ? '' : '<button class="lienb" data-act="tutofin">Passer le tutoriel</button>'}</div>` };
 };
 A.tutofin = () => { S.pref.tuto = 2; save(); aller('matieres'); };
 A.tutonon = () => { S.pref.tuto = 2; save(); rendu(true); toast('Tu le retrouveras dans Réglages.'); };

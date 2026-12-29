@@ -102,7 +102,7 @@ let n = 0, ko = 0, titre = ''; const ok = (c, t) => { n++; if (!c) { ko++; conso
     const { onglets, texte } = await p.evaluate(() => ({ onglets: TABS.map(t => t[1]), texte: TUTO.map(t => t[2]).join(' ') }));
     for (const o of onglets) ok(texte.includes(o), 'onglet absent du tutoriel : ' + o);
     for (const [, l] of texte.matchAll(/« (.+?) »/g)) ok(js.includes(l), 'le tutoriel cite un bouton disparu : ' + l);
-    await aller(p, 'tuto', 200); for (let i = 1; i < n; i++) { ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'débordement étape ' + i); await p.click('main a.btn'); await p.waitForTimeout(80); }
+    await aller(p, 'tuto', 200); await p.evaluate(() => { vuActif = Date.now() - 31000; }); await p.waitForTimeout(1300); ok(await p.locator('.tuto .bag.dessin image[href*="baghera-tete"]').count() === 1 && !await p.locator('.tuto .film').count(), 'le tutoriel garde le dessin de Baghera'); for (let i = 1; i < n; i++) { ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'débordement étape ' + i); await p.click('main a.btn'); await p.waitForTimeout(80); }
     await p.click('[data-act=tutofin]'); await p.waitForTimeout(100); ok(await p.evaluate(() => S.pref.tuto) === 2 && !await p.locator('[href="#/tuto"]').count(), 'tutoriel terminé, plus d’invitation');
     await p.evaluate(() => { S.pref.tuto = 1; rendu(); }); ok(await p.locator('.tutom').count() === 1, 'nouvelle version proposée à qui a vu l’ancienne'); await p.click('.tutom button'); ok(await p.locator('.tutom').count() === 0, 'refus gardé'); await p.context().close();
   });

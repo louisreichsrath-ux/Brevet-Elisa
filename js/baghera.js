@@ -3,7 +3,7 @@ const ZZZ = '<g class="zzz" fill="#fff" stroke="#17171F" stroke-width="16" paint
 function baghera(h = 96, m = 'ok', t = tenue()) {
   const T = TENUES[t];
   const im = (n, x, y, l, t) => `<image href="img/baghera-${n}.webp" x="${x}" y="${y}" width="${l}" height="${t}"/>`;
-  const svg = d => `<svg class="bag m-${m}" data-m="${m}" data-h="${h}" aria-hidden="true" height="${h}" viewBox="0 0 ${T && m !== 'dodo' ? Math.round(T[0] * 1200 / 414) : 916} 1230">${d}</svg>`;
+  const svg = d => `<svg class="bag m-${m}${T || m === 'dodo' ? '' : ' dessin'}" data-m="${m}" data-h="${h}" aria-hidden="true" height="${h}" viewBox="0 0 ${T && m !== 'dodo' ? Math.round(T[0] * 1200 / 414) : 916} 1230">${d}</svg>`;
   if (m === 'dodo') return svg(`<g class="dort">${im('dodo', -70, 522, 1030, 693)}</g>${ZZZ}`);
   const oeil = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="33" fill="#343236"/><path d="M${x - r + 5} ${y + 6}q${r - 5} 34 ${2 * r - 10} 0" fill="none" stroke="#0E0E12" stroke-width="7" stroke-linecap="round"/>`;
   const etoile = (x, y) => `<path d="M${x} ${y - 70}l21 49 49 21-49 21-21 49-21-49-49-21 49-21z"/>`;
@@ -29,6 +29,7 @@ const boite = n => boites[n] ||= fetch(`img/anim-${n}.webp`).then(r => { if (!r.
 const oterFilm = b => { clearTimeout(b.fin); b.film = null; b.classList.remove('filme', 'fige'); b.querySelectorAll('.film,.zfilm').forEach(x => x.remove()); };
 /* « garde » : le film reste sur sa dernière image. Une adresse neuve à chaque fois, sinon le navigateur ne rejoue pas le film. */
 async function filmer(b, n, garde) {
+  if (b.classList.contains('dessin')) return; /* le dessin du tutoriel n'est pas le chat des films : il garde ses propres gestes */
   const jeton = b.film = { n, le: Date.now() }, f = await boite(n); if (b.film !== jeton || !b.isConnected) return; if (!f) { oterFilm(b); return; }
   const [W, H] = FILMS[n], vb = b.viewBox.baseVal.width, l = Math.min(vb + 330, W * 1200 / H), h = l * H / W, u = URL.createObjectURL(f);
   const im = document.createElementNS('http://www.w3.org/2000/svg', 'image'); Object.entries({ class: 'film', x: (vb - l) / 2, y: 1215 - h, width: l, height: h }).forEach(([k, v]) => im.setAttribute(k, v));
@@ -44,7 +45,7 @@ const feliciter = () => { if (!calme()) document.querySelectorAll('#app .bag.m-b
 let coinFin = 0;
 function endormir() {
   if (endormie || occupee()) return; endormie = true;
-  const l = visibles().filter(b => b.dataset.m !== 'dodo');
+  const l = visibles().filter(b => b.dataset.m !== 'dodo' && !b.classList.contains('dessin'));
   if (calme()) l.forEach(b => { b.insertAdjacentHTML('afterend', baghera(b.dataset.h, 'dodo')); b.nextElementSibling.classList.add('sieste'); b.classList.add('cachee'); });
   else l.forEach(b => filmer(b, 'endort', true));
   if (!l.length && !visibles().length) { clearTimeout(coinFin); document.getElementById('coin')?.remove(); const d = document.createElement('div'); d.id = 'coin'; d.innerHTML = baghera(84, 'dodo'); const bas = document.getElementById('bas').getBoundingClientRect(); d.style.bottom = (document.body.dataset.bar === 'bas' ? Math.max(0, innerHeight - bas.top) : 0) + 6 + 'px'; if (document.body.dataset.bar === 'droite') d.style.right = bas.width + 10 + 'px'; document.body.append(d); if (!calme()) filmer(d.firstChild, 'endort', true); }
