@@ -71,6 +71,7 @@ const AIDES = {
   nouveau: 'Coche ce que tu viens de voir en classe. Quelques questions vérifient ensuite que c’est bien compris.',
   evaluer: 'Choisis une matière et réponds sans chercher la réponse ailleurs. Le but est de savoir par où commencer.',
   reviser: 'Choisis selon ton temps : Flash pour 5 ou 10 minutes, une séance pour 30 minutes ou une heure.',
+  autrement: 'Ici, tu revois tes erreurs, tu suis ton calendrier, tu apprends des méthodes et tu prépares l’oral.',
   videos: 'Choisis une matière, puis touche un chapitre pour voir ses vidéos et ses cours. Ils s’ouvrent en dehors de l’application.',
   ch: 'Suis les étapes dans l’ordre : la fiche, le QCM, puis les exercices.',
   fiche: 'Lis l’essentiel, puis l’exemple. Le piège est l’erreur la plus fréquente à éviter.',
@@ -113,7 +114,7 @@ const inviteTuto = () => S.pref.tuto ? '' : `<section class="card tutoi"><h2>Pre
 
 /* Réglages : interrupteurs */
 const inter = (act, on, t, s) => `<button class="inter" role="switch" aria-checked="${!!on}" data-act="${act}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`;
-const reglagesAide = () => `<section class="card"><h2>Aide et voix</h2>${inter('raide', aideActive(), 'Aide sur chaque page', 'Une phrase d’explication en haut des pages.')}${inter('rlire', S.pref.lire, 'Lecture à voix haute', 'Les questions des quiz sont lues, et un bouton lit les fiches et les corrections. Le même bouton est visible sur tous les écrans.')}${SR() ? inter('rmicro', S.pref.micro, 'Répondre à voix haute', 'Demande ton accord. Ta voix peut être envoyée à l’éditeur du navigateur, par exemple Google.') : '<p class="info">Ce navigateur ne permet pas de répondre à voix haute.</p>'}${inter('rest', S.pref.est !== 0, 'Estimation sur 20', 'Dans Progrès, une estimation face au brevet. Tu peux la masquer si elle te stresse.')}<a class="btn gris" href="#/tuto">Revoir le tutoriel</a></section>`;
+const reglagesAide = () => `<section class="card"><h2>Barre d’onglets</h2>${choixBarre()}</section><section class="card"><h2>Aide et voix</h2>${inter('raide', aideActive(), 'Aide sur chaque page', 'Une phrase d’explication en haut des pages.')}${inter('rlire', S.pref.lire, 'Lecture à voix haute', 'Les questions des quiz sont lues, et un bouton lit les fiches et les corrections. Le même bouton est visible sur tous les écrans.')}${SR() ? inter('rmicro', S.pref.micro, 'Répondre à voix haute', 'Demande ton accord. Ta voix peut être envoyée à l’éditeur du navigateur, par exemple Google.') : '<p class="info">Ce navigateur ne permet pas de répondre à voix haute.</p>'}${inter('rest', S.pref.est !== 0, 'Estimation sur 20', 'Dans Progrès, une estimation face au brevet. Tu peux la masquer si elle te stresse.')}<a class="btn gris" href="#/tuto">Revoir le tutoriel</a></section>`;
 A.raide = () => { S.pref.aide = aideActive() ? 0 : 1; if (S.pref.aide) S.pref.aidevu = {}; save(); rendu(true); };
 A.rest = () => { S.pref.est = S.pref.est === 0 ? 1 : 0; save(); rendu(true); };
 A.rlire = () => { S.pref.lire = S.pref.lire ? 0 : 1; if (!S.pref.lire) taire(); if (Q) Q.lu = null; save(); rendu(true); };

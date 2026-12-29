@@ -1,6 +1,6 @@
 /* Navigation, événements, chronomètres, installation. */
-const TABS = [['matieres', 'Matières', 'list'], ['reviser', 'Réviser', 'book'], ['videos', 'Vidéos', 'lire'], ['brevet', 'Brevet blanc', 'clock'], ['progres', 'Progrès', 'bars'], ['reglages', 'Réglages', 'gear']];
-const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'reviser', automatismes: 'reviser', intensif: 'reviser', calendrier: 'reviser', methode: 'reviser', oral: 'reviser', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', schema: 'reviser', schemas: 'reviser', semaine: 'progres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
+const TABS = [['matieres', 'Matières', 'list'], ['reviser', 'Réviser', 'book'], ['autrement', 'Autrement', 'bulb'], ['videos', 'Vidéos', 'lire'], ['brevet', 'Brevet blanc', 'clock'], ['progres', 'Progrès', 'bars'], ['reglages', 'Réglages', 'gear']];
+const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'autrement', automatismes: 'autrement', intensif: 'autrement', calendrier: 'autrement', methode: 'autrement', oral: 'autrement', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', schema: 'autrement', schemas: 'autrement', semaine: 'progres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
 function aller(h, remplace) { const u = '#/' + h; if (location.hash === u) return rendu(); if (remplace) { history.replaceState(null, '', u); rendu(); } else location.hash = u; }
 /* Ce qui est resté en route : une série de questions (gardée tant que l'app est ouverte) ou une épreuve (gardée sur l'appareil). */
 const LANCE = ['mini', 'flash', 'qcm', 'erreurs', 'evaluation', 'automatismes'];
@@ -27,7 +27,7 @@ alerteSauve = () => toast('Attention : tes réponses ne sont plus enregistrées 
 const enCours = () => Object.keys(S.exam).filter(k => S.exam[k].etat === 'cours' && trouveEp(k)[1]);
 function reprises(nom) {
   if (['quiz', 'epreuve', 'tuto', 'import'].includes(nom)) return '';
-  const k = ['matieres', 'reviser', 'brevet'].includes(nom) && enCours()[0], [br, ep] = k ? trouveEp(k) : [], carte = (t, s, a) => `<section class="card reprise"><p><b>${t}</b><br>${s}</p><div class="row wrap">${a}</div></section>`;
+  const k = ['matieres', 'reviser', 'autrement', 'brevet'].includes(nom) && enCours()[0], [br, ep] = k ? trouveEp(k) : [], carte = (t, s, a) => `<section class="card reprise"><p><b>${t}</b><br>${s}</p><div class="row wrap">${a}</div></section>`;
   return (saveOK ? '' : carte('Tes réponses ne sont plus enregistrées', 'La mémoire de cet appareil est pleine ou bloquée. Libère de la place, et garde une copie de tes progrès avant de fermer l’application.', '<a class="btn" href="#/reglages">Garder une copie</a>')) + (SERIE ? carte(SERIE.titre + ' en pause', SERIE.total ? `Question ${SERIE.i} sur ${SERIE.total}.` : pl(SERIE.res.length, 'réponse donnée', 'réponses données') + '.', '<button class="btn" data-act="serie">Reprendre ma série</button><button class="lienb" data-act="seriefin">Arrêter</button>') : '') + (ep ? carte(ep.titre + ' en pause', `${br.titre}. Il te reste ${mmss(S.exam[k].rest)}.`, `<button class="btn" data-act="reprex" data-k="${k}">Reprendre mon épreuve</button>`) : '');
 }
 A.serie = () => { if (!SERIE) return; Q = SERIE; SERIE = null; if (Q.fin) Q.fin = Date.now() + Q.reste; aller('quiz'); };
@@ -45,6 +45,7 @@ function rendu(garde) {
   app.innerHTML = v.haut + `<main id="contenu">${reprises(nom)}${aidePage(nom)}${v.h}</main>`;
   if (ouverts) app.querySelectorAll('details').forEach((d, i) => { if (ouverts[i] != null) d.open = ouverts[i]; });
   document.body.classList.toggle('seul', (nom === 'quiz' && !!Q?.it) || nom === 'exos' && !!X || (nom === 'epreuve' && !!E && st()?.etat === 'cours'));
+  placerBarre();
   $('#nav').innerHTML = `<span class="logo">${baghera(64)}<b>Objectif brevet</b></span>` + TABS.map(([h, t, i]) => `<a href="#/${h}" ${h === tab ? 'aria-current="page"' : ''}><span>${ic(i)}</span>${t}</a>`).join('');
   document.title = ($('h1', app)?.textContent || 'Révisions') + ' · Objectif brevet';
   const on = $('.onglet[aria-current]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - 60;

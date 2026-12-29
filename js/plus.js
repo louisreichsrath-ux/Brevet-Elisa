@@ -58,7 +58,7 @@ A.schc = e => {
 A.schr = () => { Z = null; rendu(); };
 V.schemas = () => {
   const l = SCHEMAS.map((s, i) => ({ s, i })).filter(x => S.seen[x.s[0]]), M = ['svt', 'maths'].filter(m => l.some(x => CH[x.s[0]].mat === m));
-  return { c: 'violet', haut: barre('reviser', 'Schémas à compléter'), h: l.length ? dit('Place chaque légende sur le dessin. C’est un bon moyen de vérifier que tu as compris.') + M.map(m => `<h2 class="tit">${MATIERES[m].nom}</h2><div class="tuiles">${l.filter(x => CH[x.s[0]].mat === m).map(x => tuile('schema/' + x.i, m, x.s[2], CH[x.s[0]].nom)).join('')}</div>`).join('') : dit('Les schémas concernent la SVT et les maths. Coche d’abord les chapitres vus en classe.', 'hm') + lien('matieres', 'Choisir mes chapitres') };
+  return { c: 'violet', haut: barre('autrement', 'Schémas à compléter'), h: l.length ? dit('Place chaque légende sur le dessin. C’est un bon moyen de vérifier que tu as compris.') + M.map(m => `<h2 class="tit">${MATIERES[m].nom}</h2><div class="tuiles">${l.filter(x => CH[x.s[0]].mat === m).map(x => tuile('schema/' + x.i, m, x.s[2], CH[x.s[0]].nom)).join('')}</div>`).join('') : dit('Les schémas concernent la SVT et les maths. Coche d’abord les chapitres vus en classe.', 'hm') + lien('matieres', 'Choisir mes chapitres') };
 };
 
 /* Bilan de la semaine : les sept derniers jours. Rien n'est envoyé sans un appui sur « Partager ». */

@@ -15,7 +15,7 @@
 <div id="ouv" aria-hidden="true"><div><img src="img/logo.webp" width="720" height="720" alt=""><p>Révision de brevet</p></div></div>
 <script>try{if(sessionStorage.ouv)document.getElementById("ouv").remove();sessionStorage.ouv=1}catch(e){}</script>
 <div id="app"></div>
-<div id="bas"><button id="voix" type="button" role="switch" data-act="rlire"></button>
+<div id="bas"><div id="outils"><button id="voix" type="button" role="switch" data-act="rlire"></button><button id="barb" type="button" data-act="barre"></button></div>
 <nav id="nav" aria-label="Menu principal"></nav></div>
 <div id="toast" role="status" hidden></div>
 <dialog id="dlg" aria-labelledby="dlgt"><div>
@@ -33,6 +33,7 @@
   <button class="btn" data-act="micoui">Nous sommes d’accord</button>
   <button class="btn gris" data-act="micnon">Non, je réponds avec les boutons</button>
 </div></dialog>
+<dialog id="dlgbar" aria-labelledby="dlgbt"><div><h2 id="dlgbt">Barre d’onglets</h2><div id="dlgbc"></div><button class="btn" data-act="barfin">Terminé</button></div></dialog>
 <noscript>Cette application a besoin de JavaScript.</noscript>
 <script src="content/chapitres.js"></script>
 <script src="content/sources.js"></script>
@@ -65,6 +66,7 @@
 <script src="js/examen.js"></script>
 <script src="js/reglages.js"></script>
 <script src="js/aides.js"></script>
+<script src="js/onglets.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

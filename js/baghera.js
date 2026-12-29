@@ -23,7 +23,7 @@ function endormir() {
   if (endormie || occupee()) return; endormie = true;
   const l = visibles().filter(b => b.dataset.m !== 'dodo');
   l.forEach(b => { b.insertAdjacentHTML('afterend', baghera(b.dataset.h, 'dodo')); b.nextElementSibling.classList.add('sieste'); b.classList.add('cachee'); });
-  if (!l.length && !visibles().length) { const d = document.createElement('div'); d.id = 'coin'; d.innerHTML = baghera(84, 'dodo'); const bas = document.getElementById('bas').getBoundingClientRect(); d.style.bottom = (bas.width > innerWidth * .9 ? Math.max(0, innerHeight - bas.top) : 0) + 6 + 'px'; document.body.append(d); }
+  if (!l.length && !visibles().length) { const d = document.createElement('div'); d.id = 'coin'; d.innerHTML = baghera(84, 'dodo'); const bas = document.getElementById('bas').getBoundingClientRect(); d.style.bottom = (document.body.dataset.bar === 'bas' ? Math.max(0, innerHeight - bas.top) : 0) + 6 + 'px'; if (document.body.dataset.bar === 'droite') d.style.right = bas.width + 10 + 'px'; document.body.append(d); }
 }
 function reveiller() {
   vuActif = Date.now(); if (!endormie) return; endormie = false;
