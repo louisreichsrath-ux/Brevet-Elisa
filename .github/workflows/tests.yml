@@ -1,0 +1,42 @@
+# Tests lancés à chaque envoi : contenu des questions, puis interface dans un vrai navigateur.
+# Une nouvelle version passe d'abord par la branche « prochaine-version ». Elle ne rejoint « main », donc le site, que si tout est vert.
+name: Tests
+on:
+  push:
+    branches: [main, prochaine-version]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contenu:
+    name: Contenu des questions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tests/valider.js
+      - name: Le numéro de version a changé
+        if: github.ref == 'refs/heads/prochaine-version'
+        run: |
+          git fetch -q --depth=1 origin main
+          if ! git diff --quiet FETCH_HEAD HEAD -- index.html css js content img icons fonts vendor; then
+            avant=$(git show FETCH_HEAD:sw.js | grep '^const VERSION'); apres=$(grep '^const VERSION' sw.js)
+            echo "avant : $avant"; echo "après : $apres"
+            test "$avant" != "$apres" || { echo "::error::L'application a changé, mais pas VERSION dans sw.js : les téléphones garderaient l'ancienne version."; exit 1; }
+          fi
+  interface:
+    name: Interface et progrès conservés
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-package-lock playwright-core@1.56.1
+      - run: node tests/interface.js

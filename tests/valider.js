@@ -52,6 +52,11 @@ vm.runInContext(`(() => {
     S = sv; }
   chMat('emc').forEach(c => S.seen[c.id] = 1); ok(partVue('emc') === 100 && partVue('hg') === 0, 'part du programme vue');
 })()`, ctx);
+/* L'ordre des questions ne change jamais : les réponses enregistrées pointent vers leur numéro. On n'ajoute donc qu'à la fin.
+   ordre.json garde la suite des axes de chaque chapitre. Après un ajout : node tests/valider.js --ordre */
+{ const F = path.join(__dirname, 'ordre.json'), O = JSON.parse(vm.runInContext(`JSON.stringify(Object.fromEntries(Object.entries(CONTENU).map(([id, d]) => [id, [d.qcm.map(q => axeQ(typeof q === 'function' ? (q.k ? q : q()) : q)).join(' '), d.exos.map(e => e[0]).join(' ')]])))`, ctx));
+  if (process.argv.includes('--ordre')) fs.writeFileSync(F, JSON.stringify(O, null, 1) + '\n');
+  const ref = JSON.parse(fs.readFileSync(F, 'utf8')); for (const id in ref) [0, 1].forEach(k => ctx.ok(O[id] && (O[id][k] + ' ').startsWith(ref[id][k] + ' '), 'ordre des ' + ['questions', 'exercices'][k] + ' modifié ' + id + ' : les anciennes réponses ne retrouveraient plus leur question')); }
 for (const [, f] of lire('sw.js').split('self.')[0].matchAll(/'([\w./-]+\.\w+)'/g)) ctx.ok(ctx.existe(f), 'fichier hors connexion ' + f);
 { const h = lire('index.html'), w = lire('sw.js'); for (const [, f] of h.matchAll(/src="((?:js|content)\/.*?)"/g)) ctx.ok(w.includes("'" + f + "'"), 'absent hors connexion ' + f); }
 console.log(n + ' vérifications, ' + ko + ' erreur' + (ko > 1 ? 's' : '')); process.exit(ko ? 1 : 0);

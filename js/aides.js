@@ -116,9 +116,21 @@ const inviteTuto = () => S.pref.tuto ? '' : `<section class="card tutoi"><p><b>P
 
 /* Réglages : interrupteurs */
 const inter = (act, on, t, s) => `<button class="inter" role="switch" aria-checked="${!!on}" data-act="${act}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`;
-const reglagesAide = () => pli(`<section class="card"><h2>Barre d’onglets</h2>${choixBarre()}</section>`) + pli(`<section class="card"><h2>Aide et voix</h2>${inter('raide', aideActive(), 'Aide sur chaque page', 'Une phrase d’explication en haut des pages.')}${inter('rlire', S.pref.lire, 'Lecture à voix haute', 'Les questions des quiz sont lues, et un bouton lit les fiches et les corrections. Le même bouton est visible sur tous les écrans.')}${SR() ? inter('rmicro', S.pref.micro, 'Répondre à voix haute', 'Demande ton accord. Ta voix peut être envoyée à l’éditeur du navigateur, par exemple Google.') : '<p class="info">Ce navigateur ne permet pas de répondre à voix haute.</p>'}${inter('rron', S.pref.ron !== 0, 'Ronron de Baghera', 'Un petit son quand tu la touches.')}${inter('rest', S.pref.est !== 0, 'Estimation sur 20', 'Dans Progrès, une estimation face au brevet. Tu peux la masquer si elle te stresse.')}<a class="btn gris" href="#/tuto">Revoir le tutoriel</a></section>`);
+const reglagesAide = () => pli(`<section class="card"><h2>Barre d’onglets</h2>${choixBarre()}</section>`) + pli(`<section class="card"><h2>Aide et voix</h2>${inter('raide', aideActive(), 'Aide sur chaque page', 'Une phrase d’explication en haut des pages.')}${inter('rlire', S.pref.lire, 'Lecture à voix haute', 'Les questions des quiz sont lues, et un bouton lit les fiches et les corrections. Le même bouton est visible sur tous les écrans.')}${SR() ? inter('rmicro', S.pref.micro, 'Répondre à voix haute', 'Demande ton accord. Ta voix peut être envoyée à l’éditeur du navigateur, par exemple Google.') : '<p class="info">Ce navigateur ne permet pas de répondre à voix haute.</p>'}${inter('rron', S.pref.ron !== 0, 'Ronron de Baghera', 'Un petit son quand tu la touches.')}${navigator.wakeLock ? inter('recran', S.pref.ecran, 'Garder l’écran allumé', 'Pour lire une fiche ou écrire au brouillon. S’arrête après 10 minutes sans rien toucher, sauf pendant un chronomètre. Use un peu plus la batterie.') : '<p class="info">Ce navigateur ne permet pas de garder l’écran allumé.</p>'}${inter('rest', S.pref.est !== 0, 'Estimation sur 20', 'Dans Progrès, une estimation face au brevet. Tu peux la masquer si elle te stresse.')}<a class="btn gris" href="#/tuto">Revoir le tutoriel</a></section>`);
 A.raide = () => { S.pref.aide = aideActive() ? 0 : 1; if (S.pref.aide) S.pref.aidevu = {}; save(); rendu(true); };
 A.rron = () => { S.pref.ron = S.pref.ron === 0 ? 1 : 0; save(); rendu(true); if (S.pref.ron) ronronner(); };
+A.recran = async () => { S.pref.ecran = S.pref.ecran ? 0 : 1; save(); rendu(true); await veillerEcran(); if (S.pref.ecran && !verrou) toast('Le téléphone refuse pour l’instant. L’économie de batterie est peut-être active.', 5000); };
+/* Écran allumé : le navigateur rend le verrou quand l'application passe à l'arrière-plan, on le redemande au retour.
+   Oubliée sur une table, l'application laisse l'écran s'éteindre après 10 minutes, sauf si un chronomètre tourne. */
+let verrou = null, demandeEcran = false;
+async function veillerEcran() {
+  const veut = !!S.pref.ecran && !document.hidden && (chronoLance() || Date.now() - vuActif < 6e5);
+  if (!veut) { const v = verrou; verrou = null; try { await v?.release(); } catch { /* déjà rendu */ } return; }
+  if (verrou || demandeEcran || !navigator.wakeLock) return; demandeEcran = true;
+  try { const v = await navigator.wakeLock.request('screen'); verrou = v; v.addEventListener('release', () => { if (verrou === v) verrou = null; }); } catch { /* batterie faible ou refus : on réessaiera */ }
+  demandeEcran = false;
+}
+setInterval(veillerEcran, 5000); document.addEventListener('visibilitychange', veillerEcran);
 A.rest = () => { S.pref.est = S.pref.est === 0 ? 1 : 0; save(); rendu(true); };
 A.rlire = () => { S.pref.lire = S.pref.lire ? 0 : 1; if (!S.pref.lire) taire(); if (Q) Q.lu = null; save(); rendu(true); };
 A.rmicro = () => { if (S.pref.micro) { couper(); S.pref.micro = 0; save(); return rendu(true); } const d = $('#dlgmic'); delete d.dataset.go; d.showModal(); };

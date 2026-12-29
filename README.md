@@ -36,7 +36,12 @@ Les réponses et les moyennes restent dans le navigateur de l’appareil. Un bul
 - `js/tenues.js` : tenues de Baghera par matière et par onglet. Les images viennent d’14 vignettes faites avec Gemini et fournies pour le projet, agrandies deux fois.
 - `js/` : `moteur.js` (niveaux, calendrier, notes), `vues.js` et `examen.js` (écrans), `app.js` (navigation).
 - `sw.js` : changer `VERSION` à chaque modification, et ajouter les nouveaux fichiers à la liste.
-- `node tests/valider.js` vérifie les contenus et les calculs.
+- `node tests/valider.js` vérifie les contenus et les calculs. Les questions s’ajoutent toujours à la fin d’un chapitre (`tests/ordre.json`, mis à jour avec `--ordre`), pour que les anciennes réponses retrouvent leur question.
+- `node tests/interface.js` joue dans Chrome tous les QCM, les exercices et les brevets blancs, ouvre toutes les pages, et vérifie que les progrès d’une ancienne version (`tests/sauvegarde.json`, élève fictive) sont conservés.
+
+## Mettre en ligne une version
+
+GitHub lance ces tests à chaque envoi (`.github/workflows/tests.yml`). Une nouvelle version part d’abord sur la branche `prochaine-version`. Elle rejoint `main`, donc le site, seulement quand tous les tests sont verts.
 
 ## Sources et licences
 
