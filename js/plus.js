@@ -42,8 +42,8 @@ const legende = (s, bons) => `<ol class="ess">${s[4].map((p, i) => bons && !bons
 const schemaFiche = id => CONTENU[id].fig ? '' : schemasDe(id).map(({ s, i }) => `<section class="card"><h2>${s[2]}</h2>${dessin(s)}${legende(s)}<a class="btn gris" href="#/schema/${i}">Le compléter de mémoire</a></section>`).join('');
 let Z = null;
 V.schema = n => {
-  const s = SCHEMAS[n]; if (!s) return V.schemas(); if (Z?.n !== +n) Z = { n: +n, i: 0, ok: {}, err: {}, non: [], ch: melange([...s[4].map(p => p[2]), ...s[5]]) };
-  const id = s[0], fini = Object.keys(Z.ok).length === s[4].length, nb1 = s[4].filter((_, i) => !Z.err[i]).length, pris = s[4].filter((_, i) => Z.ok[i]).map(p => p[2]);
+  const s = SCHEMAS[n]; if (!s) return V.schemas(); if (Z?.n !== +n) Z = PAUSES.sch[n] ||= { n: +n, t: s[2], i: 0, ok: {}, err: {}, non: [], ch: melange([...s[4].map(p => p[2]), ...s[5]]) };
+  Z.le = Date.now(); const id = s[0], fini = Object.keys(Z.ok).length === s[4].length; if (fini) delete PAUSES.sch[n]; const nb1 = s[4].filter((_, i) => !Z.err[i]).length, pris = s[4].filter((_, i) => Z.ok[i]).map(p => p[2]);
   return { c: CH[id].mat, haut: barre('ch/' + id, s[2], Object.keys(Z.ok).length + ' sur ' + s[4].length), h: `<div class="etroit"><section class="card">${dessin(s, Z.ok, Z.i)}</section>${fini ? dit(`${nb1} du premier coup sur ${s[4].length}. ${nb1 === s[4].length ? 'Superbe !' : 'Refais-le demain de mémoire, tu verras la différence.'}`, nb1 === s[4].length ? 'wow' : 'ok') + `<section class="card"><h2>Le schéma complet</h2>${legende(s)}</section>${lien('ch/' + id, 'Retour au chapitre')}<button class="lienb" data-act="schr">Recommencer ce schéma</button>` : `<h2 class="quest">Quelle est la légende du numéro ${Z.i + 1} ?</h2><div class="choix">${Z.ch.filter(c => !pris.includes(c)).map(c => `<button data-act="schc" data-l="${esc(c)}" ${Z.non.includes(c) ? 'disabled class="ko"' : ''}><span>${c}</span></button>`).join('')}</div><p class="info" role="status">${Z.msg || 'Touche un autre numéro sur le dessin pour changer de légende.'}</p>`}<button class="lienb" data-act="signaler" data-q="schéma ${esc(s[2])}">Signaler ce schéma</button></div>` };
 };
 A.schp = e => { const i = +e.dataset.i; if (Z.ok[i]) return; Z.i = i; Z.non = []; Z.msg = ''; rendu(true); };
@@ -55,7 +55,7 @@ A.schc = e => {
   else do Z.i = (Z.i + 1) % n; while (Z.ok[Z.i]);
   rendu(true);
 };
-A.schr = () => { Z = null; rendu(); };
+A.schr = () => { delete PAUSES.sch[Z.n]; Z = null; rendu(); };
 V.schemas = () => {
   const l = SCHEMAS.map((s, i) => ({ s, i })).filter(x => S.seen[x.s[0]]), M = ['svt', 'maths'].filter(m => l.some(x => CH[x.s[0]].mat === m));
   return { c: 'violet', haut: barre('autrement', 'Schémas à compléter'), h: l.length ? dit('Place chaque légende sur le dessin. C’est un bon moyen de vérifier que tu as compris.') + M.map(m => `<h2 class="tit">${MATIERES[m].nom}</h2><div class="tuiles">${l.filter(x => CH[x.s[0]].mat === m).map(x => tuile('schema/' + x.i, m, x.s[2], CH[x.s[0]].nom)).join('')}</div>`).join('') : dit('Les schémas concernent la SVT et les maths. Coche d’abord les chapitres vus en classe.', 'hm') + lien('matieres', 'Choisir mes chapitres') };

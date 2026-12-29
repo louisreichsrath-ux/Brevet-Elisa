@@ -59,10 +59,10 @@ function compte() {
     if (r >= 12 && r <= 99 && !n.includes(r) && pas.filter(p => p.includes('×')).length <= 2) return { k: 'compte', but: r, n: melange(n), dep: null, pas, sel: null, op: null, hist: [], dit: [] };
   }
 }
-const nouveauJeu = k => { const s = J?.k === k ? J.serie : 0; if (k === 'compte') { J = compte(); J.dep = [...J.n]; } else if (k === 'intrus') { const x = pioche(INTRUS, k); J = { k, x, c: melange([...x[1], x[2]]) }; } else { const x = pioche(ORDRES, k); let c; do c = melange(x[2]); while (c.every((e, i) => e === x[2][i])); J = { k, x, c, o: [] }; } J.serie = s; };
+const nouveauJeu = k => { const s = J?.k === k ? J.serie : 0; if (k === 'compte') { J = compte(); J.dep = [...J.n]; } else if (k === 'intrus') { const x = pioche(INTRUS, k); J = { k, x, c: melange([...x[1], x[2]]) }; } else { const x = pioche(ORDRES, k); let c; do c = melange(x[2]); while (c.every((e, i) => e === x[2][i])); J = { k, x, c, o: [] }; } J.serie = s; PAUSES.jeu[k] = J; };
 const JEUX = { compte: 'Le compte est bon', intrus: 'L’intrus', ordre: 'Dans l’ordre' };
 V.jeu = k => {
-  if (!JEUX[k]) return V.autrement(); if (J?.k !== k) nouveauJeu(k);
+  if (!JEUX[k]) return V.autrement(); if (J?.k !== k) { if (PAUSES.jeu[k]) J = PAUSES.jeu[k]; else nouveauJeu(k); } J.le = Date.now();
   const suite = `<button class="btn" data-act="jeunv">Un autre</button><a class="lienb" href="#/autrement">Arrêter là</a>`, haut = barre('autrement', JEUX[k], J.serie > 1 ? J.serie + ' de suite' : '');
   const fin = (ok, t) => `<section class="cor ${ok ? 'ok' : 'ko'}" role="status"><h2>${ok ? 'Bien vu !' : 'Pas cette fois.'}</h2><p>${t}</p></section>${suite}`, note = '<p class="info">Pour jouer : ce n’est pas noté.</p>';
   if (k === 'compte') {

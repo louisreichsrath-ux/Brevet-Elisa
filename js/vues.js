@@ -25,7 +25,7 @@ const tuile = (h, i, t, s, c = '') => `<a class="tuile ${c}" href="#/${h}"><span
 /* Raccourci quotidien, une fois l'application en route. */
 /* Une seule action conseillée à l'accueil : la plus utile maintenant. Le reste du choix est dans Réviser. */
 function conseil() {
-  if (SERIE || enCours().length) return ''; /* une carte « Reprendre » est déjà affichée */
+  if (pauseVive()) return ''; /* une carte « Reprendre » est déjà affichée */
   const fait = MATS.some(m => S.diag[m]), ev = aEvaluer(), err = erreursDues().length, nv = nouveaux(), auj = S.plan?.items.find(p => p.d === jour() && !p.ok && p.t === 'ch');
   const der = S.log.length ? (Date.now() - S.log[S.log.length - 1].d) / 864e5 : 0, chs = vusOK(), frag = chs.filter(c => maitrise(c.id) != null && maitrise(c.id) < .8).sort((a, b) => maitrise(a.id) - maitrise(b.id))[0] || chs.find(c => maitrise(c.id) == null);
   const [t, h, b] = !fait && ev.length ? ['Dix questions pour savoir par où commencer. Ce n’est pas noté.', 'evaluer', 'Faire mon évaluation']
@@ -86,7 +86,7 @@ V.reviser = () => {
 };
 
 /* Réviser autrement : tout ce qui ne suit pas l'ordre fiche, QCM, exercices. */
-V.autrement = () => { const n = erreursDues().length; return { c: 'violet', haut: hero('Réviser autrement', 'Tes erreurs, ton calendrier, des méthodes et l’oral.'), h: `<div class="tuiles">${tuile('erreurs', 'loop', 'Mes erreurs', n ? pl(n, 'question') + ' à revoir' : 'Rien à revoir aujourd’hui', n ? 'on' : '')}${tuile('automatismes', 'calc', 'Automatismes', 'Maths sans calculatrice')}${tuile('intensif', 'tower', 'Maths intensif', 'Objectif 17,5 : la tour')}${tuile('calendrier', 'cal', 'Mon calendrier', S.plan ? 'Voir la suite' : 'À créer en 1 minute')}${tuile('methode', 'bulb', 'Méthode', 'Utile dans toutes les matières')}${tuile('schemas', 'pen', 'Schémas à compléter', 'SVT et géométrie')}${tuile('oral', 'mic', 'Oral', 'Préparer la soutenance')}${tuile('semaine', 'star', 'Ma semaine', 'Mon bilan des sept derniers jours')}</div><h2 class="tit">Mini-jeux de réflexion</h2><div class="tuiles">${tuile('jeu/compte', 'calc', 'Le compte est bon', 'Atteins le nombre avec quatre cartes')}${tuile('jeu/intrus', 'bulb', 'L’intrus', 'Trois vont ensemble, un non')}${tuile('jeu/ordre', 'list', 'Dans l’ordre', 'Dates, étapes, tailles')}</div>` }; };
+V.autrement = () => { const n = erreursDues().length; return { c: 'violet', haut: hero('Réviser autrement', 'Tes erreurs, ton calendrier, des méthodes et l’oral.'), h: `<div class="tuiles">${tuile('erreurs', 'loop', 'Mes erreurs', n ? pl(n, 'question') + ' à revoir' : 'Rien à revoir aujourd’hui', n ? 'on' : '')}${tuile('automatismes', 'calc', 'Automatismes', 'Maths sans calculatrice')}${tuile('intensif', 'tower', 'Maths intensif', 'Objectif 17,5 : la tour')}${tuile('calendrier', 'cal', 'Mon calendrier', S.plan ? 'Voir la suite' : 'À créer en 1 minute')}${tuile('methode', 'bulb', 'Méthode', 'Utile dans toutes les matières')}${tuile('schemas', 'pen', 'Schémas à compléter', 'SVT et géométrie')}${tuile('oral', 'mic', 'Oral', 'Préparer la soutenance')}${tuile('semaine', 'star', 'Ma semaine', 'Mon bilan des sept derniers jours')}</div><h2 class="tit">Mini-jeux de réflexion</h2><div class="tuiles">${tuile('jeu/compte', 'calc', 'Le compte est bon', jeuEntame(PAUSES.jeu.compte) ? 'Partie à reprendre' : 'Atteins le nombre avec quatre cartes')}${tuile('jeu/intrus', 'bulb', 'L’intrus', jeuEntame(PAUSES.jeu.intrus) ? 'Partie à reprendre' : 'Trois vont ensemble, un non')}${tuile('jeu/ordre', 'list', 'Dans l’ordre', jeuEntame(PAUSES.jeu.ordre) ? 'Partie à reprendre' : 'Dates, étapes, tailles')}</div>` }; };
 
 /* Chapitre : fiche, QCM, exercices */
 const ETAPES = [['f', 'La fiche', 'fiche', 'Je lis et je comprends'], ['q', 'Le QCM', 'qcm', 'Je vérifie, avec corrections'], ['e', 'Les exercices courts', 'exos', 'Je m’entraîne à rédiger']];
@@ -107,11 +107,11 @@ A.lu = e => { etape(e.dataset.id, 'f'); aller('qcm/' + e.dataset.id); };
 /* Moteur de quiz commun */
 let Q = null;
 let capte = null; /* reprise après rechargement : on relance la page d'origine pour retrouver ses fonctions, sans démarrer de série */
-function lancer(o) { if (capte) { capte.o = o; return; } SERIE = null; o.route = o.src === 'intensif' ? 'mission' : location.hash.replace(/^#\/?/, ''); Q = { i: 0, ok: 0, res: [], ...o }; if (Q.sec) Q.fin = Date.now() + Q.sec * 1000; suivante(); aller('quiz', true); }
+function lancer(o) { if (capte) { capte.o = o; return; } o.route = o.src === 'intensif' ? 'mission' : location.hash.replace(/^#\/?/, ''); const p = !/^(nouveau|mini)/.test(o.route) && PAUSES.series.find(s => s.route === o.route); if (p) { reprendreSerie(p, true); return toast('On reprend là où tu t’étais arrêtée.'); } Q = { i: 0, ok: 0, res: [], ...o }; if (Q.sec) Q.fin = Date.now() + Q.sec * 1000; suivante(); aller('quiz', true); }
 function suivante() { Q.it = Q.next(); Q.rep = null; Q.i++; if (!Q.it || (Q.fin && Date.now() >= Q.fin)) { if (Q.it) Q.i--; Q.termine = true; Q.it = null; Q.onEnd?.(Q); } }
 const badge = it => `<span class="tag">${CH[it.ch]?.nom || ''}</span><span class="tag n${it.n}">${NOMNIV[it.n] || ''}</span>`;
 V.quiz = () => {
-  if (!Q) return SERIE ? void aller('reviser', true) : V.reviser();
+  if (!Q) return PAUSES.series.length ? void aller('reviser', true) : V.reviser();
   if (Q.termine) return bilan();
   const it = Q.it, r = Q.rep, tot = Q.total ? `${Q.i} sur ${Q.total}` : `n° ${Q.i}`;
   const haut = barre(Q.ret, Q.titre, Q.fin ? '<span id="chrono"></span>' : tot, Q.total ? `<div class="pts" aria-hidden="true">${Array.from({ length: Q.total }, (_, i) => `<i class="${i < Q.res.length ? (Q.res[i].s >= .75 ? 'ok' : 'ko') : ''}"></i>`).join('')}</div>` : '');
@@ -158,19 +158,19 @@ V.automatismes = x => {
 /* Exercices courts */
 let X = null;
 V.exos = id => {
-  const d = CONTENU[id]; if (!d) return V.matieres(); if (X?.id !== id) X = { id, i: 0, ouvert: false };
+  const d = CONTENU[id]; if (!d) return V.matieres(); if (X?.id !== id) X = PAUSES.exos[id] ||= { id, i: 0 }; X.le = Date.now();
   const e = d.exos[X.i];
-  if (!e) { etape(id, 'e'); const n = X.res || []; X = null; return { c: CH[id].mat, haut: hero('Exercices terminés', CH[id].nom, FIN(moy(n) ?? 0)[0]), h: `<div class="etroit"><p class="fort">${FIN(moy(n) ?? 0)[1]}</p>${lien(suiteSeance() || 'ch/' + id, S.seance ? 'Reprendre ma séance' : 'Retour au chapitre')}</div>` }; }
+  if (!e) { etape(id, 'e'); const n = X.res || []; X = null; delete PAUSES.exos[id]; return { c: CH[id].mat, haut: hero('Exercices terminés', CH[id].nom, FIN(moy(n) ?? 0)[0]), h: `<div class="etroit"><p class="fort">${FIN(moy(n) ?? 0)[1]}</p>${lien(suiteSeance() || 'ch/' + id, S.seance ? 'Reprendre ma séance' : 'Retour au chapitre')}</div>` }; }
   const [k, q, rep, cor, aide, u] = e, r = X.r;
   return { c: CH[id].mat, haut: barre(suiteSeance() || 'ch/' + id, 'Exercices courts', (X.i + 1) + ' sur ' + d.exos.length), h: `<div class="etroit"><p class="tags"><span class="tag">${CH[id].nom}</span><span class="tag">${AXES[CH[id].mat][k][0]}</span></p><h2 class="quest">${fmt(q)}</h2>${r ? '' : barreAudio()}
     ${rep || r ? '' : amorce(k)}${aide && !r ? `<details class="aide"><summary>${ic('bulb', 20)} Un indice</summary><p>${fmt(aide)}</p></details>` : ''}
-    ${rep ? `<form data-act="exo" class="num"><label for="rep">Ta réponse${u ? ' (en ' + u + ')' : ''}</label><div class="row"><input id="rep" name="rep" autocomplete="off" autocapitalize="off" ${r ? 'disabled value="' + esc(r.v) + '"' : ''}>${r ? '' : '<button class="btn">Valider</button>'}</div>${r ? '' : symboles(CH[id].mat)}</form>` : `<label for="txt">Ta réponse (ici ou sur une feuille)</label><textarea id="txt" rows="6" ${r && !r.fini ? 'disabled' : ''}>${esc(r?.v)}</textarea>${r ? '' : '<button class="btn" data-act="voir">Voir la correction</button>'}`}
+    ${rep ? `<form data-act="exo" class="num"><label for="rep">Ta réponse${u ? ' (en ' + u + ')' : ''}</label><div class="row"><input id="rep" name="rep" autocomplete="off" autocapitalize="off" ${r ? 'disabled value="' + esc(r.v) + '"' : 'value="' + esc(X.v || '') + '"'}>${r ? '' : '<button class="btn">Valider</button>'}</div>${r ? '' : symboles(CH[id].mat)}</form>` : `<label for="txt">Ta réponse (ici ou sur une feuille)</label><textarea id="txt" rows="6" ${r && !r.fini ? 'disabled' : ''}>${esc(r ? r.v : X.v || '')}</textarea>${r ? '' : '<button class="btn" data-act="voir">Voir la correction</button>'}`}
     ${r ? `<section class="cor ${!rep ? '' : r.s ? 'ok' : 'ko'}" role="status"><h2>${!rep ? 'Correction' : r.s ? 'Bravo !' : r.pr ? 'Bonne valeur, mais pas sous la forme demandée.' : 'Pas encore. Voici la méthode :'}</h2><p>${fmt(cor)}</p>${lireAussi('Écouter la correction')}</section>${!rep ? vueGrille() : (r.s ? '' : cause(X.id, true)) + '<button class="btn" data-act="exosuite">Continuer</button>'}` : ''}<button class="lienb" data-act="signaler" data-q="exercice ${id} ${X.i + 1}">Signaler cet exercice</button></div>` };
 };
 const finExo = s => { const e = CONTENU[X.id].exos[X.i]; noter({ ch: X.id, k: e[0] }, s, 'exo'); (X.res ||= []).push(s); };
 A.exo = f => { const v = f.rep.value; if (!v.trim() || X.r) return; const r = compare(v, CONTENU[X.id].exos[X.i][2]); X.r = { v, s: r === 'oui' ? 1 : 0, pr: r === 'presque' }; finExo(X.r.s); rendu(true); };
 A.voir = () => { X.r = { v: $('#txt').value, s: null }; rendu(true); };
-A.exosuite = () => { X.i++; X.r = null; rendu(); };
+A.exosuite = () => { X.i++; X.r = null; X.v = ''; rendu(); };
 
 /* Séance : un parcours linéaire */
 V.seance = min => {
@@ -293,7 +293,7 @@ async function lirePdf(f) {
 
 /* Aide et signalements */
 V.aide = () => ({ c: 'jaune', haut: barre('reglages', 'Aide et sources'), h: `<div class="cols"><section class="card"><h2>D’où vient le contenu ?</h2><p>Les fiches, les quiz et les exercices ont été rédigés pour l’application à partir des programmes officiels. Les brevets « type 2027 » reprennent les sujets de référence du ministère. Personne ne connaît à l’avance le sujet de juin.</p><ul class="ess">${['progm', 'progf', 'progs', 'progh', 'proge', 'progp', 'progt', 'attm', 'attf', 'epreuves', 'dates', 'attrib', 'csen', 'grenoble', 'smhg', 'smfr', 'giec', 'insee', 'ue', 'drom', 'mer'].map(s => `<li><a href="${SOURCES[s][1]}" target="_blank" rel="noopener">${SOURCES[s][0]}</a></li>`).join('')}</ul></section><section class="card"><h2>Contenus signalés</h2>${S.rep.length ? `<ul class="ess">${S.rep.map(r => `<li>${esc(r.q)}<br><small>${esc(r.m)}, le ${dateFr(r.d, { day: 'numeric', month: 'long' })}</small></li>`).join('')}</ul><button class="btn" data-act="partage">Partager la liste</button><button class="lienb" data-act="videsig">Vider la liste</button>` : '<p>Un doute sur une question ? Touche « Signaler ». La liste apparaît ici, et tu peux la montrer à un adulte.</p>'}</section></div>` });
-A.raz = () => { if (!O.raz) { O.raz = 1; return rendu(true); } Q = X = E = SERIE = null; S = VIDE(); S.ver = 2; O.raz = 0; try { localStorage.removeItem(CLE + '-copie'); localStorage.removeItem(CLE + '-import'); localStorage.removeItem(CLE + '-serie'); } catch { /* rien à effacer */ } save(); toast('Tout est effacé.'); aller('matieres'); };
+A.raz = () => { if (!O.raz) { O.raz = 1; return rendu(true); } Q = X = E = null; viderPauses(); S = VIDE(); S.ver = 2; O.raz = 0; try { localStorage.removeItem(CLE + '-copie'); localStorage.removeItem(CLE + '-import'); } catch { /* rien à effacer */ } save(); toast('Tout est effacé.'); aller('matieres'); };
 A.signaler = e => { const d = $('#dlg'); d.dataset.q = e.dataset.q; d.showModal(); };
 A.sig = e => { const d = $('#dlg'); S.rep.push({ q: d.dataset.q.slice(0, 300), m: e.textContent, d: jour() }); save(); d.close(); toast('Merci, c’est noté dans « Aide ».'); };
 A.fermer = () => $('#dlg').close();

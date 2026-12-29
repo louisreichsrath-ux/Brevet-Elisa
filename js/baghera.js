@@ -48,3 +48,5 @@ function ronronner() {
     src.connect(f).connect(v).connect(c.destination); src.start();
   } catch { /* pas de son sur cet appareil : le mot « ron » reste visible */ }
 }
+/* Appui long sur Baghera ou sur un logo : pas de menu « Télécharger l'image ». */
+document.addEventListener('contextmenu', e => { if (e.target.closest?.('.bag,.logo,#ouv,img')) e.preventDefault(); });

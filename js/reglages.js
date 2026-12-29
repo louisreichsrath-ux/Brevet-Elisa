@@ -53,7 +53,7 @@ V.import = () => {
   <section class="card">${v ? '<button class="btn" data-act="reunir">Installer ces progrès ici</button>' : `<h2>Réunir les deux</h2><p>Les réponses du fichier s’ajoutent à celles d’ici. Rien n’est compté deux fois.</p>${cf.map(choixEx).join('')}${enc.length ? '<p class="info">Une épreuve blanche est en cours sur cet appareil. Elle est gardée telle quelle.</p>' : ''}<button class="btn" data-act="reunir">Réunir les deux</button>`}<button class="lienb" data-act="nonimp">Ne rien changer</button></section>
   ${v ? '' : `<section class="card"><h2>Remplacer</h2><p>Les progrès de cet appareil (${pl(S.log.length, 'réponse')}) sont remplacés par ceux du fichier.</p><button class="btn gris" data-act="remplacer">${O.rmp ? 'Confirmer : remplacer les progrès d’ici' : 'Remplacer par le fichier'}</button></section>`}</div>` };
 };
-const finImport = N => { if (!importer(N)) return toast('Il n’y a pas assez de place. Rien n’a changé.'); F = null; Q = X = E = SERIE = null; O.rmp = O.ann = 0; toast('C’est fait. Tes progrès sont à jour.'); aller('progres', true); };
+const finImport = N => { if (!importer(N)) return toast('Il n’y a pas assez de place. Rien n’a changé.'); F = null; Q = X = E = null; viderPauses(); O.rmp = O.ann = 0; toast('C’est fait. Tes progrès sont à jour.'); aller('progres', true); };
 A.reunir = () => { if (F) finImport(reunir(S, F.d, F.ch)); };
 A.garder = e => { F.ch[e.dataset.k] = e.dataset.v; rendu(true); };
 A.remplacer = () => { if (!F) return; if (!O.rmp) { O.rmp = 1; return rendu(true); } finImport(F.d); };
