@@ -92,11 +92,12 @@ A.lu = e => { etape(e.dataset.id, 'f'); aller('qcm/' + e.dataset.id); };
 
 /* Moteur de quiz commun */
 let Q = null;
-function lancer(o) { SERIE = null; Q = { i: 0, ok: 0, res: [], ...o }; if (Q.sec) Q.fin = Date.now() + Q.sec * 1000; suivante(); aller('quiz', true); }
+let capte = null; /* reprise après rechargement : on relance la page d'origine pour retrouver ses fonctions, sans démarrer de série */
+function lancer(o) { if (capte) { capte.o = o; return; } SERIE = null; o.route = o.src === 'intensif' ? 'mission' : location.hash.replace(/^#\/?/, ''); Q = { i: 0, ok: 0, res: [], ...o }; if (Q.sec) Q.fin = Date.now() + Q.sec * 1000; suivante(); aller('quiz', true); }
 function suivante() { Q.it = Q.next(); Q.rep = null; Q.i++; if (!Q.it || (Q.fin && Date.now() >= Q.fin)) { if (Q.it) Q.i--; Q.termine = true; Q.it = null; Q.onEnd?.(Q); } }
 const badge = it => `<span class="tag">${CH[it.ch]?.nom || ''}</span><span class="tag n${it.n}">${NOMNIV[it.n] || ''}</span>`;
 V.quiz = () => {
-  if (!Q) return V.reviser();
+  if (!Q) return SERIE ? void aller('reviser', true) : V.reviser();
   if (Q.termine) return bilan();
   const it = Q.it, r = Q.rep, tot = Q.total ? `${Q.i} sur ${Q.total}` : `n° ${Q.i}`;
   const haut = barre(Q.ret, Q.titre, Q.fin ? '<span id="chrono"></span>' : tot, Q.total ? `<div class="pts" aria-hidden="true">${Array.from({ length: Q.total }, (_, i) => `<i class="${i < Q.res.length ? (Q.res[i].s >= .75 ? 'ok' : 'ko') : ''}"></i>`).join('')}</div>` : '');
@@ -275,7 +276,7 @@ async function lirePdf(f) {
 
 /* Aide et signalements */
 V.aide = () => ({ c: 'jaune', haut: barre('reglages', 'Aide et sources'), h: `<div class="cols"><section class="card"><h2>D’où vient le contenu ?</h2><p>Les fiches, les quiz et les exercices ont été rédigés pour l’application à partir des programmes officiels. Les brevets « type 2027 » reprennent les sujets de référence du ministère. Personne ne connaît à l’avance le sujet de juin.</p><ul class="ess">${['progm', 'progf', 'progs', 'progh', 'proge', 'progp', 'progt', 'attm', 'attf', 'epreuves', 'dates', 'attrib', 'csen', 'grenoble', 'smhg', 'smfr', 'giec', 'insee', 'ue', 'drom', 'mer'].map(s => `<li><a href="${SOURCES[s][1]}" target="_blank" rel="noopener">${SOURCES[s][0]}</a></li>`).join('')}</ul></section><section class="card"><h2>Contenus signalés</h2>${S.rep.length ? `<ul class="ess">${S.rep.map(r => `<li>${esc(r.q)}<br><small>${esc(r.m)}, le ${dateFr(r.d, { day: 'numeric', month: 'long' })}</small></li>`).join('')}</ul><button class="btn" data-act="partage">Partager la liste</button><button class="lienb" data-act="videsig">Vider la liste</button>` : '<p>Un doute sur une question ? Touche « Signaler ». La liste apparaît ici, et tu peux la montrer à un adulte.</p>'}</section></div>` });
-A.raz = () => { if (!O.raz) { O.raz = 1; return rendu(true); } Q = X = E = SERIE = null; S = VIDE(); S.ver = 2; O.raz = 0; try { localStorage.removeItem(CLE + '-copie'); localStorage.removeItem(CLE + '-import'); } catch { /* rien à effacer */ } save(); toast('Tout est effacé.'); aller('matieres'); };
+A.raz = () => { if (!O.raz) { O.raz = 1; return rendu(true); } Q = X = E = SERIE = null; S = VIDE(); S.ver = 2; O.raz = 0; try { localStorage.removeItem(CLE + '-copie'); localStorage.removeItem(CLE + '-import'); localStorage.removeItem(CLE + '-serie'); } catch { /* rien à effacer */ } save(); toast('Tout est effacé.'); aller('matieres'); };
 A.signaler = e => { const d = $('#dlg'); d.dataset.q = e.dataset.q; d.showModal(); };
 A.sig = e => { const d = $('#dlg'); S.rep.push({ q: d.dataset.q.slice(0, 300), m: e.textContent, d: jour() }); save(); d.close(); toast('Merci, c’est noté dans « Aide ».'); };
 A.fermer = () => $('#dlg').close();

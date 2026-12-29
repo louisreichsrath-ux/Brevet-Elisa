@@ -47,13 +47,15 @@ async function lireImport(f) {
   if (r.err) { m.textContent = r.err; return; } F = r; O.rmp = 0; aller('import');
 }
 V.import = () => {
-  if (!F) return V.reglages(); const v = vierge(S), enc = Object.keys(F.d.exam).filter(k => S.exam[k] && S.exam[k].etat !== 'fini');
+  if (!F) return V.reglages(); const v = vierge(S), cf = conflits(S, F.d), enc = Object.keys(F.d.exam).filter(k => S.exam[k] && S.exam[k].etat !== 'fini' && !cf.includes(k)); F.ch ||= {};
+  const etatEx = (k, e) => e.etat === 'fini' ? `finie, ${nb(noteExam(trouveEp(k)[1], e).n20)} sur 20` : e.etat === 'corr' ? 'à corriger' : 'en cours', choixEx = k => { const [br, ep] = trouveEp(k), g = F.ch[k] || (F.d.exam[k].etat === 'fini' ? 'b' : 'a'); return `<div role="group" aria-label="${ep.titre}, ${br.titre}"><p><b>${ep.titre}, ${br.titre}</b><br>Quelle version garder ?</p><div class="row wrap">${[['a', 'Cet appareil', S.exam[k]], ['b', 'Le fichier', F.d.exam[k]]].map(([v, t, e]) => `<button class="jr" data-act="garder" data-k="${k}" data-v="${v}" aria-pressed="${g === v}">${t} : ${etatEx(k, e)}</button>`).join('')}</div></div>`; };
   return { c: 'jaune', tab: 'reglages', haut: barre('reglages', 'Mon fichier'), h: `<div class="etroit"><section class="card"><h2>Rien n’est encore changé</h2><table class="nt"><tr><td>Le fichier${F.le ? ', du ' + jourMs(F.le) : ''}</td><td>${resume(F.d)}</td></tr><tr><td>Cet appareil</td><td>${v ? 'aucun progrès' : resume(S)}</td></tr></table></section>
-  <section class="card">${v ? '<button class="btn" data-act="reunir">Installer ces progrès ici</button>' : `<h2>Réunir les deux</h2><p>Les réponses du fichier s’ajoutent à celles d’ici. Rien n’est perdu, et rien n’est compté deux fois.</p>${enc.length ? '<p class="info">Une épreuve blanche est en cours sur cet appareil. Elle est gardée telle quelle.</p>' : ''}<button class="btn" data-act="reunir">Réunir les deux</button>`}<button class="lienb" data-act="nonimp">Ne rien changer</button></section>
+  <section class="card">${v ? '<button class="btn" data-act="reunir">Installer ces progrès ici</button>' : `<h2>Réunir les deux</h2><p>Les réponses du fichier s’ajoutent à celles d’ici. Rien n’est compté deux fois.</p>${cf.map(choixEx).join('')}${enc.length ? '<p class="info">Une épreuve blanche est en cours sur cet appareil. Elle est gardée telle quelle.</p>' : ''}<button class="btn" data-act="reunir">Réunir les deux</button>`}<button class="lienb" data-act="nonimp">Ne rien changer</button></section>
   ${v ? '' : `<section class="card"><h2>Remplacer</h2><p>Les progrès de cet appareil (${pl(S.log.length, 'réponse')}) sont remplacés par ceux du fichier.</p><button class="btn gris" data-act="remplacer">${O.rmp ? 'Confirmer : remplacer les progrès d’ici' : 'Remplacer par le fichier'}</button></section>`}</div>` };
 };
 const finImport = N => { if (!importer(N)) return toast('Il n’y a pas assez de place. Rien n’a changé.'); F = null; Q = X = E = SERIE = null; O.rmp = O.ann = 0; toast('C’est fait. Tes progrès sont à jour.'); aller('progres', true); };
-A.reunir = () => { if (F) finImport(reunir(S, F.d)); };
+A.reunir = () => { if (F) finImport(reunir(S, F.d, F.ch)); };
+A.garder = e => { F.ch[e.dataset.k] = e.dataset.v; rendu(true); };
 A.remplacer = () => { if (!F) return; if (!O.rmp) { O.rmp = 1; return rendu(true); } finImport(F.d); };
 A.nonimp = () => { F = null; aller('reglages'); };
 A.annimp = () => { if (!O.ann) { O.ann = 1; return rendu(true); } O.ann = 0; toast(annulerImport() ? 'L’import est annulé.' : 'Je n’ai pas pu annuler.'); rendu(true); };

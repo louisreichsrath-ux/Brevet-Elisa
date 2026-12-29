@@ -1,5 +1,5 @@
 /* Version, fichier d'agenda (.ics) et fichier de transfert des progrès. Aucun envoi : tout se passe sur l'appareil. */
-const APP = { v: '2.1', d: '2026-12-29' }; /* à changer à chaque publication, avec VERSION dans sw.js */
+const APP = { v: '2.2', d: '2026-12-29' }; /* à changer à chaque publication, avec VERSION dans sw.js */
 
 /* Agenda : un événement par jour de révision, et un par épreuve blanche. L'identifiant ne change pas d'un fichier à l'autre. */
 const icsTexte = t => String(t).replace(/\\/g, '\\\\').replace(/([;,])/g, '\\$1').replace(/\r?\n/g, '\\n');
@@ -50,7 +50,9 @@ function lireTransfert(txt) {
   return { le: _t(f.le) ? f.le : 0, d: nettoyer(f.donnees) };
 }
 /* Réunir : A est cet appareil, B le fichier. Aucune réponse n'est perdue, aucune n'est comptée deux fois. */
-function reunir(A, B) {
+/* Une épreuve finie d'un côté et pas de l'autre : c'est l'élève qui choisit (par défaut, celle qui est finie). */
+const conflits = (A, B) => Object.keys(B.exam).filter(k => A.exam[k] && (A.exam[k].etat === 'fini') !== (B.exam[k].etat === 'fini'));
+function reunir(A, B, choix = {}) {
   const R = JSON.parse(JSON.stringify(A)), cle = x => [x.d, x.c, x.k, x.s, x.src].join('|'), nbr = {};
   A.log.forEach(x => { nbr[cle(x)] = (nbr[cle(x)] || 0) + 1; });
   R.log = [...R.log, ...B.log.filter(x => !(nbr[cle(x)]-- > 0))].sort((a, b) => a.d - b.d);
@@ -58,7 +60,7 @@ function reunir(A, B) {
   R.seen = { ...B.seen, ...A.seen }; for (const c in B.niv) if (!A.niv[c] || der(B, c) > der(A, c)) R.niv[c] = B.niv[c];
   for (const i in B.err) if (!A.err[i] ? !A.log.length || der(B, i.split(':')[0]) >= der(A, i.split(':')[0]) : B.err[i].d > A.err[i].d) R.err[i] = B.err[i];
   for (const c in B.et) R.et[c] = { ...B.et[c], ...A.et[c] };
-  for (const k in B.exam) { const a = A.exam[k], b = B.exam[k]; if (!a || (a.etat === 'fini' && b.etat === 'fini' && b.fin > (a.fin || 0))) R.exam[k] = b; }
+  const cf = conflits(A, B); for (const k in B.exam) { const a = A.exam[k], b = B.exam[k]; if (cf.includes(k)) { if ((choix[k] || (b.etat === 'fini' ? 'b' : 'a')) === 'b') R.exam[k] = b; } else if (!a || (a.etat === 'fini' && b.etat === 'fini' && b.fin > (a.fin || 0))) R.exam[k] = b; }
   for (const m in B.notes) { const a = A.notes[m], b = B.notes[m]; if (!a) { R.notes[m] = b; continue; } const vu = new Set(), h = [...b.h, ...(a.h || [])].filter(x => !vu.has(x.join()) && vu.add(x.join())).sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0).slice(-20); R.notes[m] = { ...(b.d > a.d ? b : a), h }; }
   for (const m in B.diag) if (!A.diag[m] || B.diag[m].t > (A.diag[m].t || 0)) R.diag[m] = B.diag[m];
   if (B.plan && (!A.plan || B.plan.cree > A.plan.cree)) R.plan = B.plan;

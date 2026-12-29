@@ -12,10 +12,12 @@
     dates:['Dates des examens 2027, Éduscol', E + '5697/dates-des-examens-2027'], attrib:['Modalités d’attribution du DNB, Éduscol', E + '5604/modalites-d-attribution-du-diplome-national-du-brevet'],
     csen:['Le Passeur, Conseil scientifique de l’éducation nationale', 'https://www.csen.education.gouv.fr/wp-content/uploads/2025/11/005ef64c-b66b-45c0-b842-e0581b701a1b-VERSIONPDF6.pdf'],
     grenoble:['Travail sur documents, académie de Grenoble', 'https://histoire-geographie-pedagogie.web.ac-grenoble.fr/sites/default/files/Media/document/5_%20travail%20sur%20documents.pdf'],
+    ions:['Les tests caractéristiques des espèces chimiques, SchoolMouv', 'https://www.schoolmouv.fr/cours/les-tests-caracteristiques-des-especes-chimiques/fiche-de-cours'],
+    grav:['Poids et gravitation, SchoolMouv', 'https://www.schoolmouv.fr/cours/gravitation-et-poids/fiche-de-cours'],
     smhg:['L’épreuve d’histoire-géographie-EMC, SchoolMouv', 'https://www.schoolmouv.fr/methodes-brevet/l-epreuve-d-histoire-geographie-emc-au-brevet/fiche-methode-brevet'],
     smfr:['L’épreuve de français, SchoolMouv', 'https://www.schoolmouv.fr/methodes-brevet/epreuve-de-francais-au-brevet/fiche-methode'],
     giec:['Résumé pour tous du rapport 2021, GIEC', 'https://www.ipcc.ch/report/ar6/wg1/downloads/outreach/IPCC_AR6_WGI_SummaryForAll_French.pdf']
   };
   window.SRC_MAT = { maths:['progm','attm'], fr:['progf','attf'], svt:['progs'], hg:['progh','smhg'], emc:['proge'], pc:['progp'], techno:['progt'] };
-  window.SRC_CH = { climat:['giec'], 'aires-urbaines':['insee'], ue:['ue'], 'projet-ue':['ue'], ultramarins:['drom','mer'] };
+  window.SRC_CH = { ph:['ions'], forces:['grav'], climat:['giec'], 'aires-urbaines':['insee'], ue:['ue'], 'projet-ue':['ue'], ultramarins:['drom','mer'] };
 })();

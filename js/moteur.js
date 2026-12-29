@@ -1,11 +1,11 @@
 /* Données de l'élève (gardées sur l'appareil), niveaux, choix des questions, calendrier. */
 const CLE = 'brevet-v1';
 const VIDE = () => ({ seen: {}, log: [], err: {}, niv: {}, et: {}, exam: {}, notes: {}, diag: {}, plan: null, tour: { b: 0, m: 0 }, rep: [], pref: { cible: '', jours: [1, 3, 6], min: 30 }, seance: null, oral: {} });
-let S = VIDE(), saveOK = true;
+let S = VIDE(), saveOK = true, alerteSauve = null; /* alerteSauve : prévient dès que la sauvegarde se bloque (app.js) */
 try { S = { ...S, ...JSON.parse(localStorage.getItem(CLE) || '{}') }; } catch { saveOK = false; }
 /* Une mise à jour garde toujours la même clé et les mêmes champs. Par prudence, on copie les données avant la première écriture de la version 2. */
 if (saveOK && !S.ver) { try { const v = localStorage.getItem(CLE); if (v) localStorage.setItem(CLE + '-copie', v); } catch { /* pas de place : les données d'origine restent en place */ } S.ver = 2; }
-const save = () => { if (S.log.length > 4000) S.log = S.log.slice(-4000); try { localStorage.setItem(CLE, JSON.stringify(S)); saveOK = true; } catch { saveOK = false; } };
+const save = () => { if (S.log.length > 4000) S.log = S.log.slice(-4000); try { localStorage.setItem(CLE, JSON.stringify(S)); saveOK = true; } catch { const avant = saveOK; saveOK = false; if (avant) alerteSauve?.(); } };
 
 /* Index des chapitres */
 const CH = {};
