@@ -65,7 +65,7 @@ const ICO = { grip: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 1
 const ic = (n, s = 24, sw = 2) => `<svg class="ic${n === 'star' ? ' star' : ''}" aria-hidden="true" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICO[n]}</svg>`;
 
 const dit = (t, m = 'ok') => `<div class="dit">${baghera(84, m)}<p>${t}</p></div>`;
-const FIN = p => p >= .8 ? ['wow', 'Superbe ! Tu maîtrises bien.'] : p >= .5 ? ['ok', 'Bon travail. Tu tiens les bases, continue.'] : ['hm', 'C’est en train de se construire. On reprend plus simple, puis on remonte.'];
+const FIN = p => p >= .8 ? ['bravo', 'Superbe ! Tu maîtrises bien.'] : p >= .5 ? ['ok', 'Bon travail. Tu tiens les bases, continue.'] : ['hm', 'C’est en train de se construire. On reprend plus simple, puis on remonte.'];
 
 const T = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
 const FIGS = {

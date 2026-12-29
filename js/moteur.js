@@ -55,11 +55,13 @@ const auto = (g) => { const [c, n, k, f] = g, [q, r, e, u] = f(); return { g: AU
 function autos(n, chs) { let l = AUTOS.filter(a => !chs || chs.includes(a[0])); if (!l.length) return []; const out = []; while (out.length < n) out.push(...melange(l)); return out.slice(0, n).map(auto); }
 /* File adaptative : la question suivante est celle dont le niveau est le plus proche du niveau actuel du chapitre. */
 function fileAdapt(chs, n) {
-  /* À niveau égal, les questions les moins posées passent d'abord. */
+  /* Les questions jamais posées passent d'abord, puis les moins posées. À égalité, la plus proche du niveau actuel. */
   const deja = {}; S.log.forEach(l => { if (l.i != null) deja[l.c + ':' + l.i] = (deja[l.c + ':' + l.i] || 0) + 1; });
   let pool = chs.flatMap(items), faits = 0, tour = melange(chs);
-  return () => { if (faits >= n || !pool.length) return null; tour = tour.filter(c => pool.some(p => p.ch === c)); const c = tour[faits % tour.length], l = niveau(c); const cand = melange(pool.filter(p => p.ch === c)).map(p => [p, Math.abs(p.n - l) + Math.min(3, deja[p.id] || 0) * 1.1]).sort((a, b) => a[1] - b[1]).map(x => x[0]); const q = cand[0]; pool = pool.filter(p => p !== q); faits++; return q; };
+  return () => { if (faits >= n || !pool.length) return null; tour = tour.filter(c => pool.some(p => p.ch === c)); const c = tour[faits % tour.length], l = niveau(c); const cand = melange(pool.filter(p => p.ch === c)).map(p => [p, (deja[p.id] || 0) * 10 + Math.abs(p.n - l)]).sort((a, b) => a[1] - b[1]).map(x => x[0]); const q = cand[0]; pool = pool.filter(p => p !== q); faits++; return q; };
 }
+/* Nombre de questions du chapitre jamais posées en série. */
+const inedites = id => { const d = new Set(S.log.filter(l => l.c === id && l.i != null).map(l => l.i)); return CONTENU[id].qcm.filter((_, i) => !d.has(i)).length; };
 /* Évaluation : on interroge en priorité trois axes encore peu connus (il faut 3 réponses pour placer un axe sur le radar), en variant les chapitres. */
 function fileDiag(m, chs, n) {
   let pool = melange(chs.flatMap(items)), i = 0; const fois = {}, c0 = {}; matLog(m).forEach(l => { c0[l.k] = (c0[l.k] || 0) + 1; });

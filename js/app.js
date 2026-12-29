@@ -22,7 +22,7 @@ function rendu(garde) {
   if (garde) scrollTo(0, y); else { scrollTo(0, 0); const h = $('h1', app); if (h && document.activeElement !== document.body) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   if (!garde && AIDES[nom] && S.pref.aidevu?.[nom] == null) { (S.pref.aidevu ||= {})[nom] = 1; save(); } /* l'aide s'ouvre seule la première fois, puis reste repliée */
   if (!garde) garderPauses();
-  tic(); barreVoix(); lectureAuto(nom);
+  tic(); barreVoix(); lectureAuto(nom); if (!garde) feliciter();
 }
 let tt; const toast = (t, ms = 3500) => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, ms); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && b.tagName !== 'FORM') A[b.dataset.act]?.(b); });
