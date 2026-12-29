@@ -71,9 +71,9 @@ const AIDES = {
   nouveau: 'Coche ce que tu viens de voir en classe. Quelques questions vérifient ensuite que c’est bien compris.',
   evaluer: 'Choisis une matière. Réponds sans chercher ailleurs, même si tu hésites.',
   reviser: 'Choisis selon le temps que tu as.',
-  autrement: 'Tes erreurs, ton calendrier, l’oral, et des petits jeux pour faire une pause utile.',
+  autrement: 'Tes erreurs, les fiches résumés, ton calendrier, l’oral, et des petits jeux pour faire une pause utile.',
   videos: 'Choisis une matière, puis touche un chapitre pour voir ses vidéos et ses cours. Ils s’ouvrent en dehors de l’application.',
-  ch: 'Suis les étapes dans l’ordre : la fiche, le QCM, puis les exercices.',
+  ch: 'Suis les étapes dans l’ordre : la fiche, le QCM, puis les exercices. Tu peux refaire le QCM : les questions changent.',
   fiche: 'Lis l’essentiel, puis l’exemple. Le piège est l’erreur la plus fréquente à éviter.',
   exos: 'Essaie d’abord sans l’indice. Pour les réponses rédigées, la grille te dit quoi améliorer.',
   erreurs: 'Tes questions ratées reviennent le lendemain, puis 3 jours et 7 jours après. Elles partent quand tu les réussis.',
@@ -91,28 +91,30 @@ const AIDES = {
   brevet: 'Les épreuves sont chronométrées et de plus en plus difficiles. Tu peux faire une pause et reprendre plus tard.',
   progres: 'Change de matière en haut. Le radar montre tes points forts, la courbe montre ton évolution.',
   profil: 'Ajoute ton bulletin en PDF ou écris tes moyennes. Elles servent à choisir ton niveau de départ.',
-  reglages: 'Touche un titre pour l’ouvrir.' };
+  reglages: 'Touche un titre pour l’ouvrir. Tu peux y revoir le tutoriel, dans « Aide et voix ».' };
 const aideActive = () => S.pref.aide !== 0;
 const aidePage = nom => aideActive() && AIDES[nom] ? `<details class="aidec" ${S.pref.aidevu?.[nom] ? '' : 'open'}><summary data-act="aidec" data-n="${nom}">${ic('bulb', 20)} Aide sur cette page</summary><p>${AIDES[nom]}</p></details>` : '';
 A.aidec = e => { const ferme = e.parentElement.open; (S.pref.aidevu ||= {})[e.dataset.n] = ferme ? 1 : 0; save(); };
 
 /* Tutoriel : court, à passer quand on veut, à revoir dans Réglages. */
 const TUTO = [
-  ['wow', 'Bonjour, moi c’est Baghera !', 'Je t’accompagne jusqu’au brevet. Je te montre l’application en sept petites étapes.', null],
-  ['ok', '1. Coche ce que tu as vu', 'Dans Matières, ouvre une matière et coche les chapitres vus en classe. Je ne te questionne que sur ceux-là. Au collège, tu avances ? Touche « J’ai vu un nouveau chapitre ».', 'list'],
+  ['wow', 'Bonjour, moi c’est Baghera !', 'Je t’accompagne jusqu’au brevet. Je te montre l’application en huit petites étapes. Touche-moi quand tu veux : je ronronne.', null],
+  ['ok', '1. Coche ce que tu as vu', 'Dans Matières, coche les chapitres vus en classe. Je ne te questionne que sur ceux-là. Plus tard, touche « J’ai vu un nouveau chapitre » pour en ajouter.', 'list'],
   ['ok', '2. Fais une petite évaluation', 'Dix questions au maximum par matière. Ce n’est pas une note : c’est pour savoir par où commencer.', 'check'],
-  ['ok', '3. Révise selon ton temps', 'Dans Réviser, choisis 5 minutes, 30 minutes ou une heure. Chaque chapitre a sa fiche, son QCM et ses exercices. Les questions s’adaptent à ton niveau. Pour une explication en vidéo, ouvre l’onglet Vidéos.', 'book'],
-  ['hm', '4. Tes erreurs t’aident', 'Une question ratée revient le lendemain, puis quelques jours après. Quand tu la réussis plusieurs fois, elle disparaît.', 'loop'],
-  ['ok', '5. Entraîne-toi en vrai', 'Dans Brevet blanc, les épreuves sont chronométrées et notées comme à l’examen. Commence par la première marche.', 'clock'],
-  ['ok', '6. Regarde tes progrès', 'Dans Progrès, ton radar et ta courbe avancent avec toi. « Je suis prête » s’affiche quand une matière est solide.', 'bars'],
-  ['wow', '7. À toi de jouer', 'Active « Lecture à voix haute », en bas de l’écran, pour entendre les questions. Dans Réglages, tu peux aussi répondre à voix haute et couper les aides.', 'son']];
+  ['ok', '3. Révise selon ton temps', 'Dans Réviser, choisis 5 minutes, 30 minutes ou une heure. Tu peux aussi ouvrir un chapitre : la fiche, le QCM, puis les exercices. À la fin d’un QCM, « Faire une autre série » te donne d’autres questions.', 'book'],
+  ['hm', '4. Aide-toi pendant les questions', 'Un indice, une calculatrice ou un brouillon s’affichent quand ils sont utiles. Tu dois t’arrêter ? Tu pourras reprendre plus tard au même endroit.', 'calc'],
+  ['ok', '5. Révise autrement', 'Dans Autrement, tes erreurs reviennent jusqu’à ce que tu les réussisses. Tu y trouves aussi les fiches résumés, ton calendrier, l’oral et des mini-jeux. L’onglet Vidéos complète tes fiches.', 'bulb'],
+  ['ok', '6. Entraîne-toi en vrai', 'Dans Brevet, les épreuves sont chronométrées et notées comme à l’examen. Commence par la première marche.', 'clock'],
+  ['ok', '7. Regarde tes progrès', 'Dans Progrès, ton radar et ta courbe avancent avec toi. « Je suis prête » s’affiche quand une matière est solide.', 'bars'],
+  ['wow', '8. Règle l’application à ton goût', 'Balaye la page pour changer d’onglet. Tu peux masquer ou déplacer la barre. Dans Réglages, choisis la lecture à voix haute, la réponse orale ou l’écran allumé.', 'gear']];
 V.tuto = n => {
   const i = Math.min(TUTO.length - 1, Math.max(0, +n || 0)), [m, t, x, p] = TUTO[i], fin = i === TUTO.length - 1;
   return { c: 'jaune', tab: 'reglages', haut: barre(i ? 'tuto/' + (i - 1) : 'matieres', 'Découvrir l’application', (i + 1) + ' sur ' + TUTO.length, `<div class="pts" aria-hidden="true">${TUTO.map((_, j) => `<i class="${j <= i ? 'ok' : ''}"></i>`).join('')}</div>`), h: `<div class="etroit tuto">${baghera(170, m)}<h2>${p ? ic(p, 26) + ' ' : ''}${t}</h2><p>${x}</p>${fin ? '<button class="btn" data-act="tutofin">C’est parti !</button>' : lien('tuto/' + (i + 1), 'Suivant')}${fin ? '' : '<button class="lienb" data-act="tutofin">Passer le tutoriel</button>'}</div>` };
 };
-A.tutofin = () => { S.pref.tuto = 1; save(); aller('matieres'); };
-A.tutonon = () => { S.pref.tuto = 1; save(); rendu(true); toast('Tu le retrouveras dans Réglages.'); };
-const inviteTuto = () => S.pref.tuto ? '' : `<section class="card tutoi"><p><b>Première visite ?</b> Je te montre tout en une minute.</p><div class="row wrap"><a class="btn gris" href="#/tuto">Voir le tutoriel</a><button class="lienb" data-act="tutonon">Non merci</button></div></section>`;
+A.tutofin = () => { S.pref.tuto = 2; save(); aller('matieres'); };
+A.tutonon = () => { S.pref.tuto = 2; save(); rendu(true); toast('Tu le retrouveras dans Réglages.'); };
+/* 1 : ancien tutoriel vu ou refusé, on propose une seule fois la nouvelle version. 2 : à jour. */
+const inviteTuto = () => S.pref.tuto === 2 ? '' : S.pref.tuto ? '<p class="pied tutom">L’application a changé. <a href="#/tuto">Revoir le tutoriel</a> <button class="lienb" data-act="tutonon">Non merci</button></p>' : `<section class="card tutoi"><p><b>Première visite ?</b> Je te montre tout en une minute.</p><div class="row wrap"><a class="btn gris" href="#/tuto">Voir le tutoriel</a><button class="lienb" data-act="tutonon">Non merci</button></div></section>`;
 
 /* Réglages : interrupteurs */
 const inter = (act, on, t, s) => `<button class="inter" role="switch" aria-checked="${!!on}" data-act="${act}"><span><b>${t}</b><small>${s}</small></span><i></i></button>`;

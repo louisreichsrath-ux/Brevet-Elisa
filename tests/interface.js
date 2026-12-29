@@ -96,6 +96,17 @@ let n = 0, ko = 0, titre = ''; const ok = (c, t) => { n++; if (!c) { ko++; conso
     for (const v of ['{', 'null', '[]', '{"seen":5}', '{"log":{"a":1},"exam":null,"plan":"x"}']) { const q = await ouvrir({}, { f: v => localStorage.setItem('brevet-v1', v), a: v }); ok(await q.locator('main').count() === 1 && await q.evaluate(() => Array.isArray(S.log)), 'sauvegarde abîmée ' + v); await q.context().close(); }
   });
 
+  await partie('Tutoriel', async () => {
+    const js = fs.readdirSync(path.join(R, 'js')).filter(f => f !== 'aides.js').map(f => fs.readFileSync(path.join(R, 'js', f), 'utf8')).join('\n');
+    const p = await ouvrir({ viewport: { width: 320, height: 640 } }), n = await p.evaluate(() => TUTO.length);
+    const { onglets, texte } = await p.evaluate(() => ({ onglets: TABS.map(t => t[1]), texte: TUTO.map(t => t[2]).join(' ') }));
+    for (const o of onglets) ok(texte.includes(o), 'onglet absent du tutoriel : ' + o);
+    for (const [, l] of texte.matchAll(/« (.+?) »/g)) ok(js.includes(l), 'le tutoriel cite un bouton disparu : ' + l);
+    await aller(p, 'tuto', 200); for (let i = 1; i < n; i++) { ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'débordement étape ' + i); await p.click('main a.btn'); await p.waitForTimeout(80); }
+    await p.click('[data-act=tutofin]'); await p.waitForTimeout(100); ok(await p.evaluate(() => S.pref.tuto) === 2 && !await p.locator('[href="#/tuto"]').count(), 'tutoriel terminé, plus d’invitation');
+    await p.evaluate(() => { S.pref.tuto = 1; rendu(); }); ok(await p.locator('.tutom').count() === 1, 'nouvelle version proposée à qui a vu l’ancienne'); await p.click('.tutom button'); ok(await p.locator('.tutom').count() === 0, 'refus gardé'); await p.context().close();
+  });
+
   await partie('Garder l’écran allumé', async () => {
     const p = await ouvrir({}, { f: () => { window.verrous = 0; Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { verrous++; const e = new EventTarget(); e.release = async () => { verrous--; e.dispatchEvent(new Event('release')); }; return e; } } }); } }); await tout(p); await aller(p, 'reglages', 100);
     const nb = () => p.evaluate(async () => { await veillerEcran(); return verrous; }), touche = () => p.evaluate(() => document.querySelector('[data-act=recran]').click());
