@@ -14,7 +14,7 @@ Application web de révision du brevet 2027 (DNB, série générale), pour un us
 - **Réglages** (dernier onglet) : place de la barre d'onglets (haut, bas, gauche, droite, masquée), installation, version et mises à jour, transfert des progrès par fichier (réunir ou remplacer, avec confirmation), calendrier vers Google Agenda (.ics).
 - **Progrès** : radar et courbe dans le temps par matière, repère « Je suis prête » calculé sur les résultats, axes à travailler, repère face au brevet.
 
-Les fiches, les quiz et le radar couvrent les sept matières (99 chapitres). Chaque chapitre renvoie vers des vidéos et des cours gratuits. 24 questions ou plus et 5 exercices par chapitre en maths, français et SVT (les séries ne répètent pas une question tant qu’il en reste de nouvelles), 12 en histoire-géo et physique-chimie, grilles de relecture pour les réponses rédigées, causes des erreurs, schémas à compléter, bilan de la semaine et dernière ligne droite.
+Les fiches, les quiz et le radar couvrent les sept matières (99 chapitres). Chaque chapitre renvoie vers des vidéos et des cours gratuits. 24 questions ou plus et 5 exercices par chapitre en maths, français et SVT (les séries ne répètent pas une question tant qu’il en reste de nouvelles), 20 questions et 4 exercices en histoire-géographie et en physique-chimie, 16 questions et 4 exercices en EMC et en technologie, grilles de relecture pour les réponses rédigées, causes des erreurs, schémas à compléter, bilan de la semaine et dernière ligne droite.
 
 ## Lancer l’application
 

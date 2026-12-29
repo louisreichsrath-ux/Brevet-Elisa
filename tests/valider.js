@@ -8,8 +8,8 @@ vm.runInContext(`(() => {
   for (const m in MATIERES) for (const [, l] of MATIERES[m].themes) for (const [id] of l) { ok(!vus0.has(id), 'doublon ' + id); vus0.add(id); if (MATIERES[m].complet) ok(CONTENU[id], 'contenu absent ' + id); }
   for (const id in CONTENU) { const d = CONTENU[id], A = AXES[CH[id].mat]; ok(NIVEAUX[id]?.length === d.qcm.length, 'niveaux ' + id); if (d.fig) ok(FIGS[d.fig], 'figure ' + id);
     d.qcm.forEach((q, i) => { const f = typeof q === 'function'; for (let t = 0; t < (f ? 250 : 1); t++) { const x = f ? q() : q; ok(x.length === 7 && A[x[0]] && x.every(Boolean) && (!f || x[0] === q.k) && !/undefined|NaN|Infinity/.test(x.join()), 'qcm ' + id + ' ' + i); ok(new Set(x.slice(2, 6)).size === 4, 'choix identiques ' + id + ' ' + i + ' ' + x); } });
-    ok(d.qcm.length - (['classes', 'valeurs', 'vocab'].includes(id) ? 1 : 0) === ({ maths: 24, svt: 24, fr: 25, hg: 12, pc: 12 }[CH[id].mat] || 6), 'nombre de questions ' + id);
-    ok(d.exos.length >= (['maths', 'svt', 'fr'].includes(CH[id].mat) ? 5 : 2), 'nombre d’exercices ' + id + ' ' + d.exos.length);
+    ok(d.qcm.length - (['classes', 'valeurs', 'vocab'].includes(id) ? 1 : 0) >= ({ maths: 24, svt: 24, fr: 25, hg: 20, pc: 20 }[CH[id].mat] || 16), 'nombre de questions ' + id);
+    ok(d.exos.length >= (['maths', 'svt', 'fr'].includes(CH[id].mat) ? 5 : 4), 'nombre d’exercices ' + id + ' ' + d.exos.length);
     { const q = d.qcm.filter(q => typeof q !== 'function').map(q => q[1] + q[2]); ok(new Set(q).size === q.length, 'question en double ' + id); }
     d.exos.forEach((e, i) => { const g = GRILLES[id + ':' + i]; ok(e[2] ? !g : g?.length >= 3 && g.every(x => x.split('|').length === 2 && x.split('|').every(Boolean)), 'grille ' + id + ' ' + i); });
     d.exos.forEach((e, i) => { ok(A[e[0]] && e[3], 'exo ' + id + ' ' + i); if (e[2]) e[2].forEach(r => ok(compare(r, e[2]) === 'oui', 'réponse refusée ' + id + ' ' + r)); }); }
