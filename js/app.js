@@ -16,7 +16,7 @@ function rendu(garde) {
   if (ouverts) app.querySelectorAll('details').forEach((d, i) => { if (ouverts[i] != null) d.open = ouverts[i]; });
   document.body.classList.toggle('seul', (nom === 'quiz' && !!Q?.it) || nom === 'exos' && !!X || (nom === 'epreuve' && !!E && st()?.etat === 'cours'));
   placerBarre(); if (!$('#calc').hidden && !$('[data-act=calc]')) A.calcx(); else if (!$('#calc').hidden) ecranCalc();
-  $('#nav').innerHTML = `<span class="logo">${baghera(64)}<b>Objectif brevet</b></span>` + TABS.map(([h, t, i]) => `<a href="#/${h}" ${h === tab ? 'aria-current="page"' : ''}><span>${ic(i)}</span>${t}</a>`).join('');
+  $('#nav').innerHTML = `<span class="logo">${baghera(64, 'ok', '')}<b>Objectif brevet</b></span>` + TABS.map(([h, t, i]) => `<a href="#/${h}" ${h === tab ? 'aria-current="page"' : ''}><span>${ic(i)}</span>${t}</a>`).join('');
   document.title = ($('h1', app)?.textContent || 'Révisions') + ' · Objectif brevet';
   const on = $('.onglet[aria-current]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - 60;
   if (garde) scrollTo(0, y); else { scrollTo(0, 0); const h = $('h1', app); if (h && document.activeElement !== document.body) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }

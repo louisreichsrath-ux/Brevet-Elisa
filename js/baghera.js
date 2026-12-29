@@ -1,12 +1,13 @@
 /* Baghera, le chat noir compagnon. L'image est découpée en trois (corps, tête, queue) pour pouvoir bouger. */
 const ZZZ = '<g class="zzz" fill="#fff" stroke="#17171F" stroke-width="16" paint-order="stroke" font-family="Bricolage Grotesque,sans-serif" font-weight="800"><text x="250" y="470" font-size="130">z</text><text x="350" y="350" font-size="170">z</text><text x="480" y="220" font-size="220">z</text></g>';
-function baghera(h = 96, m = 'ok') {
+function baghera(h = 96, m = 'ok', t = tenue()) {
+  const T = TENUES[t] || {};
   const im = (n, x, y, l, t) => `<image href="img/baghera-${n}.webp" x="${x}" y="${y}" width="${l}" height="${t}"/>`;
   const svg = d => `<svg class="bag m-${m}" data-m="${m}" data-h="${h}" aria-hidden="true" height="${h}" viewBox="0 0 916 1230">${d}</svg>`;
   if (m === 'dodo') return svg(`<g class="dort">${im('dodo', -70, 510, 1030, 700)}</g>${ZZZ}`);
   const oeil = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="33" fill="#343236"/><path d="M${x - r + 5} ${y + 6}q${r - 5} 34 ${2 * r - 10} 0" fill="none" stroke="#0E0E12" stroke-width="7" stroke-linecap="round"/>`;
   const etoile = (x, y) => `<path d="M${x} ${y - 70}l21 49 49 21-49 21-21 49-21-49-49-21 49-21z"/>`;
-  return svg(`<g class="tout">${im('corps', 60, 348, 767, 837)}<g class="qu">${im('queue', 366, 906, 490, 292)}</g><g class="tete">${im('tete', 69, 40, 513, 506)}<g class="yeux">${oeil(241, 294, 35)}${oeil(386, 312, 38)}</g></g></g>${m === 'wow' ? `<g class="eclat" fill="#FFC91F" stroke="#7A4B00" stroke-width="9">${etoile(30, 190)}${etoile(780, 200)}${etoile(850, 620)}</g>` : ''}<g class="ronrons" fill="#17171F" stroke="#fff" stroke-width="22" stroke-linejoin="round" paint-order="stroke" font-family="Bricolage Grotesque,sans-serif" font-weight="800"><text x="600" y="420" font-size="130">ron</text><text x="640" y="270" font-size="150">ron</text><text x="560" y="120" font-size="170">ron…</text></g>`);
+  return svg(`<g class="tout">${im('corps', 60, 348, 767, 837)}<g class="qu">${im('queue', 366, 906, 490, 292)}</g>${T.c || ''}<g transform="rotate(${T.a || 0} 330 480)"><g class="tete">${im('tete', 69, 40, 513, 506)}${t ? JOUES : ''}<g class="yeux">${oeil(241, 294, 35)}${oeil(386, 312, 38)}</g>${T.t || ''}</g></g>${T.o ? `<g class="objet" transform="translate(-40 806)">${T.o}</g>` : ''}</g>${m === 'wow' ? `<g class="eclat" fill="#FFC91F" stroke="#7A4B00" stroke-width="9">${etoile(30, 190)}${etoile(780, 200)}${etoile(850, 620)}</g>` : ''}<g class="ronrons" fill="#17171F" stroke="#fff" stroke-width="22" stroke-linejoin="round" paint-order="stroke" font-family="Bricolage Grotesque,sans-serif" font-weight="800"><text x="600" y="420" font-size="130">ron</text><text x="640" y="270" font-size="150">ron</text><text x="560" y="120" font-size="170">ron…</text></g>`);
 }
 
 /* Petits gestes de temps en temps, ronron quand on la touche, et sieste après 30 secondes sans activité.

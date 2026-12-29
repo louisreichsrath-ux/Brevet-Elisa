@@ -33,6 +33,7 @@ Les réponses et les moyennes restent dans le navigateur de l’appareil. Un bul
 - `content/figures.js` et `js/images.js` : figures affichées avec les questions de maths, de SVT et d’histoire-géographie, dessinées pour l’application. `content/cartes.js` : fonds de carte Natural Earth (domaine public), frontières actuelles.
 - `js/calcul.js` : calculatrice de type collège, angles en degrés. Le brouillon des questions n’est jamais noté.
 - `content/indices.js` : un indice par question scientifique, dans l’ordre des questions (`node tests/valider.js` vérifie le compte et que l’indice ne donne pas la réponse). `content/resumes.js` : fiches résumés, faites de renvois vers les lignes des fiches, et matériel autorisé au brevet.
+- `js/tenues.js` : tenues de Baghera par matière et par onglet, dessinées pour l’application.
 - `js/` : `moteur.js` (niveaux, calendrier, notes), `vues.js` et `examen.js` (écrans), `app.js` (navigation).
 - `sw.js` : changer `VERSION` à chaque modification, et ajouter les nouveaux fichiers à la liste.
 - `node tests/valider.js` vérifie les contenus et les calculs.

@@ -229,3 +229,4 @@ html{overscroll-behavior-x:none}.autres summary{font-weight:700}.autres .une{pad
 /* Fiches résumés */
 .rs{display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:1px solid var(--line)}.rs h3{font-size:18px}.rs .lienb{align-self:flex-start}.rs .fig{max-width:320px}
 #toast{pointer-events:none}#toast :is(a,button){pointer-events:auto}
+.mince .eps a{flex-wrap:wrap}.mince .eps a span{min-width:0;overflow-wrap:anywhere}.mince .notes{grid-template-columns:minmax(0,1fr) 84px}.notes input{min-width:0}
