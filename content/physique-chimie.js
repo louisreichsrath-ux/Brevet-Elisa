@@ -23,7 +23,7 @@ add('melanges', {
     ['ca','On dissout 15 g de sucre dans 100 g d’eau. Quelle est la masse du mélange ?','115 g','100 g','85 g','15 g','La masse se conserve : 100 + 15 = 115 g.'],
     ['ra','Du sel reste au fond du verre malgré l’agitation. La solution est…','saturée','pure','gazeuse','trop froide pour être liquide','L’eau ne peut plus dissoudre davantage de sel.'],
     ['ca','La solubilité d’une substance est de 200 g/L. Quelle masse maximale dissout-on dans 0,5 L ?','100 g','200 g','400 g','50 g','200 × 0,5 = 100 g.'],
-    ['de','Comment récupérer le sel dissous dans l’eau de mer ?','En faisant évaporer l’eau','Avec un filtre à café','Avec un aimant','En laissant reposer','Le sel dissous traverse le filtre. Quand l’eau s’évapore, il reste, comme dans les marais salants.']],
+    ['de','Comment récupérer le sel dissous dans l’eau de mer ?','En faisant évaporer l’eau','Avec un filtre à café','Avec un aimant','En laissant reposer l’eau','Le sel dissous traverse le filtre. Quand l’eau s’évapore, il reste, comme dans les marais salants.']],
   exos: [
     ['ca','Une pièce contient 50 m³ d’air. Quel volume de dioxygène contient-elle, avec 21 % de dioxygène ?',['10,5'],'50 × 21 ÷ 100 = 10,5 m³ de dioxygène.','Calcule 21 % de 50.','m³'],
     ['de','Tu as deux verres : de l’eau pure et de l’eau salée. Propose une expérience pour les distinguer sans goûter.',0,'On ne goûte jamais au laboratoire.\nJe verse la même quantité de chaque liquide dans deux coupelles.\nJe chauffe ou je laisse évaporer.\nUn dépôt blanc apparaît dans la coupelle d’eau salée. Rien ou presque ne reste dans l’autre.\nAutre idée : peser le même volume. L’eau salée est plus lourde.','Que reste-t-il quand l’eau s’évapore ?']] });
@@ -50,7 +50,7 @@ add('ph', {
     ['co','Quels ions sont majoritaires dans une solution basique ?','OH⁻','H⁺','Na⁺','Cl⁻','Les ions H⁺ dominent dans une solution acide.'],
     ['ra','Quand on ajoute de l’eau à une solution acide, son pH…','se rapproche de 7','descend vers 0','devient égal à 14','ne change jamais','La solution est diluée : elle devient moins acide.'],
     ['co','Quel est le rôle du dioxygène dans une combustion ?','Comburant','Combustible','Produit','Catalyseur','Le combustible est ce qui brûle, par exemple le bois.'],
-    ['ra','Une combustion incomplète est dangereuse car elle peut produire…','du monoxyde de carbone','du diazote','du dioxygène','de l’eau de chaux','Le monoxyde de carbone (CO) est inodore et mortel. Il faut aérer et entretenir les chauffages.'],
+    ['ra','Une combustion incomplète est dangereuse car elle peut produire…','du monoxyde de carbone','du diazote','du dioxygène et de l’eau','de l’eau de chaux','Le monoxyde de carbone (CO) est inodore et mortel. Il faut aérer et entretenir les chauffages.'],
     ['in','Un tableau donne : vinaigre 3, eau pure 7, déboucheur 13. Le liquide le plus basique est…','le déboucheur','le vinaigre','l’eau pure','aucun','Le pH le plus grand correspond à la solution la plus basique.'],
     ['co','On ajoute de la soude à une solution. Un précipité bleu apparaît. Quel ion est présent ?','L’ion cuivre II (Cu²⁺)','L’ion fer II (Fe²⁺)','L’ion fer III (Fe³⁺)','L’ion chlorure (Cl⁻)','Avec la soude, le précipité est bleu pour le cuivre II, vert pour le fer II et rouille pour le fer III.'],
     ['de','Quel réactif permet de savoir si une eau contient des ions chlorure ?','Le nitrate d’argent','La soude','L’eau de chaux','Le sulfate de cuivre anhydre','Un précipité blanc apparaît, et il noircit à la lumière. L’eau de chaux sert à tester le dioxyde de carbone.'],
@@ -97,7 +97,7 @@ add('forces', {
     ['co','Laquelle est une action à distance ?','L’attraction de la Terre','Le pied sur un ballon','La main sur une porte','Le vent sur une voile','La Terre attire les objets sans les toucher.'],
     ['ca','Quel est le poids d’un objet de 10 kg sur Terre ? (g = 9,8 N/kg)','98 N','10 N','19,8 N','0,98 N','P = m × g = 10 × 9,8 = 98 N.'],
     ['ra','Une astronaute va sur la Lune. Que se passe-t-il ?','Son poids diminue, sa masse reste la même','Sa masse diminue, son poids reste le même','Tout diminue','Rien ne change','La valeur de g est plus petite sur la Lune.'],
-    ['ra','Un livre est immobile sur une table. Quelles forces s’équilibrent ?','Son poids et l’action de la table','Son poids et sa masse','La table et la gravitation','Aucune force n’existe','La table pousse le livre vers le haut avec la même valeur que son poids.'],
+    ['ra','Un livre est immobile sur une table. Quelles forces s’équilibrent ?','Son poids et l’action de la table','Son poids et sa masse','Le poids du livre et celui de la table','Aucune force n’existe','La table pousse le livre vers le haut avec la même valeur que son poids.'],
     ['in','Une flèche de force mesure 3 cm. L’échelle est 1 cm pour 2 N. Quelle est la valeur de la force ?','6 N','3 N','1,5 N','5 N','3 × 2 = 6 N.'],
     ['co','La Terre attire la Lune. Que fait la Lune ?','Elle attire la Terre avec une force de même valeur','Elle attire la Terre avec une force plus petite','Elle n’attire pas la Terre','Elle repousse la Terre','C’est une interaction. Les deux forces ont la même valeur et des sens opposés.'],
     ['ra','Dans F = G × [[mA × mB|d²]], la distance d est multipliée par 2. Que devient la force ?','Elle est divisée par 4','Elle est divisée par 2','Elle est multipliée par 2','Elle ne change pas','La distance est au carré : 2² = 4. La force est donc divisée par 4.'],
@@ -117,7 +117,7 @@ add('energie', {
     ['co','Un moteur électrique convertit surtout l’énergie électrique en énergie…','cinétique','nucléaire','chimique','lumineuse','Il met un objet en mouvement et chauffe un peu.'],
     ['ca','Quelle est l’énergie cinétique d’un objet de 2 kg à 3 m/s ?','9 J','6 J','18 J','3 J','Ec = 0,5 × 2 × 3² = 9 J.'],
     ['ra','La vitesse d’une voiture passe de 40 à 80 km/h. Son énergie cinétique est multipliée par…','4','2','8','40','La vitesse double, et 2² = 4. C’est pourquoi la vitesse aggrave les accidents.'],
-    ['ra','Une balle tombe sans frottement. Son énergie potentielle…','se convertit en énergie cinétique','disparaît','reste constante','devient chimique','Elle perd de l’altitude et gagne de la vitesse. L’énergie totale est conservée.'],
+    ['ra','Une balle tombe sans frottement. Son énergie potentielle…','se convertit en énergie cinétique','augmente pendant toute la chute','reste constante','devient chimique','Elle perd de l’altitude et gagne de la vitesse. L’énergie totale est conservée.'],
     ['in','Une lampe reçoit 10 J d’énergie électrique et fournit 4 J de lumière. Le reste est…','6 J d’énergie thermique','6 J d’énergie détruite','14 J d’énergie thermique','4 J d’énergie cinétique','L’énergie se conserve : 10 − 4 = 6 J dissipés en chaleur.']],
   exos: [
     ['ca','Calcule l’énergie cinétique d’un cycliste de 80 kg qui roule à 5 m/s.',['1000'],'Ec = 0,5 × 80 × 5² = 40 × 25 = 1 000 J.','Mets d’abord la vitesse au carré.','J'],
@@ -132,7 +132,7 @@ add('circuits', {
     ['ca','En série, une pile de 9 V alimente deux dipôles. L’un a 4 V à ses bornes. L’autre a…','5 V','4 V','9 V','13 V','Les tensions s’additionnent : 9 − 4 = 5 V.'],
     ['ca','En dérivation, deux branches reçoivent 0,2 A et 0,3 A. L’intensité fournie par la pile est…','0,5 A','0,1 A','0,3 A','0,06 A','Les intensités s’additionnent : 0,2 + 0,3 = 0,5 A.'],
     ['ca','Une résistance de 50 Ω est traversée par 0,1 A. Quelle est sa tension ?','5 V','500 V','50,1 V','0,5 V','U = R × I = 50 × 0,1 = 5 V.'],
-    ['ra','Pourquoi les prises d’une maison sont-elles en dérivation ?','Chaque appareil fonctionne seul sous 230 V','Pour diviser la tension','Pour économiser les fils','Pour les arrêter tous ensemble','La tension est la même dans chaque branche. Une panne n’arrête pas les autres appareils.']],
+    ['ra','Pourquoi les prises d’une maison sont-elles en dérivation ?','Chaque appareil fonctionne seul sous 230 V','Pour diviser la tension','Pour économiser les fils','Pour les arrêter tous en même temps','La tension est la même dans chaque branche. Une panne n’arrête pas les autres appareils.']],
   exos: [
     ['ca','Une résistance a une tension de 12 V et une intensité de 0,4 A. Calcule sa résistance.',['30'],'R = U ÷ I = 12 ÷ 0,4 = 30 Ω.','Transforme U = R × I.','Ω'],
     ['ra','Trop d’appareils sont branchés sur une multiprise. Explique le danger.',0,'Sur une multiprise, les appareils sont en dérivation.\nLeurs intensités s’additionnent dans le fil principal.\nSi l’intensité totale est trop grande, le fil chauffe : c’est une surintensité.\nCela peut provoquer un incendie. Un disjoncteur ou un fusible coupe le courant.','Que font les intensités en dérivation ?']] });
@@ -159,7 +159,7 @@ add('lumiere', {
     ['co','Quelle est la vitesse de la lumière dans le vide ?','300 000 km/s','340 m/s','300 000 m/s','300 km/h','340 m/s est la vitesse du son dans l’air.'],
     ['ra','Pourquoi une ombre se forme-t-elle derrière un objet opaque ?','La lumière va en ligne droite','La lumière contourne l’objet','L’objet produit du noir','L’air bloque la lumière','La lumière ne peut pas contourner l’objet.'],
     ['ca','La lumière parcourt 300 000 km en 1 s. Quelle distance parcourt-elle en 10 s ?','3 000 000 km','30 000 km','300 010 km','3 000 km','300 000 × 10 = 3 000 000 km.'],
-    ['ra','Pour voir un objet, il faut que…','de la lumière venant de lui entre dans l’œil','l’œil envoie un rayon','l’objet soit une source primaire','l’objet soit blanc','L’objet peut produire la lumière ou la diffuser.'],
+    ['ra','Pour voir un objet, il faut que…','de la lumière venant de lui entre dans l’œil','un rayon parte de l’œil vers l’objet','l’objet soit une source primaire','l’objet soit blanc','L’objet peut produire la lumière ou la diffuser.'],
     ['in','Une étoile est à 4,2 années-lumière. Sa lumière met…','4,2 ans à nous parvenir','4,2 jours','4,2 heures','300 000 ans','C’est la définition de l’année-lumière.']],
   exos: [
     ['ca','Un signal laser met 1,3 s pour aller de la Terre à la Lune, à 300 000 km/s. Calcule la distance en km.',['390000'],'d = v × t = 300 000 × 1,3 = 390 000 km. La distance réelle moyenne est d’environ 384 000 km.','Multiplie la vitesse par la durée.','km'],
@@ -173,7 +173,7 @@ add('son', {
     ['co','Quelle est l’unité de la fréquence ?','Le hertz','Le décibel','Le watt','Le newton','Le décibel mesure le niveau sonore.'],
     ['co','Un son de 40 000 Hz est…','un ultrason','un infrason','un son grave audible','un son aigu audible','Il dépasse 20 000 Hz : l’oreille humaine ne l’entend pas.'],
     ['ca','Un son se propage à 340 m/s. Quelle distance parcourt-il en 5 s ?','1 700 m','68 m','345 m','340 m','d = v × t = 340 × 5 = 1 700 m.'],
-    ['ra','Pourquoi voit-on l’éclair avant d’entendre le tonnerre ?','La lumière est bien plus rapide que le son','L’éclair se produit avant','Le tonnerre est plus loin','L’œil est plus sensible','Les deux se produisent en même temps, mais le son met plus de temps.'],
+    ['ra','Pourquoi voit-on l’éclair avant d’entendre le tonnerre ?','La lumière est bien plus rapide que le son','L’éclair se produit bien avant le tonnerre','Le tonnerre est plus loin','L’œil est plus sensible','Les deux se produisent en même temps, mais le son met plus de temps.'],
     ['ra','Un sonar reçoit un écho après 2 s dans l’eau, à 1 500 m/s. À quelle profondeur est le fond ?','1 500 m','3 000 m','750 m','6 000 m','Aller-retour : 1 500 × 2 = 3 000 m. Aller simple : 1 500 m.']],
   exos: [
     ['ca','Tu entends le tonnerre 6 s après l’éclair. À quelle distance est l’orage, en mètres ? (340 m/s)',['2040'],'d = 340 × 6 = 2 040 m, soit environ 2 km. On néglige la durée du trajet de la lumière.','Distance = vitesse × durée.','m'],

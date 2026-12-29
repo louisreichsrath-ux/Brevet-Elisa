@@ -9,7 +9,7 @@ add('regles', {
     ['ra','Pourquoi sépare-t-on les pouvoirs ?','Pour éviter les abus','Pour aller plus vite','Pour supprimer les élections','Pour donner tout au président','Si une seule personne décide, applique et juge, les libertés sont en danger.'],
     ['co','La laïcité garantit…','la liberté de conscience','une religion officielle','l’interdiction de croire','l’absence de débat','L’État est neutre, et chaque personne choisit ses convictions.'],
     ['in','« La France est une République indivisible, laïque, démocratique et sociale. » D’où vient cette phrase ?','De la Constitution de 1958','D’une loi de 1881','D’un traité européen','D’un règlement scolaire','C’est l’article premier de la Constitution.'],
-    ['ra','Une loi votée semble contraire aux libertés. Qui peut la bloquer ?','Le Conseil constitutionnel','Le maire','L’armée','Un média','Il contrôle si la loi respecte la Constitution et peut censurer ses articles.']],
+    ['ra','Une loi votée semble contraire aux libertés. Qui peut la bloquer ?','Le Conseil constitutionnel','Le maire de la commune concernée','L’armée','Un média','Il contrôle si la loi respecte la Constitution et peut censurer ses articles.']],
   exos: [
     ['co','Quel est le mot pour dire que l’État est neutre envers les religions ?',['laïcité','la laïcité','laicité','laicite'],'C’est la laïcité. La loi de 1905 sépare les Églises et l’État.','Elle est liée à la loi de 1905.'],
     ['ec','Explique à un élève de 6e, en cinq ou six lignes, le trajet d’une loi.',0,'Le départ : le gouvernement ou des parlementaires proposent un texte.\nLe débat : l’Assemblée nationale et le Sénat l’étudient, le modifient et le votent.\nLe contrôle : le Conseil constitutionnel peut vérifier sa conformité à la Constitution.\nLa fin : le président la promulgue, puis le gouvernement l’applique.\nConclusion : plusieurs institutions agissent, ce qui évite qu’un seul décide.','Proposer, débattre, contrôler, appliquer.']] });
@@ -18,11 +18,11 @@ add('opinion', {
   x: 'La médecin Irène Frachon a alerté sur les dangers du Mediator, un médicament. Son alerte a protégé des patients.',
   p: 'Se tromper n’est pas désinformer. La désinformation suppose l’intention de tromper.',
   qcm: [
-    ['co','La désinformation, c’est…','tromper volontairement avec de fausses informations','donner son avis','faire une erreur sans le vouloir','refuser de répondre','C’est l’intention de tromper qui compte.'],
+    ['co','La désinformation, c’est…','tromper volontairement avec de fausses informations','donner son avis','se tromper sans le vouloir en donnant une information','refuser de répondre','C’est l’intention de tromper qui compte.'],
     ['co','Laquelle de ces phrases est un fait ?','La loi Veil date de 1975','Ce film est ennuyeux','Il faudrait voter plus souvent','Cette ville est la plus belle','On peut vérifier une date. Les autres phrases sont des opinions.'],
-    ['ra','Pourquoi un sondage n’est-il pas une élection ?','Il interroge un échantillon','Il est obligatoire','Il est toujours faux','Il désigne un élu','C’est une estimation, avec une marge d’erreur. Seul le vote décide.'],
+    ['ra','Pourquoi un sondage n’est-il pas une élection ?','Il interroge un échantillon','Il est obligatoire pour tous','Il est toujours faux','Il désigne un élu','C’est une estimation, avec une marge d’erreur. Seul le vote décide.'],
     ['in','Une photo virale n’a ni date, ni auteur, ni lieu. Que faire d’abord ?','Chercher sa source','La partager vite','La croire si elle est choquante','La modifier','On cherche qui l’a publiée, quand, où, et si d’autres médias fiables la confirment.'],
-    ['ra','Pourquoi protéger les lanceurs d’alerte ?','Ils prennent des risques pour l’intérêt général','Ils sont élus','Ils travaillent pour la police','Ils ne se trompent jamais','Ils peuvent subir des pressions ou perdre leur emploi.'],
+    ['ra','Pourquoi protéger les lanceurs d’alerte ?','Ils prennent des risques pour l’intérêt général','Ils sont élus','Ils travaillent en secret pour la police et la justice','Ils ne se trompent jamais','Ils peuvent subir des pressions ou perdre leur emploi.'],
     ['ra','Pourquoi la désinformation menace-t-elle la démocratie ?','Elle fausse le choix des citoyens','Elle augmente la participation','Elle supprime les réseaux sociaux','Elle rend les lois plus claires','Pour débattre et voter librement, il faut des informations fiables.']],
   exos: [
     ['co','Classe cette phrase : « Il y a 577 députés à l’Assemblée nationale. » Est-ce un fait ou une opinion ?',['fait','un fait','c\'est un fait'],'C’est un fait : on peut le vérifier sur le site de l’Assemblée nationale.','Peut-on le vérifier ?'],
@@ -33,11 +33,11 @@ add('engagement', {
   p: 'Un syndicat défend des intérêts professionnels. Un parti cherche à exercer le pouvoir grâce aux élections.',
   qcm: [
     ['co','À quel âge peut-on voter aux élections politiques ?','18 ans','16 ans','20 ans','21 ans','Il faut aussi avoir la nationalité française. Les citoyens de l’Union votent aux municipales et aux européennes.'],
-    ['co','Un référendum permet aux citoyens de…','répondre directement à une question','élire un maire','juger un accusé','choisir un ministre','On répond par oui ou par non, comme pour la Constitution de 1958.'],
-    ['co','Quel est le rôle d’un syndicat ?','Défendre les travailleurs','Voter les lois','Diriger la police','Organiser les procès','Il négocie par exemple les salaires et les conditions de travail.'],
+    ['co','Un référendum permet aux citoyens de…','répondre directement à une question','élire directement un ministre','juger un accusé','choisir un ministre','On répond par oui ou par non, comme pour la Constitution de 1958.'],
+    ['co','Quel est le rôle d’un syndicat ?','Défendre les travailleurs','Voter les lois sur le travail','Diriger la police','Organiser les procès','Il négocie par exemple les salaires et les conditions de travail.'],
     ['ra','Pourquoi dit-on que voter est un engagement ?','On participe aux choix communs','On est payé pour le faire','On risque une amende si on refuse','On devient élu','En France, on ne risque pas d’amende si on ne vote pas.'],
     ['in','Une affiche dit : « Donnez deux heures par semaine pour aider aux devoirs. » C’est un engagement…','associatif','militaire','syndical','électoral','Donner du temps gratuitement s’appelle le bénévolat.'],
-    ['ra','Pourquoi la liberté de manifester est-elle utile en démocratie ?','Elle fait entendre des opinions entre deux votes','Elle remplace les élections','Elle permet la violence','Elle interdit le débat','Elle peut faire évoluer les décisions, dans le respect de la loi.']],
+    ['ra','Pourquoi la liberté de manifester est-elle utile en démocratie ?','Elle fait entendre des opinions entre deux votes','Elle remplace les élections quand elles tardent','Elle permet la violence','Elle interdit le débat','Elle peut faire évoluer les décisions, dans le respect de la loi.']],
   exos: [
     ['co','Comment appelle-t-on le vote où l’on répond par oui ou par non à une question ?',['référendum','un référendum','referendum','le référendum'],'C’est un référendum.','Il commence par la lettre R.'],
     ['ec','Explique en cinq ou six lignes comment une ou un élève de 3e peut s’engager.',0,'Au collège : être déléguée, participer au conseil de la vie collégienne, proposer un projet.\nDans une association : aider d’autres élèves, protéger l’environnement, participer à une collecte.\nDans le débat : s’informer sérieusement et exprimer son avis avec respect.\nPourquoi : on agit pour l’intérêt général et on apprend la démocratie.\nTermine par un exemple précis.','Collège, association, débat.']] });

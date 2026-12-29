@@ -5,12 +5,11 @@ function baghera(h = 96, m = 'ok') {
   const svg = d => `<svg class="bag m-${m}" data-m="${m}" data-h="${h}" aria-hidden="true" height="${h}" viewBox="0 0 916 1230">${d}</svg>`;
   if (m === 'dodo') return svg(`<g class="dort">${im('dodo', -70, 510, 1030, 700)}</g>${ZZZ}`);
   const oeil = (x, y, r) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="33" fill="#343236"/><path d="M${x - r + 5} ${y + 6}q${r - 5} 34 ${2 * r - 10} 0" fill="none" stroke="#0E0E12" stroke-width="7" stroke-linecap="round"/>`;
-  const coeur = (x, y) => `<path d="M${x} ${y}c-60-46-86-82-62-116c20-26 50-18 62 10c12-28 42-36 62-10c24 34-2 70-62 116z"/>`;
   const etoile = (x, y) => `<path d="M${x} ${y - 70}l21 49 49 21-49 21-21 49-21-49-49-21 49-21z"/>`;
-  return svg(`<g class="tout">${im('corps', 60, 348, 767, 837)}<g class="qu">${im('queue', 366, 906, 490, 292)}</g><g class="tete">${im('tete', 69, 40, 513, 506)}<g class="yeux">${oeil(241, 294, 35)}${oeil(386, 312, 38)}</g></g></g>${m === 'wow' ? `<g class="eclat" fill="#FFC91F" stroke="#7A4B00" stroke-width="9">${etoile(30, 190)}${etoile(780, 200)}${etoile(850, 620)}</g>` : ''}<g class="coeurs" fill="#E5484D" stroke="#fff" stroke-width="12">${coeur(690, 330)}${coeur(800, 200)}${coeur(660, 120)}</g>`);
+  return svg(`<g class="tout">${im('corps', 60, 348, 767, 837)}<g class="qu">${im('queue', 366, 906, 490, 292)}</g><g class="tete">${im('tete', 69, 40, 513, 506)}<g class="yeux">${oeil(241, 294, 35)}${oeil(386, 312, 38)}</g></g></g>${m === 'wow' ? `<g class="eclat" fill="#FFC91F" stroke="#7A4B00" stroke-width="9">${etoile(30, 190)}${etoile(780, 200)}${etoile(850, 620)}</g>` : ''}<g class="ronrons" fill="#17171F" stroke="#fff" stroke-width="22" stroke-linejoin="round" paint-order="stroke" font-family="Bricolage Grotesque,sans-serif" font-weight="800"><text x="600" y="420" font-size="130">ron</text><text x="640" y="270" font-size="150">ron</text><text x="560" y="120" font-size="170">ron…</text></g>`);
 }
 
-/* Petits gestes de temps en temps, câlin quand on la touche, et sieste après 30 secondes sans activité.
+/* Petits gestes de temps en temps, ronron quand on la touche, et sieste après 30 secondes sans activité.
    Pas de sieste ni de geste pendant un chronomètre ou une lecture à voix haute. Tout s'arrête si l'appareil demande moins d'animations. */
 const SIESTE = 30000, GESTES = ['g-tete', 'g-queue', 'g-cligne', 'g-etire', 'g-coucou'];
 let vuActif = Date.now(), endormie = false;
@@ -32,6 +31,20 @@ function reveiller() {
 }
 ['pointerdown', 'pointermove', 'keydown', 'input', 'scroll', 'wheel', 'hashchange'].forEach(t => addEventListener(t, reveiller, { passive: true, capture: true }));
 document.addEventListener('visibilitychange', reveiller);
-document.addEventListener('click', e => { const b = e.target.closest?.('.bag'); if (b && b.dataset.m !== 'dodo') geste(b, 'g-calin', 2000); });
+document.addEventListener('click', e => { const b = e.target.closest?.('.bag'); if (b && b.dataset.m !== 'dodo') { geste(b, 'g-calin', 2600); if (S.pref.ron !== 0) ronronner(); } });
 setInterval(() => { if (occupee()) { reveiller(); return; } if (Date.now() - vuActif >= SIESTE) endormir(); }, 1000);
 setInterval(() => { if (endormie || occupee()) return; const l = visibles().filter(b => b.dataset.m !== 'dodo'); geste(l[Math.floor(Math.random() * l.length)], GESTES[Math.floor(Math.random() * GESTES.length)]); }, 7000);
+
+/* Le ronron est fabriqué par l'appareil : un souffle grave qui bat 25 fois par seconde, fort en inspirant, plus doux en soufflant. Aucun fichier son. */
+let sonRon = null, ronFin = 0;
+function ronronner() {
+  if (Date.now() < ronFin || window.speechSynthesis?.speaking) return; ronFin = Date.now() + 2400;
+  try { navigator.vibrate?.(Array(24).fill(0).flatMap(() => [18, 32])); } catch { /* pas de vibreur */ }
+  try {
+    const c = sonRon ||= new (window.AudioContext || window.webkitAudioContext)(); c.resume(); const t = c.currentTime, n = Math.floor(c.sampleRate * 2.4), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); let g = 0;
+    for (let i = 0; i < n; i++) { const s = i / c.sampleRate; g = .92 * g + .08 * (Math.random() * 2 - 1); d[i] = g * Math.pow(.5 + .5 * Math.sin(2 * Math.PI * 25 * s), 3) + .12 * Math.sin(2 * Math.PI * 100 * s) * (.5 + .5 * Math.sin(2 * Math.PI * 25 * s)); }
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); src.buffer = b; f.type = 'lowpass'; f.frequency.value = 900;
+    v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.7, t + .35); v.gain.linearRampToValueAtTime(.25, t + 1.15); v.gain.linearRampToValueAtTime(.55, t + 1.5); v.gain.linearRampToValueAtTime(0, t + 2.35);
+    src.connect(f).connect(v).connect(c.destination); src.start();
+  } catch { /* pas de son sur cet appareil : le mot « ron » reste visible */ }
+}

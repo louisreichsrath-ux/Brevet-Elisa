@@ -160,13 +160,13 @@ dialog{border:0;border-radius:24px;padding:22px;width:min(92vw,430px);color:var(
 .cause{background:#fff;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}.cause .jr{font-weight:400;padding:4px 12px}
 .relire{border:0;border-radius:22px;padding:18px;width:min(94vw,720px);max-height:82vh;overflow:auto;background:#fff;color:var(--ink)}.relire::backdrop{background:rgba(26,29,71,.6)}dialog.relire>.row{display:flex;flex-direction:row;align-items:center;gap:10px;position:sticky;top:-18px;background:#fff;padding:8px 0;margin-bottom:8px;flex-wrap:nowrap}dialog.relire .btn{width:auto;flex:none;padding:8px 16px}dialog.relire h2{flex:1;text-align:left}.barre .lienb{color:inherit}
 .champ{display:flex;flex-direction:column;gap:4px}
-/* Baghera : paupières, cœurs et sieste. Sans animation, elle reste immobile. */
-.bag .yeux,.bag .coeurs{opacity:0}.bag.cachee{display:none}.bag{cursor:pointer}
+/* Baghera : paupières, ronrons et sieste. Sans animation, elle reste immobile. */
+.bag .yeux,.bag .ronrons{opacity:0}.bag.cachee{display:none}.bag{cursor:pointer}
 #coin{position:fixed;right:10px;z-index:3;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
   .bag.sieste,#coin .bag{animation:couche .6s ease-out!important}.dort{transform-origin:445px 1200px;animation:respire 3.6s ease-in-out infinite}.zzz text{animation:zzz 3.6s ease-in-out infinite;opacity:0}.zzz text:nth-child(2){animation-delay:.5s}.zzz text:nth-child(3){animation-delay:1s}
   .g-tete .tete{animation:tete 1.6s ease-in-out}.g-queue .qu{animation:queue .5s ease-in-out 3}.g-cligne .yeux{animation:cligne2 1.2s}.g-etire .tout{animation:etire 1.6s ease-in-out}.g-coucou .tete{animation:coucou 1.4s ease-in-out}.g-coucou .yeux{animation:cligne2 1.4s}
-  .g-calin .tete{animation:calin 1.9s ease-in-out}.g-calin .yeux{animation:calinyeux 1.9s}.g-calin .qu{animation:queue .6s ease-in-out 3}.g-calin .coeurs{opacity:1}.g-calin .coeurs path{transform-box:fill-box;transform-origin:center;animation:coeur 1.5s both}.g-calin .coeurs path:nth-child(2){animation-delay:.2s}.g-calin .coeurs path:nth-child(3){animation-delay:.4s}
+  .g-calin .tete{animation:calin 1.9s ease-in-out}.g-calin .yeux{animation:calinyeux 1.9s}.g-calin .qu{animation:queue .6s ease-in-out 3}.g-calin .ronrons{opacity:1}.g-calin .ronrons text{transform-box:fill-box;transform-origin:center;animation:coeur 1.5s both}.g-calin .ronrons text:nth-child(2){animation-delay:.2s}.g-calin .ronrons text:nth-child(3){animation-delay:.4s}
   .g-reveil .tout{animation:reveil 1.2s ease-out}.g-reveil .yeux{animation:cligne2 1.2s}
   @keyframes couche{from{opacity:0;transform:scale(.9,1.1)}}@keyframes respire{50%{transform:scale(1.015,1.05)}}@keyframes zzz{0%{opacity:0;transform:translate(0,40px)}40%,70%{opacity:1}100%{opacity:0;transform:translate(20px,-40px)}}
   @keyframes tete{30%,60%{transform:rotate(7deg)}}@keyframes coucou{30%{transform:rotate(-6deg)}65%{transform:rotate(6deg)}}@keyframes cligne2{0%,30%,55%,85%,100%{opacity:0}38%,48%,64%,76%{opacity:1}}
@@ -176,17 +176,17 @@ dialog{border:0;border-radius:24px;padding:22px;width:min(92vw,430px);color:var(
 .mince .chl{flex-wrap:wrap;justify-content:flex-start}.mince .chl>span{overflow-wrap:anywhere}
 
 /* Barre d'onglets : quatre places possibles, ou masquée (js/onglets.js). */
-#outils{display:flex;align-items:center;border-bottom:1px solid var(--line)}#barb{display:flex;align-items:center;gap:8px;min-width:50px;min-height:44px;justify-content:center;padding:0 14px;border:0;border-left:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}#barb[hidden]{display:none}
-#nav{padding-inline:2px}#nav a{flex:1 1 auto;letter-spacing:-.01em;font-size:12px}#nav a span{padding:4px 10px}
-body:not(.grand) #nav a[href="#/reglages"],.grand:not(.sansnav) .hero .eng{display:none}.hero .eng{align-self:flex-start;margin:-10px -6px 0 -8px}
-.sansnav #nav{display:none}.sansnav #outils{border:0;padding-bottom:env(safe-area-inset-bottom)}.sansnav #barb{color:#fff;background:var(--ink);border-radius:12px;margin:4px 8px 4px 0;border:0;white-space:nowrap}
+#outils{display:flex;align-items:center;border-bottom:1px solid var(--line)}#barb,#barg{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:0;border-radius:12px;background:none;color:var(--sub);cursor:pointer}#barb{margin-right:4px}#barb i{display:grid}#barg{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#barg svg{pointer-events:none}#barb[hidden],#barg[hidden]{display:none}
+#nav{padding-inline:2px}#nav a{flex:1 1 auto;letter-spacing:-.02em;font-size:11.5px;padding-inline:0}#nav a span{padding:4px 9px}
+body:not(.sansnav) .hero .eng{display:none}.hero .eng{align-self:flex-start;margin:-10px -6px 0 -8px}
+.sansnav #nav{display:none}.sansnav #outils{border:0;padding-bottom:env(safe-area-inset-bottom)}
 .sansnav #app{padding-bottom:calc(76px + env(safe-area-inset-bottom))}.sansnav #toast{bottom:70px}
 [data-bar=haut]{display:flex;flex-direction:column}[data-bar=haut] #bas{order:-1;position:sticky;inset:0 0 auto;border-top:0;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}[data-bar=haut] #nav{padding-bottom:0}[data-bar=haut] #app{padding-bottom:32px}[data-bar=haut] #toast{bottom:24px}[data-bar=haut]:not(.sansnav) .barre{position:static}
 [data-bar=gauche],[data-bar=droite]{--rail:72px;display:grid;grid-template-columns:var(--rail) minmax(0,1fr)}[data-bar=droite]{grid-template-columns:minmax(0,1fr) var(--rail)}.grand{--rail:230px!important}
 [data-bar=gauche] #app,[data-bar=droite] #app{grid-column:2;grid-row:1;padding-bottom:32px;min-width:0}[data-bar=droite] #app{grid-column:1}
 [data-bar=gauche] #bas,[data-bar=droite] #bas{position:sticky;inset:0 auto auto;height:100vh;height:100dvh;overflow-y:auto;grid-column:1;grid-row:1;border:0;border-right:1px solid var(--line);display:flex;flex-direction:column-reverse;justify-content:space-between}[data-bar=droite] #bas{grid-column:2;border-right:0;border-left:1px solid var(--line)}
 [data-bar=gauche] #nav,[data-bar=droite] #nav{flex-direction:column;padding:8px 2px;gap:2px}[data-bar=gauche] #nav a,[data-bar=droite] #nav a{flex:none;white-space:normal;text-align:center;line-height:1.15;padding:6px 0}
-[data-bar=gauche] #outils,[data-bar=droite] #outils{flex-direction:column;align-items:stretch;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}[data-bar=gauche] #barb,[data-bar=droite] #barb{border-left:0;border-top:1px solid var(--line)}
+[data-bar=gauche] #outils,[data-bar=droite] #outils{flex-direction:column;align-items:stretch;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}[data-bar=gauche] #barb,[data-bar=droite] #barb,[data-bar=gauche] #barg,[data-bar=droite] #barg{width:auto;margin:0}
 [data-bar=gauche] #toast,[data-bar=droite] #toast{bottom:30px}
 body:not(.grand):is([data-bar=gauche],[data-bar=droite]) #voix{flex-direction:column;gap:4px;padding:8px 0}body:not(.grand):is([data-bar=gauche],[data-bar=droite]) #voix span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .grand #app{padding-left:24px;padding-right:24px}
@@ -196,4 +196,10 @@ body:not(.grand):is([data-bar=gauche],[data-bar=droite]) #voix{flex-direction:co
 .cotes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.cote{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.cote[aria-pressed=true]{border-color:var(--ink);background:#FFF3C4;font-weight:700}
 .ec{flex:none;width:26px;height:36px;border:2px solid currentColor;border-radius:5px;position:relative}.ec::after{content:"";position:absolute;background:currentColor}.ec-bas::after{inset:auto 0 0;height:8px}.ec-haut::after{inset:0 0 auto;height:8px}.ec-gauche::after{inset:0 auto 0 0;width:7px}.ec-droite::after{inset:0 0 0 auto;width:7px}
 .mince .cotes{grid-template-columns:1fr}.mince .theme summary{flex-wrap:wrap}.mince .hero h1,.mince main h2,.mince .coche{overflow-wrap:anywhere;min-width:0}
-body:not(.grand).sansnav #voix{padding:0 10px;gap:8px;font-size:13px;line-height:1.2}
+/* Barre masquée : une pastille avec la voix et la flèche, posée contre le bord choisi. */
+.replie #bas{inset:auto 8px calc(8px + env(safe-area-inset-bottom)) auto;width:auto;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(26,29,71,.16)}.replie #outils{padding:0}.replie #voix{padding:0 8px 0 12px;gap:6px}.replie #voix span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.replie #voix i{width:34px;height:20px;border-radius:10px}.replie #voix i::after{width:14px;height:14px}.replie #voix[aria-checked=true] i::after{left:17px}
+.replie[data-cote=gauche] #bas{inset:auto auto calc(8px + env(safe-area-inset-bottom)) 8px}.replie[data-cote=gauche] #outils{flex-direction:row-reverse}.replie[data-cote=gauche] #barb{margin:0 0 0 4px}
+.replie[data-bar=haut] #bas{position:fixed;inset:auto 8px calc(8px + env(safe-area-inset-bottom)) auto;padding:0}.replie{--hb:0px!important}
+/* Pendant le glisser-déposer */
+.glisse{user-select:none;-webkit-user-select:none}.glisse #bas{opacity:.85;border-radius:16px;box-shadow:0 8px 30px rgba(26,29,71,.35);z-index:9;pointer-events:none}.glisse #barg{pointer-events:auto;cursor:grabbing}
+#depot{position:fixed;z-index:8;display:grid;place-items:center;background:rgba(255,225,77,.9);border:3px dashed var(--ink);color:var(--ink);font-weight:700;pointer-events:none;text-align:center}.d-haut{inset:0 0 auto;height:96px}.d-bas{inset:auto 0 0;height:96px}.d-gauche{inset:0 auto 0 0;width:84px}.d-droite{inset:0 0 0 auto;width:84px}

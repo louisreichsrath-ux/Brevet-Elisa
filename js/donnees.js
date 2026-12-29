@@ -1,5 +1,5 @@
 /* Version, fichier d'agenda (.ics) et fichier de transfert des progrès. Aucun envoi : tout se passe sur l'appareil. */
-const APP = { v: '2.5', d: '2026-12-29' }; /* à changer à chaque publication, avec VERSION dans sw.js */
+const APP = { v: '2.6', d: '2026-12-29' }; /* à changer à chaque publication, avec VERSION dans sw.js */
 
 /* Agenda : un événement par jour de révision, et un par épreuve blanche. L'identifiant ne change pas d'un fichier à l'autre. */
 const icsTexte = t => String(t).replace(/\\/g, '\\\\').replace(/([;,])/g, '\\$1').replace(/\r?\n/g, '\\n');
@@ -39,7 +39,7 @@ function nettoyer(D) {
   const P = D.plan; if (P && _t(P.cree) && _d(P.fin)) N.plan = { cree: P.cree, fin: P.fin, reste: _n(P.reste, 0, 999) ? P.reste : 0, hors: _n(P.hors, 0, 999) ? P.hors : 0, items: _l(P.items).filter(p => p && _d(p.d) && (p.t === 'ch' ? _c(p.id) : p.t === 'ep' ? epreuveDe(p.id) : ['auto', 'err'].includes(p.t))).slice(0, 2000).map(p => ({ d: p.d, t: p.t, ...(p.id ? { id: p.id } : {}), ...(p.r ? { r: 1 } : {}), ...(p.nv ? { nv: 1 } : {}), ...(p.ok ? { ok: 1 } : {}) })) };
   const e = v => Number.isInteger(v) && v >= 0 && v < 1e6 ? v : 0; N.tour = { b: e(D.tour?.b), m: e(D.tour?.m) };
   N.rep = _l(D.rep).filter(r => r && typeof r.q === 'string' && _d(r.d)).slice(-200).map(r => ({ q: r.q.slice(0, 300), m: String(r.m ?? '').slice(0, 80), d: r.d }));
-  const p = _o(D.pref); N.pref = { cible: _d(p.cible) ? p.cible : '', jours: Array.isArray(p.jours) ? [...new Set(p.jours)].filter(j => Number.isInteger(j) && j >= 0 && j <= 6) : N.pref.jours, min: [20, 30, 45, 60].includes(p.min) ? p.min : 30, ...(/^([01]\d|2[0-3]):[0-5]\d$/.test(p.heure) ? { heure: p.heure } : {}), ...(p.aide === 0 ? { aide: 0 } : {}), ...(p.est === 0 ? { est: 0 } : {}), ...(['haut', 'bas', 'gauche', 'droite'].includes(p.bar) ? { bar: p.bar } : {}), ...(p.barm === 1 ? { barm: 1 } : {}), ...(p.lire === 1 ? { lire: 1 } : {}), ...(p.tuto === 1 ? { tuto: 1 } : {}) }; /* l'accord pour le micro n'est jamais transféré */
+  const p = _o(D.pref); N.pref = { cible: _d(p.cible) ? p.cible : '', jours: Array.isArray(p.jours) ? [...new Set(p.jours)].filter(j => Number.isInteger(j) && j >= 0 && j <= 6) : N.pref.jours, min: [20, 30, 45, 60].includes(p.min) ? p.min : 30, ...(/^([01]\d|2[0-3]):[0-5]\d$/.test(p.heure) ? { heure: p.heure } : {}), ...(p.aide === 0 ? { aide: 0 } : {}), ...(p.est === 0 ? { est: 0 } : {}), ...(p.ron === 0 ? { ron: 0 } : {}), ...(['haut', 'bas', 'gauche', 'droite'].includes(p.bar) ? { bar: p.bar } : {}), ...(p.barm === 1 ? { barm: 1 } : {}), ...(p.lire === 1 ? { lire: 1 } : {}), ...(p.tuto === 1 ? { tuto: 1 } : {}) }; /* l'accord pour le micro n'est jamais transféré */
   N.oral = _f(D.oral, k => /^\w{1,20}$/.test(k) && !k.startsWith('_'), v => v ? 1 : 0); for (const k of ['q', 'p1', 'p2', 'p3']) { const v = _o(D.oral)[k]; delete N.oral[k]; if (typeof v === 'string' && v) N.oral[k] = v.replace(/[<>]/g, '').slice(0, 200); }
   return N;
 }

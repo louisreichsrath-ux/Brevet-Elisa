@@ -4,9 +4,9 @@ add('objets', {
   x: 'Fonction : éclairer. Solutions successives : bougie, lampe à incandescence, tube fluorescent, LED. C’est une évolution technique.',
   p: 'Une invention qui reste au laboratoire n’est pas encore une innovation. Il faut qu’elle trouve un usage.',
   qcm: [
-    ['co','Un objet technique est toujours…','fabriqué pour répondre à un besoin','électrique','connecté à internet','fait en plastique','Une chaise ou un stylo sont aussi des objets techniques.'],
+    ['co','Un objet technique est toujours…','fabriqué pour répondre à un besoin','électrique','connecté à internet','fabriqué avec des pièces électriques','Une chaise ou un stylo sont aussi des objets techniques.'],
     ['co','« Freiner le vélo » est…','une fonction technique','une solution technique','un matériau','un besoin en énergie','Les patins ou le disque sont des solutions techniques pour freiner.'],
-    ['ra','Pourquoi le GPS dans les téléphones est-il une innovation ?','Il a changé les usages de déplacement','Il n’est utilisé par personne','Il est resté une idée','Il a un prix élevé','Une nouveauté largement adoptée est une innovation.'],
+    ['ra','Pourquoi le GPS dans les téléphones est-il une innovation ?','Il a changé les usages de déplacement','Il n’est utilisé par personne','Il n’a jamais trouvé d’utilisateurs','Il a un prix élevé','Une nouveauté largement adoptée est une innovation.'],
     ['ra','Une IA est entraînée avec des photos presque toutes identiques. Quel est le risque ?','Un résultat biaisé','Une panne de courant','Une image plus lourde','Un réseau plus lent','Elle reconnaîtra mal ce qui est absent de ses données.'],
     ['in','Un tableau montre que les LED consomment moins et durent plus longtemps. Elles répondent au besoin…','d’économiser l’énergie','d’augmenter les déchets','de chauffer la pièce','de stocker des données','L’évolution répond ici à une contrainte environnementale.'],
     ['ra','Quelle donnée personnelle faut-il protéger ?','Sa position géographique','La couleur du ciel','Le nom d’un fleuve','La hauteur d’une montagne','La géolocalisation renseigne sur la vie privée.']],
@@ -18,11 +18,11 @@ add('environnement', {
   x: 'Pour comparer deux gourdes, on regarde le matériau, la durée d’usage, le transport, le prix et le recyclage.',
   p: 'Un objet qui ne pollue pas pendant son utilisation peut polluer à la fabrication. On compare tout le cycle de vie.',
   qcm: [
-    ['co','L’ergonomie, c’est…','la facilité et le confort d’utilisation','le prix de vente','le recyclage','la couleur','Un objet ergonomique est adapté à la personne qui l’utilise.'],
-    ['co','Quelle est la première étape du cycle de vie d’un objet ?','L’extraction des matières premières','L’utilisation','Le recyclage','Le transport en magasin','Il faut d’abord obtenir les matériaux.'],
+    ['co','L’ergonomie, c’est…','la facilité et le confort d’utilisation','le prix et la durée de vie d’un objet','le recyclage','la couleur','Un objet ergonomique est adapté à la personne qui l’utilise.'],
+    ['co','Quelle est la première étape du cycle de vie d’un objet ?','L’extraction des matières premières','L’utilisation','Le recyclage','Le transport vers les magasins','Il faut d’abord obtenir les matériaux.'],
     ['co','Quels sont les trois piliers du développement durable ?','Environnement, social, économie','Prix, couleur, taille','Eau, air, feu','Matière, énergie, information','Un choix durable essaie de les respecter tous les trois.'],
     ['in','Deux téléphones ont un indice de réparabilité de 8,5 et 4 sur 10. Lequel est le plus facile à réparer ?','Celui noté 8,5','Celui noté 4','Les deux','On ne peut pas savoir','Plus l’indice est élevé, plus la réparation est facile.'],
-    ['ra','Pourquoi garder son téléphone plus longtemps est-il utile ?','On évite l’impact d’une nouvelle fabrication','On consomme plus d’énergie','On augmente les déchets','On utilise plus de métaux','Pour un téléphone, la fabrication pèse très lourd dans l’impact total.'],
+    ['ra','Pourquoi garder son téléphone plus longtemps est-il utile ?','On évite l’impact d’une nouvelle fabrication','On consomme plus d’énergie pour le recharger','On augmente les déchets','On utilise plus de métaux','Pour un téléphone, la fabrication pèse très lourd dans l’impact total.'],
     ['ra','« La trottinette doit supporter 100 kg. » Cette phrase est…','une contrainte','une solution','une panne','un utilisateur','Elle fixe une exigence mesurable dans le cahier des charges.']],
   exos: [
     ['in','Une bouilloire A consomme 0,1 kWh par usage, la B 0,15 kWh. Combien de kWh économise-t-on avec A pour 100 usages ?',['5'],'Écart par usage : 0,15 − 0,1 = 0,05 kWh. Pour 100 usages : 0,05 × 100 = 5 kWh.','Calcule d’abord l’écart pour un usage.','kWh'],
@@ -37,7 +37,7 @@ add('chaines', {
     ['in','Un store reçoit l’ordre d’un capteur de lumière. Quel ordre est exact ?','Capteur, microcontrôleur, moteur','Moteur, capteur, microcontrôleur','Microcontrôleur, moteur, capteur','Moteur, microcontrôleur, capteur','On acquiert, on traite, puis on agit.'],
     ['co','Combien de bits y a-t-il dans un octet ?','8','2','10','100','Un octet peut prendre 256 valeurs différentes.'],
     ['co','Quel appareil relie un réseau local à internet ?','Un routeur','Un capteur','Un relais','Un écran','Il oriente les données vers leur destination.'],
-    ['ra','Pourquoi choisir l’aluminium pour un cadre de vélo ?','Il est léger et assez résistant','Il est transparent','Il est isolant électrique','Il est très lourd','Le choix d’un matériau dépend des contraintes de l’objet.']],
+    ['ra','Pourquoi choisir l’aluminium pour un cadre de vélo ?','Il est léger et assez résistant','Il est transparent','Il est isolant électrique','Il est très lourd et très stable','Le choix d’un matériau dépend des contraintes de l’objet.']],
   exos: [
     ['co','Combien de bits y a-t-il dans 4 octets ?',['32'],'4 × 8 = 32 bits.','Un octet contient 8 bits.','bits'],
     ['ra','Décris la chaîne d’information et la chaîne d’énergie d’un ventilateur qui démarre quand il fait chaud.',0,'Chaîne d’information.\nAcquérir : un capteur mesure la température.\nTraiter : le microcontrôleur la compare à un seuil.\nCommuniquer : il envoie l’ordre et allume un voyant.\nChaîne d’énergie.\nAlimenter : la prise ou la batterie. Distribuer : le relais. Convertir : le moteur. Transmettre : l’axe fait tourner l’hélice.','Acquérir, traiter, communiquer, puis alimenter, distribuer, convertir, transmettre.']] });
@@ -51,7 +51,7 @@ add('depanner', {
     ['co','L’impression 3D fabrique une pièce…','en ajoutant de la matière','en enlevant de la matière','en pliant une plaque','en collant du bois','On parle de fabrication additive.'],
     ['co','Quel assemblage est démontable ?','Une vis et un écrou','Une soudure','Une colle forte','Un rivet','On peut dévisser sans abîmer les pièces.'],
     ['in','Test 1 : la pile fournit 9 V. Test 2 : le fil est coupé. Quelle est la cause probable de la panne ?','Le fil','La pile','La lampe','Le boîtier','La pile fonctionne, mais le courant ne passe plus dans le fil.'],
-    ['ra','Après une réparation, pourquoi refaire un test ?','Pour vérifier que la panne a disparu','Pour créer une panne','Pour changer le besoin','Pour vider la batterie','Une réparation n’est validée que si l’objet remplit de nouveau sa fonction.']],
+    ['ra','Après une réparation, pourquoi refaire un test ?','Pour vérifier que la panne a disparu','Pour créer une panne','Pour changer le cahier des charges','Pour vider la batterie','Une réparation n’est validée que si l’objet remplit de nouveau sa fonction.']],
   exos: [
     ['co','Que signifie EPI ? Écris le premier mot.',['équipement','équipements','equipement','equipements'],'EPI veut dire équipement de protection individuelle : lunettes, gants, casque.','Ce que l’on porte pour se protéger.'],
     ['ra','Un portail automatique ne s’ouvre plus avec la télécommande. Propose un protocole de dépannage.',0,'1. Observer : un voyant s’allume-t-il ? Entend-on le moteur ?\n2. Tester la télécommande : pile, autre télécommande.\n3. Tester l’alimentation du portail.\n4. Vérifier les capteurs : un obstacle ou de la saleté peut bloquer l’ouverture.\n5. Couper l’alimentation avant d’ouvrir le boîtier, puis vérifier fils et moteur.\n6. Réparer et refaire un essai.','Du plus simple au plus complexe.']] });
@@ -76,10 +76,10 @@ add('realiser', {
   qcm: [
     ['co','À quoi sert un prototype ?','À tester une solution','À vendre un produit','À décorer','À remplacer le cahier des charges','On l’améliore avant la version finale.'],
     ['ce','Quelle étape vient avant le choix d’une solution ?','L’analyse du besoin','La fabrication en série','Le recyclage','La vente','Sans besoin clair, on ne peut pas juger les solutions.'],
-    ['co','L’écoconception consiste à…','réduire l’impact dès la conception','produire plus vite','utiliser plus de matière','ajouter un emballage','On pense à la matière, à l’énergie, à la réparation et à la fin de vie.'],
+    ['co','L’écoconception consiste à…','réduire l’impact dès la conception','produire plus vite et moins cher','utiliser plus de matière','ajouter un emballage','On pense à la matière, à l’énergie, à la réparation et à la fin de vie.'],
     ['in','Tâche A : 2 h. Tâche B : 3 h, après A. Quelle est la durée minimale ?','5 h','3 h','6 h','1 h','B attend la fin de A : 2 + 3 = 5 h.'],
     ['ce','Une pièce doit être légère et fabriquée en un seul exemplaire. Quel procédé choisir ?','L’impression 3D','Un moule industriel','Une chaîne de montage','Une soudure de rails','Elle convient bien aux prototypes et aux pièces uniques.'],
-    ['ra','Deux solutions répondent au besoin. Comment choisir ?','Comparer avec les critères du cahier des charges','Prendre la plus chère','Tirer au sort','Prendre la première idée','On peut faire un tableau avec coût, solidité, impact et facilité.']],
+    ['ra','Deux solutions répondent au besoin. Comment choisir ?','Comparer avec les critères du cahier des charges','Prendre la plus chère','Tirer au sort','Prendre la première idée proposée par le groupe','On peut faire un tableau avec coût, solidité, impact et facilité.']],
   exos: [
     ['in','Deux tâches de 2 h et 3 h peuvent se faire en même temps. Combien d’heures faut-il au minimum ?',['3'],'Les deux tâches avancent en parallèle. On attend la plus longue : 3 heures.','On ne les additionne pas.','h'],
     ['ce','Propose un cahier des charges pour une lampe de bureau : le besoin et quatre contraintes.',0,'Besoin : éclairer une zone de travail sans éblouir.\nContraintes possibles.\nSécurité : alimentation en basse tension.\nErgonomie : bras orientable, bouton facile à atteindre.\nÉnergie : LED de faible puissance.\nEnvironnement : pièces démontables et remplaçables.\nUne bonne contrainte est précise et, si possible, mesurable.','À quoi sert-elle ? Quelles exigences ?']] });
@@ -88,11 +88,11 @@ add('tests', {
   x: 'Exigence : autonomie d’au moins 10 h. Trois essais donnent 9 h, 9,5 h et 9 h. L’exigence n’est pas respectée.',
   p: 'Un seul essai réussi ne suffit pas. Les mesures varient, il faut les répéter.',
   qcm: [
-    ['co','Un protocole de test sert à…','vérifier une exigence de façon précise','décorer le prototype','remplacer le besoin','choisir une couleur','Il doit pouvoir être refait par une autre personne.'],
-    ['ra','Pourquoi répéter une mesure ?','Pour obtenir un résultat plus fiable','Pour perdre du temps','Pour changer le résultat','Pour user l’objet','Une mesure isolée peut contenir une erreur.'],
-    ['in','Exigence : porter au moins 5 kg. L’étagère casse à 4 kg. Que conclure ?','L’exigence n’est pas respectée','La solution est validée','Le test est inutile','Le besoin a changé','4 kg est inférieur à 5 kg : il faut améliorer la solution.'],
+    ['co','Un protocole de test sert à…','vérifier une exigence de façon précise','décorer le prototype','remplacer le cahier des charges du produit','choisir une couleur','Il doit pouvoir être refait par une autre personne.'],
+    ['ra','Pourquoi répéter une mesure ?','Pour obtenir un résultat plus fiable','Pour perdre du temps','Pour obtenir le résultat espéré','Pour user l’objet','Une mesure isolée peut contenir une erreur.'],
+    ['in','Exigence : porter au moins 5 kg. L’étagère casse à 4 kg. Que conclure ?','L’exigence n’est pas respectée','L’exigence est presque respectée, donc validée','Le test est inutile','Le besoin a changé','4 kg est inférieur à 5 kg : il faut améliorer la solution.'],
     ['co','Une poutre qui plie sous une charge travaille en…','flexion','torsion','dissolution','fusion','La torsion est l’action de tordre.'],
-    ['ra','On compare deux roues sur un robot. Que doit-on garder identique ?','Le sol, la batterie et la distance','Rien','Les roues','Seulement la couleur','On ne change que la roue pour connaître son effet.'],
+    ['ra','On compare deux roues sur un robot. Que doit-on garder identique ?','Le sol, la batterie et la distance','Rien','Les roues et leur diamètre exact','Seulement la couleur','On ne change que la roue pour connaître son effet.'],
     ['ra','Quel est l’intérêt d’une simulation ?','Prévoir avant de fabriquer','Supprimer toute erreur','Éviter tout calcul','Prouver que l’objet est parfait','Elle fait gagner du temps et de la matière, mais simplifie la réalité.']],
   exos: [
     ['in','Un robot parcourt 2 m en 4 s, 5 s et 3 s. Quelle est la durée moyenne, en secondes ?',['4'],'(4 + 5 + 3) ÷ 3 = 12 ÷ 3 = 4 s.','Additionne puis divise par 3.','s'],
@@ -102,12 +102,12 @@ add('concevoir', {
   x: 'Robot : sous-programmes « avancer », « tourner » et « éviter obstacle ». Le programme principal les appelle au bon moment.',
   p: 'Un programme sans message d’erreur peut être faux. Il faut vérifier qu’il fait ce qui est demandé.',
   qcm: [
-    ['co','Un sous-programme est…','un bloc d’instructions réutilisable','une panne','un capteur','un fichier image','On l’appelle par son nom, autant de fois que nécessaire.'],
-    ['pr','Avant d’écrire un programme, on doit surtout…','définir le besoin et l’algorithme','choisir les couleurs','supprimer les tests','acheter un robot','On sait alors ce que le programme doit faire.'],
+    ['co','Un sous-programme est…','un bloc d’instructions réutilisable','une panne','un capteur ajouté au robot','un fichier image','On l’appelle par son nom, autant de fois que nécessaire.'],
+    ['pr','Avant d’écrire un programme, on doit surtout…','définir le besoin et l’algorithme','choisir les couleurs de l’écran','supprimer les tests','acheter un robot','On sait alors ce que le programme doit faire.'],
     ['pr','Un seuil est fixé à 20 : « si t < 20, chauffer ». Quel est le cas limite à tester ?','t = 20','t = 5','t = 35','t = 0','C’est à la limite que les erreurs sont fréquentes. Ici, à 20, on ne chauffe pas.'],
-    ['ra','Pourquoi découper un programme ?','Pour le lire et le corriger plus facilement','Pour le ralentir','Pour cacher les erreurs','Pour utiliser plus de mémoire','On teste chaque partie séparément.'],
+    ['ra','Pourquoi découper un programme ?','Pour le lire et le corriger plus facilement','Pour le ralentir','Pour cacher les erreurs','Pour utiliser davantage de mémoire et de batterie','On teste chaque partie séparément.'],
     ['pr','Le bloc « carré » répète 4 fois « avancer 50, tourner 90 ». Quelle distance le robot parcourt-il ?','200','50','90','360','4 × 50 = 200.'],
-    ['ra','Le robot tourne à gauche au lieu de droite. Que faire ?','Vérifier l’instruction de rotation puis retester','Réécrire tout le programme','Changer la batterie','Supprimer le capteur','On cible la partie concernée, on corrige, puis on teste de nouveau.']],
+    ['ra','Le robot tourne à gauche au lieu de droite. Que faire ?','Vérifier l’instruction de rotation puis retester','Réécrire tout le programme depuis la première ligne','Changer la batterie','Supprimer le capteur','On cible la partie concernée, on corrige, puis on teste de nouveau.']],
   exos: [
     ['pr','Un sous-programme « escalier » fait avancer un robot de 20 cm. On l’appelle 6 fois. Quelle distance parcourt-il en cm ?',['120'],'6 × 20 = 120 cm.','Chaque appel ajoute 20 cm.','cm'],
     ['pr','Écris l’algorithme d’un robot qui avance et évite les obstacles à moins de 10 cm.',0,'Répéter sans arrêt :\nMesurer la distance devant le robot.\nSi la distance est inférieure à 10 cm,\nalors arrêter, reculer un peu, tourner à droite,\nsinon avancer.\nTests : aucun obstacle, obstacle à 5 cm, obstacle à 10 cm exactement.','Une boucle, une mesure, une condition.']] });

@@ -100,7 +100,7 @@ add('stats', {
     ['ca','Quelle est la moyenne de 8, 12, 13 et 15 ?','12','12,5','48','11','(8 + 12 + 13 + 15) ÷ 4 = 48 ÷ 4 = 12. 12,5 est la médiane.'],
     ['ra','Quelle est la médiane de 9 ; 3 ; 14 ; 5 ; 11 ?','9','14','8,4','5','On range : 3 ; 5 ; 9 ; 11 ; 14. La valeur du milieu est 9.'],
     ['ca','Quelle est l’étendue de 17 ; 4 ; 22 ; 9 ?','18','22','13','5','22 − 4 = 18. L’étendue se calcule avec le maximum et le minimum.'],
-    ['co','La médiane des notes est 11. Que peut-on dire ?','Au moins la moitié des élèves a 11 ou moins','La moyenne est 11','Tout le monde a environ 11','La meilleure note est 22','La médiane coupe la série rangée en deux groupes. Elle ne dit rien de la moyenne.'],
+    ['co','La médiane des notes est 11. Que peut-on dire ?','Au moins la moitié des élèves a 11 ou moins','La moyenne de la classe est aussi égale à 11','Tout le monde a environ 11','La meilleure note est 22','La médiane coupe la série rangée en deux groupes. Elle ne dit rien de la moyenne.'],
     ['ca','Dans une classe de 25 élèves, 10 font du sport. Quelle est la fréquence ?','40 %','10 %','25 %','2,5 %','[[10|25]] = 0,4, soit 40 %.'],
     ['ra','On remplace la plus grande valeur d’une série de 9 nombres par une valeur encore plus grande. Que se passe-t-il ?','La médiane ne change pas','La moyenne ne change pas','L’étendue ne change pas','Rien ne change','La valeur du milieu reste la même. La moyenne et l’étendue augmentent.']],
   exos: [
@@ -130,7 +130,7 @@ add('proportion', {
     ['ca','6 cahiers coûtent 9 €. Combien coûtent 10 cahiers au même prix unitaire ?','15 €','13 €','12 €','18 €','Un cahier coûte 1,50 €, donc 10 cahiers coûtent 15 €. Ajouter 4 ne marche pas.'],
     ['mo','Par quel nombre multiplie-t-on pour baisser un prix de 15 % ?','0,85','0,15','1,15','−15','Il reste 100 % − 15 % = 85 % du prix.'],
     ['ca','Deux amis partagent 80 € selon le ratio 3:5. Combien reçoit celui qui a la plus petite part ?','30 €','50 €','24 €','40 €','8 parts, donc 80 ÷ 8 = 10 € par part. La plus petite part vaut 3 × 10 = 30 €.'],
-    ['re','Quel graphique représente une situation de proportionnalité ?','Une droite passant par l’origine','N’importe quelle droite','Une courbe qui monte','Une droite horizontale','Il faut deux conditions : des points alignés, et alignés avec l’origine.'],
+    ['re','Quel graphique représente une situation de proportionnalité ?','Une droite passant par l’origine','N’importe quelle droite','Une courbe qui monte','Une droite parallèle à l’axe horizontal','Il faut deux conditions : des points alignés, et alignés avec l’origine.'],
     ['ca','Un prix passe de 40 € à 50 €. Quelle est l’augmentation en pourcentage ?','25 %','10 %','20 %','80 %','L’augmentation est de 10 € par rapport à 40 € : [[10|40]] = 25 %.'],
     ['ra','Un article augmente de 50 % puis baisse de 50 %. Le prix final est…','plus bas qu’au départ','égal au départ','plus haut qu’au départ','nul','1,5 × 0,5 = 0,75. Le prix final vaut 75 % du prix de départ.']],
   exos: [
@@ -208,7 +208,7 @@ add('echelle', {
     ['ca','Un cône de 80 cm³ est réduit avec k = [[1|2]]. Quel est le volume obtenu ?','10 cm³','40 cm³','20 cm³','160 cm³','On multiplie par ([[1|2]])³ = [[1|8]] : 80 ÷ 8 = 10.'],
     ['ra','Dans une réduction de rapport [[1|2]], un angle de 60° devient…','60°','30°','120°','15°','Un agrandissement ou une réduction conserve les angles.'],
     ['ra','Une aire est multipliée par 16. Par combien les longueurs ont-elles été multipliées ?','4','16','8','2','k² = 16, donc k = 4.'],
-    ['co','Que veut dire « échelle [[1|200]] » ?','1 cm sur le plan représente 200 cm en réalité','1 cm représente 200 m','Le plan est 200 fois plus grand','1 m représente 200 cm','Les deux longueurs sont dans la même unité : 1 cm pour 200 cm, soit 2 m.']],
+    ['co','Que veut dire « échelle [[1|200]] » ?','1 cm sur le plan représente 200 cm en réalité','1 cm sur le plan représente 200 m en réalité','Le plan est 200 fois plus grand','1 m représente 200 cm','Les deux longueurs sont dans la même unité : 1 cm pour 200 cm, soit 2 m.']],
   exos: [
     ['ca','On coupe une pyramide de hauteur 12 cm et de volume 270 cm³ par un plan parallèle à la base, à 4 cm du sommet. Quel est le volume de la petite pyramide ?',['10'],'k = [[4|12]] = [[1|3]].\nVolume : 270 × ([[1|3]])³ = 270 ÷ 27 = 10 cm³.','Calcule k avec les hauteurs, puis k³.','cm³'],
     ['mo','Sur une carte au [[1|25 000]], deux villages sont à 6 cm. Quelle est la distance réelle en km ?',['1,5'],'6 × 25 000 = 150 000 cm = 1 500 m = 1,5 km.','1 km = 100 000 cm.','km']]});
@@ -238,7 +238,7 @@ add('angles', {
     ['ra','Un quadrilatère a des diagonales qui se coupent en leur milieu et sont perpendiculaires. C’est au moins…','un losange','un rectangle','un trapèze','un carré toujours','Parallélogramme aux diagonales perpendiculaires : losange. Pour un carré, il faudrait aussi des diagonales de même longueur.'],
     ['ra','Peut-on construire un triangle de côtés 3 cm, 4 cm et 9 cm ?','Non, car 3 + 4 < 9','Oui, toujours','Oui, s’il est rectangle','Non, car 9 est impair','Le plus grand côté doit être plus petit que la somme des deux autres.'],
     ['co','Comment s’appelle la droite perpendiculaire à un segment en son milieu ?','La médiatrice','La médiane','La hauteur','La bissectrice','Tous les points de la médiatrice sont à égale distance des deux extrémités.'],
-    ['co','Dans un triangle, une hauteur est une droite qui…','passe par un sommet et est perpendiculaire au côté opposé','passe par le milieu d’un côté','coupe un angle en deux','est parallèle à un côté','Une droite qui coupe un angle en deux est une bissectrice.']],
+    ['co','Dans un triangle, une hauteur est une droite qui…','passe par un sommet et est perpendiculaire au côté opposé','passe par un sommet et par le milieu du côté opposé','coupe un angle en deux','est parallèle à un côté','Une droite qui coupe un angle en deux est une bissectrice.']],
   exos: [
     ['ca','ABC est isocèle en A et l’angle ABC mesure 72°. Combien mesure l’angle BAC ?',['36'],'Isocèle en A : les angles en B et en C sont égaux à 72°.\nBAC = 180 − 2 × 72 = 36°.','Quels sont les deux angles égaux ?','°'],
     ['ra','ABCD a des diagonales [AC] et [BD] de même milieu O. De plus AC = BD. Démontre que ABCD est un rectangle.',0,'Les diagonales se coupent en leur milieu, donc ABCD est un parallélogramme.\nOr un parallélogramme qui a ses diagonales de même longueur est un rectangle.\nDonc ABCD est un rectangle.','Avance en deux étapes : parallélogramme, puis rectangle.']]});
@@ -268,7 +268,7 @@ add('thales', {
     ['ca','(BC) // (DE), AB = 4, AD = 10 et AC = 6. Combien vaut AE ?','15','12','2,4','16','[[4|10]] = [[6|AE]], donc AE = 10 × 6 ÷ 4 = 15.'],
     ['re','Quel est le bon départ quand (BC) // (DE), avec B sur [AD] et C sur [AE] ?','[[AB|AD]] = [[AC|AE]]','[[AB|BD]] = [[BC|DE]]','[[AB|AE]] = [[AC|AD]]','[[AD|AB]] = [[AC|AE]]','On compare sur chaque droite le petit triangle au grand, toujours depuis A.'],
     ['ra','Que faut-il vérifier pour utiliser le théorème de Thalès ?','Que deux droites sont parallèles','Que le triangle est rectangle','Que le triangle est isocèle','Que deux longueurs sont égales','Le parallélisme est la condition indispensable, à écrire dans la copie.'],
-    ['ra','AB = 2, AD = 5, AC = 3 et AE = 7,5. Les droites (BC) et (DE) sont-elles parallèles, avec des points placés dans le même ordre ?','Oui, car les rapports valent 0,4','Non, car 2 ≠ 3','Non, car 5 ≠ 7,5','On ne peut pas savoir','[[2|5]] = 0,4 et [[3|7,5]] = 0,4. La réciproque s’applique.'],
+    ['ra','AB = 2, AD = 5, AC = 3 et AE = 7,5. Les droites (BC) et (DE) sont-elles parallèles, avec des points placés dans le même ordre ?','Oui, car les rapports valent 0,4','Non, car AB et AC sont différents','Non, car 5 ≠ 7,5','On ne peut pas savoir','[[2|5]] = 0,4 et [[3|7,5]] = 0,4. La réciproque s’applique.'],
     ['ca','[[AB|AD]] = [[1|3]] et BC = 5. Combien vaut DE ?','15','8','[[5|3]]','2','DE est 3 fois plus grand que BC.'],
     ['mo','Un bâton de 1 m a une ombre de 1,6 m. Au même moment, un arbre a une ombre de 12 m. Quelle est sa hauteur ?','7,5 m','19,2 m','11,4 m','10,4 m','Les rayons du soleil sont parallèles : 12 ÷ 1,6 = 7,5.']],
   exos: [
@@ -311,7 +311,7 @@ add('transfo', {
   x: 'Par l’homothétie de centre O et de rapport 3, un segment de 2 cm devient un segment de 6 cm.',
   p: 'Symétries, translation et rotation conservent les longueurs. L’homothétie **ne les conserve pas** (sauf si k vaut 1 ou −1).',
   qcm: [
-    ['co','Que faut-il préciser pour décrire une rotation ?','Le centre, l’angle et le sens','Le centre seulement','Un axe','Une longueur','Sans l’angle et le sens, on ne sait pas où va la figure.'],
+    ['co','Que faut-il préciser pour décrire une rotation ?','Le centre, l’angle et le sens','Le centre et l’axe seulement','Un axe','Une longueur','Sans l’angle et le sens, on ne sait pas où va la figure.'],
     ['ca','Homothétie de rapport 2 : un triangle d’aire 5 cm² a pour image un triangle d’aire…','20 cm²','10 cm²','25 cm²','7 cm²','Les aires sont multipliées par 2² = 4.'],
     ['re','Une symétrie centrale est aussi une rotation de…','180°','90°','360°','60°','C’est un demi-tour.'],
     ['ra','Laquelle de ces transformations peut changer les longueurs ?','L’homothétie','La translation','La rotation','La symétrie axiale','L’homothétie multiplie les longueurs par k (sans son signe).'],
@@ -330,7 +330,7 @@ add('scratch', {
     ['ra','Pour tracer un hexagone régulier, de combien le lutin doit-il tourner à chaque sommet ?','60°','120°','90°','72°','360 ÷ 6 = 60°. 120° est l’angle intérieur.'],
     ['ch','« mettre s à 0 ; répéter 5 fois [ajouter 4 à s] ». Combien vaut s à la fin ?','20','4','9','5','On ajoute 4 cinq fois : 5 × 4 = 20.'],
     ['re','Que dessine « répéter 4 fois [avancer de 80 ; tourner de 90°] » ?','Un carré','Un triangle','Un cercle','Une ligne droite','Quatre côtés égaux et quatre angles droits.'],
-    ['co','À quoi sert le bloc « si… alors… sinon… » ?','À faire un choix selon une condition','À répéter des actions','À créer une variable','À arrêter le programme','C’est une instruction conditionnelle.'],
+    ['co','À quoi sert le bloc « si… alors… sinon… » ?','À faire un choix selon une condition','À répéter des actions plusieurs fois','À créer une variable','À arrêter le programme','C’est une instruction conditionnelle.'],
     ['ra','« mettre n à 1 ; répéter jusqu’à ce que n > 20 [mettre n à n × 3] ». Combien vaut n à la fin ?','27','9','21','81','1, 3, 9, 27. À 27 la condition est vraie, la boucle s’arrête.']],
   exos: [
     ['ch','Programme : demander un nombre ; le multiplier par 5 ; soustraire 8 ; dire le résultat. Quel nombre faut-il donner pour que le lutin dise 27 ?',['7'],'On résout 5x − 8 = 27.\n5x = 35, donc x = 7.','Remonte le programme à l’envers.'],
