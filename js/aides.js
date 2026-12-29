@@ -12,9 +12,9 @@ function dis(t) {
   taire(); const l = t.match(/[^.!?:;]+[.!?:;]*/g) || [], v = voix(); /* phrase par phrase : certains navigateurs coupent les textes longs */
   l.forEach(p => { const u = new SpeechSynthesisUtterance(p.trim()); u.lang = 'fr-FR'; u.rate = .95; if (v) u.voice = v; speechSynthesis.speak(u); });
 }
-const texteQuestion = () => { if (Q?.it) { const it = Q.it; return enMots(it.q) + (/[.?!]$/.test(it.q) ? ' ' : '. ') + (it.type === 'qcm' ? it.choix.map((c, i) => 'Réponse ' + 'ABCD'[i] + ' : ' + enMots(c)).join('. ') + '.' : ''); } return X ? enMots(CONTENU[X.id].exos[X.i][1]) : ''; };
+const texteQuestion = () => { if (Q?.it) { const it = Q.it; return enMots(it.q) + (/[.?!]$/.test(it.q) ? ' ' : '. ') + (it.type === 'num' ? '' : (it.type === 'multi' ? 'Plusieurs réponses sont possibles. ' : '') + it.choix.map((c, i) => 'Réponse ' + 'ABCDE'[i] + ' : ' + enMots(it.type === 'multi' ? c[0] : c)).join('. ') + '.'); } return X ? enMots(CONTENU[X.id].exos[X.i][1]) : ''; };
 A.lireq = () => dis(texteQuestion());
-A.lirec = () => { if (Q?.rep) dis((Q.rep.s >= .75 ? 'Bien vu. ' : 'La réponse est : ' + enMots(Q.it.type === 'qcm' ? Q.it.bon : Q.it.rep[0]) + '. ') + enMots(Q.it.exp)); else if (J?.r != null && location.hash === '#/jeu/intrus') dis('L’intrus : ' + J.x.x.a + '. ' + enMots(J.x.ex)); else if (X?.r) dis(enMots(CONTENU[X.id].exos[X.i][3])); };
+A.lirec = () => { if (Q?.rep) dis((Q.rep.s >= .75 ? 'Bien vu. ' : (Q.it.type === 'multi' ? 'Les bonnes réponses sont : ' : 'La réponse est : ') + enMots(Q.it.type === 'num' ? Q.it.rep[0] : Q.it.bon) + '. ') + enMots(Q.it.exp)); else if (J?.r != null && location.hash === '#/jeu/intrus') dis('L’intrus : ' + J.x.x.a + '. ' + enMots(J.x.ex)); else if (X?.r) dis(enMots(CONTENU[X.id].exos[X.i][3])); };
 const lireAussi = t => S.pref.lire ? `<button class="lienb" data-act="lirec">${ic('son', 18)} ${t}</button>` : '';
 A.liref = e => { const d = CONTENU[e.dataset.id]; dis('L’essentiel. ' + d.e.map(enMots).join('. ') + '. Exemple. ' + enMots(d.x) + '. Le piège. ' + enMots(d.p)); };
 /* Bouton visible sur tous les écrans : il autorise ou coupe la lecture. Coupé au départ. */
@@ -42,10 +42,13 @@ async function ecouter() {
   r.onresult = e => { recu = true; const l = [...e.results[0]].map(a => a.transcript.trim()).filter(Boolean); R0 = null; if ((Q?.it || X?.id + '/' + X?.i) === cible) entendu(l); };
   r.onerror = e => { if (e.error === 'aborted') return; recu = true; micMsg({ 'not-allowed': 'Le micro n’est pas autorisé. Si une bulle d’une autre appli flotte sur l’écran, ferme-la, puis réessaie. Sinon, autorise le micro dans les réglages du navigateur, ou réponds avec les boutons.', 'service-not-allowed': 'La reconnaissance vocale est bloquée ici. Réponds avec les boutons.', 'no-speech': 'Je n’ai rien entendu. Réessaie, plus près du micro.', network: 'Il faut internet pour reconnaître ta voix. Réponds avec les boutons.', 'audio-capture': 'Je ne trouve pas de micro.' }[e.error] || 'Ça n’a pas marché. Réessaie ou réponds avec les boutons.'); };
   r.onend = () => { if (R0 === r) R0 = null; bouton(false); if (!recu) micMsg('Je n’ai rien entendu. Réessaie, plus près du micro.'); };
-  try { r.start(); bouton(true); micMsg(Q?.it?.type === 'qcm' ? 'Dis « réponse A », ou dis la réponse.' : 'Dis ta réponse.'); if (demande) micMsg('Ton appareil va demander l’accès au micro : accepte. S’il refuse de demander, ferme la bulle de l’autre appli qui flotte sur l’écran, puis réessaie.'); } catch { R0 = null; bouton(false); micMsg('Le micro ne démarre pas. Réponds avec les boutons.'); }
+  try { r.start(); bouton(true); micMsg(Q?.it?.type === 'multi' ? 'Dis les lettres, par exemple « A et C ».' : Q?.it?.type === 'qcm' ? 'Dis « réponse A », ou dis la réponse.' : 'Dis ta réponse.'); if (demande) micMsg('Ton appareil va demander l’accès au micro : accepte. S’il refuse de demander, ferme la bulle de l’autre appli qui flotte sur l’écran, puis réessaie.'); } catch { R0 = null; bouton(false); micMsg('Le micro ne démarre pas. Réponds avec les boutons.'); }
 }
 const simple = t => enMots(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 /* Quelle réponse a été dite ? D'abord le texte exact, puis la lettre ou le rang, puis les mots en commun. -1 si on n'est pas sûr. */
+/* « A et C », « réponses B, D » : plusieurs lettres dites d'un coup. Vide si un autre mot se glisse dans la phrase. */
+const LETTRES = { a: 0, ah: 0, b: 1, be: 1, bee: 1, c: 2, ce: 2, ces: 2, d: 3, de: 3, des: 3, dee: 3, e: 4, euh: 4 };
+function lettresDites(l) { for (const d of l.map(simple)) { const m = d.replace(/^(je (coche|dis|choisis) )?(la |les )?(reponses?|lettres?) /, '').split(' ').filter(x => x && x !== 'et' && x !== 'puis'); if (m.length && m.length <= 5 && m.every(x => x in LETTRES)) return [...new Set(m.map(x => LETTRES[x]))]; } return []; }
 function choixDit(l, choix) {
   const C = choix.map(simple), D = l.map(simple).filter(Boolean);
   for (const d of D) { const i = C.indexOf(d); if (i >= 0) return i; }
@@ -59,6 +62,7 @@ const nombreDit = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]
 /* On montre toujours ce qui a été compris. C'est l'élève qui valide : une mauvaise écoute ne compte jamais comme une erreur. */
 function entendu(l) {
   if (!l.length) return micMsg('Je n’ai rien entendu. Réessaie.');
+  if (Q?.it && !Q.rep && Q.it.type === 'multi') { const L = lettresDites(l), i = L.length ? -1 : choixDit(l, Q.it.choix.map(c => c[0])); if (i >= 0) L.push(i); if (!L.length) return micMsg('J’ai entendu « ' + l[0] + ' », mais je ne sais pas quelles réponses cocher. Dis par exemple « A et C ».'); L.forEach(i => cocherCase(i, true)); return micMsg('J’ai entendu « ' + l[0] + ' ». J’ai coché ' + L.map(i => 'ABCDE'[i]).join(', ') + '. Corrige si besoin, puis valide.'); }
   if (Q?.it && !Q.rep && Q.it.type === 'qcm') { const i = choixDit(l, Q.it.choix); if (i < 0) return micMsg('J’ai entendu « ' + l[0] + ' », mais je ne sais pas quelle réponse choisir. Dis « réponse A », B, C ou D.'); choisir(i); return micMsg('J’ai entendu « ' + l[0] + ' ». Si c’est bien ça, valide.'); }
   const c = $('#rep'), t = $('#txt'); if (c && !c.disabled) { c.value = /\d/.test(nombreDit(l[0])) ? nombreDit(l[0]) : l[0]; micMsg('J’ai entendu « ' + l[0] + ' ». Corrige si besoin, puis valide.'); c.focus(); } else if (t && !t.disabled) { t.value = (t.value ? t.value.trimEnd() + ' ' : '') + l[0]; micMsg('C’est ajouté. Relis et corrige si besoin.'); }
 }
@@ -102,7 +106,7 @@ const TUTO = [
   ['ok', '1. Coche ce que tu as vu', 'Dans Matières, coche les chapitres vus en classe. Je ne te questionne que sur ceux-là. Plus tard, touche « J’ai vu un nouveau chapitre » pour en ajouter.', 'list'],
   ['ok', '2. Fais une petite évaluation', 'Dix questions au maximum par matière. Ce n’est pas une note : c’est pour savoir par où commencer.', 'check'],
   ['ok', '3. Révise selon ton temps', 'Dans Réviser, choisis 5 minutes, 30 minutes ou une heure. Tu peux aussi ouvrir un chapitre : la fiche, le QCM, puis les exercices. À la fin d’un QCM, « Faire une autre série » te donne d’autres questions.', 'book'],
-  ['hm', '4. Aide-toi pendant les questions', 'Choisis ta réponse, puis touche « Valider » : avant, tu peux changer d’avis. Un indice, une calculatrice ou un brouillon s’affichent quand ils sont utiles. Tu peux t’arrêter et reprendre plus tard.', 'calc'],
+  ['hm', '4. Aide-toi pendant les questions', 'Choisis ta réponse, puis touche « Valider » : avant, tu peux changer d’avis. Si tu vois « Plusieurs réponses possibles », coche toutes les bonnes : une case fausse retire des points. Un indice, une calculatrice ou un brouillon s’affichent quand ils sont utiles. Tu peux t’arrêter et reprendre plus tard.', 'calc'],
   ['ok', '5. Révise autrement', 'Dans Autrement, tes erreurs reviennent jusqu’à ce que tu les réussisses, et « Mes révisions » garde le rappel du cours de chacune. Tu y trouves aussi les fiches résumés, ton calendrier, l’oral et des mini-jeux. L’onglet Vidéos complète tes fiches.', 'bulb'],
   ['ok', '6. Entraîne-toi en vrai', 'Dans Brevet, les épreuves sont chronométrées et notées comme à l’examen. Commence par la première marche.', 'clock'],
   ['ok', '7. Regarde tes progrès', 'Dans Progrès, ton radar et ta courbe avancent avec toi. « Je suis prête » s’affiche quand une matière est solide.', 'bars'],

@@ -33,7 +33,7 @@
     [3, 'tx', 'Combien de syllabes compte « Demain, dès l’aube, à l’heure où blanchit la campagne » ?', '12', '13', '14', '10', 'De-main-dès-l’au-be-à… Le « e » de « aube » s’élide devant une voyelle, et le « e » final de « campagne » ne compte pas : 12 syllabes.']]);
   plus('cite', [
     [1, 'vo', 'Que signifie « dénoncer une injustice » ?', 'La faire connaître pour la condamner', 'La cacher pour éviter un scandale', 'La trouver normale', 'L’oublier', 'Dénoncer, c’est révéler publiquement quelque chose de mal.'],
-    [1, 'tx', 'Zola écrit « J’accuse… ! » en 1898. Qui défend-il ?', 'Le capitaine Dreyfus', 'Victor Hugo', 'Le roi Louis XVI', 'Napoléon', 'Alfred Dreyfus avait été condamné à tort. Zola utilise la presse pour réclamer la justice.'],
+    [1, 'tx', 'Zola écrit « J’accuse… ! » en 1898. Qui défend-il ?', 'Le capitaine Dreyfus', 'L’écrivain Victor Hugo', 'Le roi Louis XVI', 'Napoléon', 'Alfred Dreyfus avait été condamné à tort. Zola utilise la presse pour réclamer la justice.'],
     [1, 'tx', 'Un témoignage de déporté est écrit surtout pour…', 'transmettre la mémoire des faits', 'faire rire le lecteur', 'vendre un voyage', 'inventer un monde plus heureux', 'Le témoin raconte ce qu’il a vécu pour que l’on n’oublie pas et que cela ne recommence pas.'],
     [2, 'tx', 'Dans son poème « Liberté », Éluard répète « J’écris ton nom ». Quel est l’effet ?', 'Une insistance qui ressemble à un chant', 'Une description neutre et sans émotion du mot', 'Un doute sur la liberté', 'Une moquerie', 'La répétition frappe la mémoire. Le poème, publié en 1942, est devenu un symbole de la Résistance.'],
     [2, 'tx', '« Ô toi, soldat inconnu, m’entends-tu ? » Quel est ce procédé ?', 'Une apostrophe', 'Une litote', 'Une énumération', 'Une définition', 'L’apostrophe interpelle directement quelqu’un, même absent.'],
@@ -42,7 +42,7 @@
     [3, 'tx', 'Un personnage appelle un prisonnier par son numéro. Que dénonce l’auteur ?', 'La volonté d’effacer son identité', 'La bonne organisation du camp', 'La timidité du prisonnier', 'L’amitié entre les personnages', 'Retirer son nom à quelqu’un, c’est lui refuser d’être une personne.'],
     [3, 'tx', 'Pourquoi un auteur choisit-il un enfant comme narrateur d’un récit de guerre ?', 'Son regard naïf rend l’horreur plus frappante', 'Un enfant connaît mieux l’histoire qu’un adulte', 'Cela évite toute émotion', 'Cela rend le récit plus court', 'L’enfant décrit sans tout comprendre. Le lecteur, lui, comprend, et l’émotion est plus forte.']]);
   plus('progres', [
-    [1, 'vo', 'Qu’est-ce qu’une utopie ?', 'Une société imaginaire idéale', 'Une maladie des yeux', 'Un robot intelligent', 'Une guerre du futur', 'Le mot vient du livre « Utopia » de Thomas More, publié en 1516.'],
+    [1, 'vo', 'Qu’est-ce qu’une utopie ?', 'Une société imaginaire idéale', 'Une maladie des yeux', 'Un robot intelligent', 'Une guerre qui se passe dans le futur', 'Le mot vient du livre « Utopia » de Thomas More, publié en 1516.'],
     [1, 'tx', 'Dans « Vingt mille lieues sous les mers », comment s’appelle le sous-marin du capitaine Nemo ?', 'Le Nautilus', 'Le Titanic', 'Le Frankenstein', 'Le Columbia', 'Jules Verne imagine un sous-marin électrique en 1869 et 1870.'],
     [1, 'vo', 'Dans « science-fiction », que signifie « fiction » ?', 'Une histoire inventée', 'Une preuve scientifique', 'Une expérience', 'Un document officiel', 'L’auteur part de la science et invente une histoire.'],
     [2, 'tx', 'Dans le roman de Mary Shelley, qui est surtout responsable du malheur de la créature ?', 'Le savant, qui l’abandonne', 'La créature, dès sa naissance', 'Le hasard', 'Un rival de Frankenstein', 'La créature devient violente parce que tout le monde la rejette, à commencer par son créateur.'],
@@ -77,9 +77,9 @@
     [1, 'gr', 'Dans « Demain arrivent mes cousins », quel est le sujet ?', 'mes cousins', 'demain', 'arrivent', 'Il n’y en a pas', 'Ce sont mes cousins qui arrivent. Le sujet est placé après le verbe.'],
     [2, 'gr', '« Je pense à mes vacances. » Par quel pronom remplace-t-on « à mes vacances » ?', 'y', 'les', 'leur', 'en', 'J’y pense. C’est un complément d’objet indirect.'],
     [2, 'gr', '« Nous parlons de ce film. » Quelle est la fonction de « de ce film » ?', 'COI', 'COD', 'Complément du nom', 'Attribut du sujet', 'On parle de quelque chose : nous en parlons. Le complément est introduit par « de ».'],
-    [2, 'gr', 'Dans « Il les regarde », quelle est la classe de « les » ?', 'Pronom personnel', 'Déterminant', 'Adverbe', 'Préposition', '« Les » est devant un verbe et remplace un nom. Devant un nom, ce serait un déterminant.'],
-    [2, 'gr', '« Elle est devenue médecin. » Quelle est la fonction de « médecin » ?', 'Attribut du sujet', 'COD', 'Sujet', 'Complément circonstanciel', '« Devenir » est un verbe d’état. « Médecin » dit ce qu’est « elle ».'],
-    [3, 'gr', 'Dans « Fatigué, Paul s’endormit », quelle est la fonction de « fatigué » ?', 'Épithète détachée', 'Attribut du sujet', 'COD', 'Complément du nom', 'L’adjectif est séparé du nom par une virgule. On dit aussi « apposé ».'],
+    [2, 'gr', 'Dans « Il les regarde », quelle est la classe de « les » ?', 'Pronom personnel', 'Déterminant article', 'Adverbe', 'Préposition', '« Les » est devant un verbe et remplace un nom. Devant un nom, ce serait un déterminant.'],
+    [2, 'gr', '« Elle est devenue médecin. » Quelle est la fonction de « médecin » ?', 'Attribut du sujet', 'Complément d’objet direct', 'Sujet', 'Complément circonstanciel', '« Devenir » est un verbe d’état. « Médecin » dit ce qu’est « elle ».'],
+    [3, 'gr', 'Dans « Fatigué, Paul s’endormit », quelle est la fonction de « fatigué » ?', 'Épithète détachée', 'Attribut du sujet', 'Complément d’objet direct', 'Complément du nom', 'L’adjectif est séparé du nom par une virgule. On dit aussi « apposé ».'],
     [3, 'gr', 'Dans « Il a mangé toute la nuit », quelle est la fonction de « toute la nuit » ?', 'Complément circonstanciel de temps', 'Complément d’objet direct du verbe', 'Sujet', 'COI', 'On ne mange pas la nuit : ce groupe dit pendant combien de temps. On peut le déplacer ou le supprimer.']]);
   plus('phrase', [
     [1, 'gr', 'Combien de propositions y a-t-il dans « Le vent souffle et les volets claquent » ?', 'Deux', 'Une', 'Trois', 'Quatre', 'Deux verbes conjugués, « souffle » et « claquent », donc deux propositions.'],
@@ -89,7 +89,7 @@
     [2, 'gr', '« Comme il était tard, nous sommes partis. » Qu’exprime la subordonnée ?', 'La cause', 'Le but', 'La condition', 'L’opposition', 'On peut dire : nous sommes partis parce qu’il était tard.'],
     [2, 'gr', '« Si tu viens, je serai content. » Qu’exprime la subordonnée ?', 'La condition', 'La cause', 'Le lieu', 'La conséquence', '« Si » introduit ici une condition.'],
     [2, 'gr', '« Voici l’ami … je t’ai parlé. » Quel pronom relatif convient ?', 'dont', 'que', 'qui', 'où', 'On parle de quelqu’un. « Dont » remplace un complément introduit par « de ».'],
-    [3, 'gr', '« Il faisait si froid que l’eau gelait. » Qu’exprime la subordonnée ?', 'La conséquence', 'La cause', 'Le but', 'Le temps', 'Le froid est la cause. L’eau qui gèle est la conséquence, annoncée par « si… que ».'],
+    [3, 'gr', '« Il faisait si froid que l’eau gelait. » Qu’exprime la subordonnée ?', 'La conséquence', 'La cause', 'Le but recherché', 'Le temps', 'Le froid est la cause. L’eau qui gèle est la conséquence, annoncée par « si… que ».'],
     [3, 'gr', '« Je me demande s’il viendra. » Quelle est la nature de « s’il viendra » ?', 'Interrogative indirecte', 'Relative', 'Subordonnée de condition', 'Indépendante', 'On retrouve la question « Viendra-t-il ? ». Le « si » n’exprime pas ici une condition.']]);
   plus('paroles', [
     [1, 'gr', 'Quel verbe est un verbe de parole ?', 'murmurer', 'courir', 'dormir', 'regarder', 'Murmurer, répondre, s’écrier ou demander introduisent des paroles.'],

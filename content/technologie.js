@@ -49,7 +49,7 @@ add('depanner', {
     ['ra','Un appareil ne démarre plus. Que vérifier en premier ?','L’alimentation','Le programme complet','La couleur','La notice de recyclage','On commence par le test le plus simple : prise, batterie, interrupteur.'],
     ['co','Que faire avant d’ouvrir un appareil électrique ?','Couper l’alimentation','Augmenter la tension','Le mouiller','Allumer le moteur','C’est une règle de sécurité essentielle.'],
     ['co','L’impression 3D fabrique une pièce…','en ajoutant de la matière','en enlevant de la matière','en pliant une plaque','en collant du bois','On parle de fabrication additive.'],
-    ['co','Quel assemblage est démontable ?','Une vis et un écrou','Une soudure','Une colle forte','Un rivet','On peut dévisser sans abîmer les pièces.'],
+    ['co','Quel assemblage est démontable ?','Une vis et un écrou','Une soudure','Une colle forte et durcie','Un rivet','On peut dévisser sans abîmer les pièces.'],
     ['in','Test 1 : la pile fournit 9 V. Test 2 : le fil est coupé. Quelle est la cause probable de la panne ?','Le fil','La pile','La lampe','Le boîtier','La pile fonctionne, mais le courant ne passe plus dans le fil.'],
     ['ra','Après une réparation, pourquoi refaire un test ?','Pour vérifier que la panne a disparu','Pour créer une panne','Pour changer le cahier des charges','Pour vider la batterie','Une réparation n’est validée que si l’objet remplit de nouveau sa fonction.']],
   exos: [
@@ -102,7 +102,7 @@ add('concevoir', {
   x: 'Robot : sous-programmes « avancer », « tourner » et « éviter obstacle ». Le programme principal les appelle au bon moment.',
   p: 'Un programme sans message d’erreur peut être faux. Il faut vérifier qu’il fait ce qui est demandé.',
   qcm: [
-    ['co','Un sous-programme est…','un bloc d’instructions réutilisable','une panne','un capteur ajouté au robot','un fichier image','On l’appelle par son nom, autant de fois que nécessaire.'],
+    ['co','Un sous-programme est…','un bloc d’instructions réutilisable','une panne qui arrête tout le programme','un capteur ajouté au robot','un fichier image','On l’appelle par son nom, autant de fois que nécessaire.'],
     ['pr','Avant d’écrire un programme, on doit surtout…','définir le besoin et l’algorithme','choisir les couleurs de l’écran','supprimer les tests','acheter un robot','On sait alors ce que le programme doit faire.'],
     ['pr','Un seuil est fixé à 20 : « si t < 20, chauffer ». Quel est le cas limite à tester ?','t = 20','t = 5','t = 35','t = 0','C’est à la limite que les erreurs sont fréquentes. Ici, à 20, on ne chauffe pas.'],
     ['ra','Pourquoi découper un programme ?','Pour le lire et le corriger plus facilement','Pour le ralentir','Pour cacher les erreurs','Pour utiliser davantage de mémoire et de batterie','On teste chaque partie séparément.'],

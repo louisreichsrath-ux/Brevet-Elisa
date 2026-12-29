@@ -37,9 +37,9 @@ add('poesie', {
   qcm: [
     ['tx','« Le Poète est semblable au prince des nuées » (Baudelaire). Quelle est la figure de style ?','Une comparaison','Une métaphore','Une personnification','Une hyperbole','L’outil « semblable à » indique une comparaison. Sans outil, ce serait une métaphore.'],
     ['tx','Combien de syllabes compte un alexandrin ?','12','10','8','14','Exemple de Hugo : « Demain, dès l’aube, à l’heure où blanchit la campagne ».'],
-    ['tx','Des rimes ABBA sont…','embrassées','croisées','plates','libres','Les rimes A entourent, « embrassent », les rimes B.'],
-    ['tx','« Le vent murmure et la forêt s’endort. » Quelle est la figure principale ?','La personnification','L’antithèse','La comparaison','L’anaphore','Le vent et la forêt font des actions humaines.'],
-    ['vo','Comment appelle-t-on la répétition d’un même son consonne ?','Une allitération','Une assonance','Une rime','Une anaphore','L’assonance concerne les voyelles. L’anaphore répète un mot en début de vers.'],
+    ['tx','Des rimes ABBA sont…','embrassées','croisées','plates','sans aucun ordre','Les rimes A entourent, « embrassent », les rimes B.'],
+    ['tx','« Le vent murmure et la forêt s’endort. » Quelle est la figure principale ?','La personnification','L’antithèse','La comparaison avec « comme »','L’anaphore','Le vent et la forêt font des actions humaines.'],
+    ['vo','Comment appelle-t-on la répétition d’un même son consonne ?','Une allitération','Une assonance','Une rime','Une anaphore en début de vers','L’assonance concerne les voyelles. L’anaphore répète un mot en début de vers.'],
     ['tx','Un poème lyrique cherche surtout à…','exprimer des sentiments','donner un mode d’emploi','raconter une bataille','convaincre un juge','Le mot vient de la lyre, l’instrument d’Orphée.']],
   exos: [
     ['tx','« Demain, dès l’aube, à l’heure où blanchit la campagne, / Je partirai. Vois-tu, je sais que tu m’attends. » (Hugo) Quels éléments montrent la détermination et la tendresse du poète ?',0,'Détermination : le futur « je partirai », les repères de temps très précis « demain, dès l’aube, à l’heure où… », et le verbe rejeté au début du vers 2.\nTendresse : l’adresse directe « vois-tu », le tutoiement et la certitude d’être attendu.','Regarde les temps, les pronoms et la place des mots.'],
@@ -111,7 +111,7 @@ add('classes', {
   p: '« Elle devient médecin » : « médecin » n’est pas un COD, c’est un attribut du sujet.',
   qcm: [
     ['gr','« Elle parle à sa sœur. » Quelle est la fonction de « à sa sœur » ?','COI','COD','Sujet','Attribut du sujet','On peut dire « elle lui parle » : c’est un COI, introduit par « à ».'],
-    ['gr','« Ce projet semble difficile. » Quelle est la fonction de « difficile » ?','Attribut du sujet','Épithète','COD','Adverbe','« Sembler » est un verbe d’état. L’épithète serait collée au nom : « un projet difficile ».'],
+    ['gr','« Ce projet semble difficile. » Quelle est la fonction de « difficile » ?','Attribut du sujet','Épithète','Complément d’objet direct','Adverbe','« Sembler » est un verbe d’état. L’épithète serait collée au nom : « un projet difficile ».'],
     ['gr','Quelle est la classe de « leur » dans « Je leur écris » ?','Pronom personnel','Déterminant possessif','Adverbe','Nom','Il remplace « à eux ». Devant un nom (leur maison), ce serait un déterminant.'],
     ['gr','« Hier, nous avons visité le musée. » Quelle est la fonction de « hier » ?','Complément circonstanciel de temps','Complément d’objet direct du verbe','Sujet','Attribut','On peut le déplacer et le supprimer, et il indique le temps.'],
     ['gr','« La porte de la cave grince. » Quelle est la fonction de « de la cave » ?','Complément du nom','COI','Complément circonstanciel de lieu','Épithète','Il complète le nom « porte », pas le verbe.'],
@@ -128,7 +128,7 @@ add('phrase', {
     ['gr','« Le livre que je lis me plaît. » Quelle est la nature de « que je lis » ?','Subordonnée relative','Subordonnée conjonctive','Proposition indépendante','Proposition principale','Elle complète le nom « livre », son antécédent.'],
     ['gr','« Je pense que tu réussiras. » Quelle est la fonction de la subordonnée ?','COD du verbe « pense »','Sujet','Complément du nom','Complément circonstanciel','Je pense quoi ? Que tu réussiras. On peut dire « je le pense ».'],
     ['gr','« Il pleuvait ; nous sommes rentrés. » Les propositions sont…','juxtaposées','coordonnées','subordonnées','relatives','Un signe de ponctuation les sépare, sans mot de liaison.'],
-    ['gr','Quel rapport exprime « bien que » ?','L’opposition ou concession','La cause','Le but ou l’intention','Le temps','« Bien qu’il soit tard, il travaille. » Le verbe est au subjonctif.'],
+    ['gr','Quel rapport exprime « bien que » ?','L’opposition ou concession','La cause','Le but ou l’intention de l’auteur','Le temps','« Bien qu’il soit tard, il travaille. » Le verbe est au subjonctif.'],
     ['gr','« Il travaille pour que son équipe gagne. » La subordonnée exprime…','le but','la cause','la conséquence','la condition','« Pour que » suivi du subjonctif introduit un but.'],
     ['gr','Combien de propositions y a-t-il dans « Quand il arriva, tout le monde dormait et la lampe brûlait encore » ?','Trois','Deux','Une','Quatre','Trois verbes conjugués : arriva, dormait, brûlait.']],
   exos: [
@@ -143,8 +143,8 @@ add('paroles', {
     ['gr','Il a dit : « Je suis fatigué. » Au discours indirect :','Il a dit qu’il était fatigué.','Il a dit qu’il est fatigué hier.','Il a dit que je suis fatigué.','Il a dit : il était fatigué.','Le pronom passe à « il » et le présent à l’imparfait.'],
     ['gr','« Viendras-tu ? » demanda-t-elle. Au discours indirect :','Elle demanda s’il viendrait.','Elle demanda s’il viendra-t-il ?','Elle demanda que tu viendras.','Elle demanda s’il viendrais.','Question fermée : « si ». Le futur devient conditionnel présent.'],
     ['gr','Dans un récit au passé, « demain » devient…','le lendemain','la veille','hier','aujourd’hui','« Hier » devient « la veille ».'],
-    ['gr','À quoi reconnaît-on le discours direct ?','À la ponctuation et au verbe de parole','À l’imparfait et au mot « que »','Au mot « que »','À l’absence de verbe','Deux-points, guillemets, tirets et parole rapportée telle quelle.'],
-    ['gr','« Elle marchait vite. Quelle folie ! Jamais il ne lui pardonnerait. » C’est du discours…','indirect libre','direct','indirect','narratif','On entend ses pensées, sans verbe de parole ni guillemets.'],
+    ['gr','À quoi reconnaît-on le discours direct ?','À la ponctuation et au verbe de parole','À l’imparfait et au mot « que »','Au mot « que »','À l’absence de verbe et de tout signe de ponctuation','Deux-points, guillemets, tirets et parole rapportée telle quelle.'],
+    ['gr','« Elle marchait vite. Quelle folie ! Jamais il ne lui pardonnerait. » C’est du discours…','indirect libre','direct','indirect','direct avec guillemets','On entend ses pensées, sans verbe de parole ni guillemets.'],
     ['or','Quelle ponctuation est correcte ?','Il cria : « Attends-moi ! »','Il cria, « attends-moi »','Il cria que « attends-moi ! »','Il cria « : Attends-moi »','Deux-points, guillemets ouvrants, majuscule, ponctuation avant les guillemets fermants.']],
   exos: [
     ['gr','Mets au discours indirect : Paul annonça : « J’ai perdu mes clés hier. »',0,'Paul annonça qu’il avait perdu ses clés la veille.\nChangements : je → il, mes → ses, passé composé → plus-que-parfait, hier → la veille.','Quatre éléments changent.'],

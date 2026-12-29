@@ -34,10 +34,10 @@ function noter(it, score, src) {
   if (it.ch && CH[it.ch] && src !== 'exam') { const n = S.niv[it.ch] || { l: niveau(it.ch), s: 0 }; n.s = score >= .75 ? Math.max(1, n.s + 1) : score <= .25 ? Math.min(-1, n.s - 1) : 0; if (n.s >= 2 && n.l < 3) { n.l++; n.s = 0; } if (n.s <= -2 && n.l > 1) { n.l--; n.s = 0; } S.niv[it.ch] = n; }
   if (it.id) { /* Mes erreurs : retour le lendemain, puis 3 jours, puis 7 jours après */
     const e = S.err[it.id];
-    if (score < .5) S.err[it.id] = { d: plusJours(jour(), 1), n: 0 };
+    if (score < .75) S.err[it.id] = { d: plusJours(jour(), 1), n: 0 };
     else if (e && score >= .75 && e.d <= jour()) { if (e.n >= 2) delete S.err[it.id]; else S.err[it.id] = { d: plusJours(jour(), [3, 7][e.n]), n: e.n + 1 }; }
   }
-  if (score < .5) garderRappel(it); else if (it.id && score >= .75) rappelsSus(it.ch);
+  if (score < (it.id ? .75 : .5)) garderRappel(it); else if (it.id && score >= .75) rappelsSus(it.ch);
   save();
 }
 /* Rappel du cours après une erreur : la ligne de la fiche la plus proche de la question, d'après les mots en commun.
@@ -46,7 +46,7 @@ const OUTILS = new Set('avec dans pour plus sans cette sont être etre leur leur
 const motsDe = t => [...new Set((String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z]{3,}/g) || []).filter(m => !OUTILS.has(m)).map(m => m.length > 5 ? m.replace(/(es|s|e|x|ent|er|ee|ees)$/, '').slice(0, 7) : m.replace(/s$/, '')))];
 function cleRappel(it) {
   const d = CONTENU[it.ch]; if (!d) return null; const L = [...d.e.map((t, i) => ['e' + i, t]), ['p', d.p]].map(([k, t]) => ({ k, m: motsDe(t) })), df = {}; L.forEach(l => l.m.forEach(m => { df[m] = (df[m] || 0) + 1; }));
-  const B = motsDe(it.type === 'qcm' ? it.bon : ''), q = motsDe(it.q), x = motsDe(it.exp), n = m => (B.includes(m) ? 2 : 0) + (q.includes(m) ? 1 : 0) + (x.includes(m) ? 1 : 0);
+  const B = motsDe(it.type === 'num' ? '' : it.bon), q = motsDe(it.q), x = motsDe(it.exp), n = m => (B.includes(m) ? 2 : 0) + (q.includes(m) ? 1 : 0) + (x.includes(m) ? 1 : 0);
   L.forEach(l => { l.s = l.m.reduce((a, m) => a + Math.log(1 + L.length / df[m]) * n(m), 0) / Math.sqrt(l.m.length + 4); }); L.sort((a, b) => b.s - a.s);
   const i = String(it.id || '').split(':')[1]; if (L[0].s >= 1.5) return L[0].k; if (it.g != null && INDICES.auto[it.g]) return 'a' + it.g; if (i && INDICES[it.ch]?.[i]) return 'i' + i; return i ? 'q' + i : it.rx || null;
 }
@@ -76,7 +76,9 @@ const palier = v => v == null ? ['Pas assez de réponses', 'x'] : v >= .8 ? ['Ac
 /* Questions */
 /* Une question à valeurs variables est une fonction : elle donne de nouveaux nombres à chaque appel. */
 const axeQ = q => q.k || q[0];
-const item = (id, i) => { let q = CONTENU[id]?.qcm[i]; if (typeof q === 'function') q = q(); return q && { id: id + ':' + i, ch: id, k: q[0], q: q[1], bon: q[2], choix: melange(q.slice(2, 6)), exp: q[6], n: +NIVEAUX[id][i], type: 'qcm' }; };
+const item = (id, i) => { let q = CONTENU[id]?.qcm[i]; if (typeof q === 'function') q = q(); if (q?.multi) { const V = q.multi.filter(c => c[1]); return { id: id + ':' + i, ch: id, k: q[0], q: q[1], bon: V.map(c => c[0]).join(' ; '), choix: melange(q.multi), exp: V.map(c => c[0].replace(/\.$/, '') + ' : ' + c[2]).join('\n'), n: +NIVEAUX[id][i], type: 'multi' }; } return q && { id: id + ':' + i, ch: id, k: q[0], q: q[1], bon: q[2], choix: melange(q.slice(2, 6)), exp: q[6], n: +NIVEAUX[id][i], type: 'qcm' }; };
+/* Plusieurs bonnes réponses : chaque case juste rapporte, chaque case fausse retire autant. Tout cocher ne suffit donc jamais. */
+const pointsMulti = (choix, sel) => { const v = choix.filter(c => c[1]).length, j = sel.filter(i => choix[i][1]).length; return Math.max(0, 2 * j - sel.length) / v; };
 const itemId = s => { const [c, i] = s.split(':'); return CONTENU[c] && !i.startsWith('e') ? item(c, +i) : null; };
 const items = id => (CONTENU[id]?.qcm || []).map((_, i) => item(id, i));
 const auto = (g) => { const [c, n, k, f] = g, [q, r, e, u] = f(); return { g: AUTOS.indexOf(g), ch: c, k, n, q, rep: r, exp: e, u, type: 'num' }; };

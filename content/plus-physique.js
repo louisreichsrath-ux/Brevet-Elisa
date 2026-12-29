@@ -50,7 +50,7 @@
     [3, 'ca', 'Une voiture de 1 000 kg roule à 72 km/h, soit 20 m/s. Quelle est son énergie cinétique ?', '200 000 J', '2 592 000 J', '10 000 J', '20 000 J', 'Ec = 0,5 × 1 000 × 20² = 500 × 400 = 200 000 J. Il faut utiliser les m/s.'],
     [3, 'in', 'Une balle lâchée de 2 m rebondit seulement à 1,5 m. Où est passée une partie de l’énergie ?', 'Elle est convertie en chaleur et en son', 'Elle a disparu', 'Elle est restée au sol sous forme de lumière', 'Elle est devenue nucléaire', 'L’énergie se conserve toujours, mais une partie change de forme au moment du choc et dans l’air.']]);
   plus('circuits', [
-    [1, 'co', 'L’intensité du courant se mesure en…', 'ampères', 'volts', 'ohms', 'watts', 'Le volt est l’unité de la tension, l’ohm celle de la résistance.'],
+    [1, 'co', 'L’intensité du courant se mesure en…', 'ampères', 'volts', 'kilowattheures', 'watts', 'Le volt est l’unité de la tension, l’ohm celle de la résistance.'],
     [2, 'ca', 'Convertis 250 mA en ampères.', '0,25 A', '2,5 A', '25 A', '0,025 A', '1 A = 1 000 mA, donc 250 ÷ 1 000 = 0,25 A.'],
     [2, 'de', 'Comment branche-t-on un ampèremètre ?', 'En série', 'En dérivation', 'Hors du circuit', 'À la place de la pile', 'Le courant doit le traverser. Le voltmètre, lui, se branche en dérivation.'],
     [2, 'ca', 'Une résistance est soumise à 6 V et traversée par 0,02 A. Combien vaut-elle ?', '300 Ω', '0,12 Ω', '30 Ω', '3 Ω', 'R = U ÷ I = 6 ÷ 0,02 = 300 Ω.'],

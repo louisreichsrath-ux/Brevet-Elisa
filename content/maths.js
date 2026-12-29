@@ -300,7 +300,7 @@ add('trigo', {
     ['ch','On connaît l’hypoténuse et on cherche le côté adjacent. Quelle formule choisir ?','Le cosinus','Le sinus','La tangente','Le théorème de Thalès','CAH : cosinus = adjacent sur hypoténuse.'],
     ['ca','ABC est rectangle en A, AB = 3 et BC = 5. Combien vaut cos(B) ?','0,6','0,8','1,67','0,75','cos(B) = [[AB|BC]] = [[3|5]] = 0,6.'],
     ['ca','Le cosinus d’un angle vaut 0,5. Combien mesure cet angle ?','60°','30°','45°','50°','arccos(0,5) = 60°. C’est sin(30°) qui vaut 0,5.'],
-    ['ra','Le sinus d’un angle aigu peut-il valoir 1,3 ?','Non, il est toujours plus petit que 1','Oui, si le triangle est grand','Oui, pour un angle de 80°','On ne peut pas savoir','L’hypoténuse est le plus grand côté, donc le rapport est inférieur à 1.'],
+    ['ra','Le sinus d’un angle aigu peut-il valoir 1,3 ?','Non, il est toujours plus petit que 1','Oui, si le triangle est assez grand','Oui, pour un angle de 80°','On ne peut pas savoir','L’hypoténuse est le plus grand côté, donc le rapport est inférieur à 1.'],
     ['ca','ABC est rectangle en A, l’angle B mesure 35° et AB = 10. Quel calcul donne AC ?','10 × tan(35°)','10 × sin(35°)','10 × cos(35°)','10 ÷ tan(35°)','AC est opposé et AB est adjacent, donc tan(35°) = [[AC|10]].']],
   exos: [
     ['mo','Une rampe de 8 m fait un angle de 6° avec le sol. De quelle hauteur monte-t-elle ? Arrondis au centimètre, en mètres.',['0,84'],'La rampe est l’hypoténuse et la hauteur est le côté opposé.\nh = 8 × sin(6°) ≈ 0,836, soit 0,84 m.','Opposé et hypoténuse : sinus.','m'],

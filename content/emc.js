@@ -8,7 +8,7 @@ add('regles', {
     ['co','Quel texte organise les pouvoirs de la Ve République ?','La Constitution','Le Code pénal','Le règlement intérieur','Le traité de Rome','Elle date du 4 octobre 1958 et a été modifiée plusieurs fois.'],
     ['ra','Pourquoi sépare-t-on les pouvoirs ?','Pour éviter les abus','Pour aller plus vite','Pour supprimer les élections','Pour donner tout au président','Si une seule personne décide, applique et juge, les libertés sont en danger.'],
     ['co','La laïcité garantit…','la liberté de conscience','une religion officielle','l’interdiction de croire','l’absence de débat','L’État est neutre, et chaque personne choisit ses convictions.'],
-    ['in','« La France est une République indivisible, laïque, démocratique et sociale. » D’où vient cette phrase ?','De la Constitution de 1958','D’une loi de 1881','D’un traité européen','D’un règlement scolaire','C’est l’article premier de la Constitution.'],
+    ['in','« La France est une République indivisible, laïque, démocratique et sociale. » D’où vient cette phrase ?','De la Constitution de 1958','D’une loi de 1881','D’un traité européen','D’un règlement de collège public','C’est l’article premier de la Constitution.'],
     ['ra','Une loi votée semble contraire aux libertés. Qui peut la bloquer ?','Le Conseil constitutionnel','Le maire de la commune concernée','L’armée','Un média','Il contrôle si la loi respecte la Constitution et peut censurer ses articles.']],
   exos: [
     ['co','Quel est le mot pour dire que l’État est neutre envers les religions ?',['laïcité','la laïcité','laicité','laicite'],'C’est la laïcité. La loi de 1905 sépare les Églises et l’État.','Elle est liée à la loi de 1905.'],
@@ -33,10 +33,10 @@ add('engagement', {
   p: 'Un syndicat défend des intérêts professionnels. Un parti cherche à exercer le pouvoir grâce aux élections.',
   qcm: [
     ['co','À quel âge peut-on voter aux élections politiques ?','18 ans','16 ans','20 ans','21 ans','Il faut aussi avoir la nationalité française. Les citoyens de l’Union votent aux municipales et aux européennes.'],
-    ['co','Un référendum permet aux citoyens de…','répondre directement à une question','élire directement un ministre','juger un accusé','choisir un ministre','On répond par oui ou par non, comme pour la Constitution de 1958.'],
+    ['co','Un référendum permet aux citoyens de…','répondre directement à une question','élire directement un ministre','juger un accusé à la place du tribunal','choisir un ministre','On répond par oui ou par non, comme pour la Constitution de 1958.'],
     ['co','Quel est le rôle d’un syndicat ?','Défendre les travailleurs','Voter les lois sur le travail','Diriger la police','Organiser les procès','Il négocie par exemple les salaires et les conditions de travail.'],
     ['ra','Pourquoi dit-on que voter est un engagement ?','On participe aux choix communs','On est payé pour le faire','On risque une amende si on refuse','On devient élu','En France, on ne risque pas d’amende si on ne vote pas.'],
-    ['in','Une affiche dit : « Donnez deux heures par semaine pour aider aux devoirs. » C’est un engagement…','associatif','militaire','syndical','électoral','Donner du temps gratuitement s’appelle le bénévolat.'],
+    ['in','Une affiche dit : « Donnez deux heures par semaine pour aider aux devoirs. » C’est un engagement…','associatif','militaire','obligatoire','électoral','Donner du temps gratuitement s’appelle le bénévolat.'],
     ['ra','Pourquoi la liberté de manifester est-elle utile en démocratie ?','Elle fait entendre des opinions entre deux votes','Elle remplace les élections quand elles tardent','Elle permet la violence','Elle interdit le débat','Elle peut faire évoluer les décisions, dans le respect de la loi.']],
   exos: [
     ['co','Comment appelle-t-on le vote où l’on répond par oui ou par non à une question ?',['référendum','un référendum','referendum','le référendum'],'C’est un référendum.','Il commence par la lettre R.'],

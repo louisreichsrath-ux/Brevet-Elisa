@@ -1,398 +1,398 @@
 {
  "relatifs": [
-  "ca ca ca ca mo ra ca ca ca ca ca re co mo ca ca ca ca ca ca mo mo ca ra",
+  "ca ca ca ca mo ra ca ca ca ca ca re co mo ca ca ca ca ca ca mo mo ca ra ca",
   "ca mo ca mo ca"
  ],
  "puissances": [
-  "ca ca ca ca ca ra ca ca ca ca ca co ra mo mo ca ca ca ca ca mo ca mo ca",
+  "ca ca ca ca ca ra ca ca ca ca ca co ra mo mo ca ca ca ca ca mo ca mo ca ca",
   "ca mo ca mo ra"
  ],
  "racine": [
-  "ca ra ca ca mo ca ca ra ca mo co ca ra ra ca ca ca ca ca ra ca ca mo ra",
+  "ca ra ca ca mo ca ca ra ca mo co ca ra ra ca ca ca ca ca ra ca ca mo ra ra",
   "ca mo ca mo ra"
  ],
  "premiers": [
-  "ra ca ca ra ra mo ra ca ca ca ra co co mo mo ca ca ca ca ca mo ca mo ra",
+  "ra ca ca ra ra mo ra ca ca ca ra co co mo mo ca ca ca ca ca mo ca mo ra ca ca",
   "ca mo ca mo ra"
  ],
  "litteral": [
-  "ca ca ca ca ca mo ca ca ca ca ca co ca ra ca ca ca ca ca ca ca mo ca ra",
+  "ca ca ca ca ca mo ca ca ca ca ca co ca ra ca ca ca ca ca ca ca mo ca ra ca",
   "ca ra ca ca ra"
  ],
  "equations": [
-  "ca ca ra ca mo ch ca ca ca ca ca ra ra mo mo ca ca re ca ca ca ca mo mo",
+  "ca ca ra ca mo ch ca ca ca ca ca ra ra mo mo ca ca re ca ca ca ca mo mo ca",
   "mo ca ca mo co"
  ],
  "stats": [
-  "ca ra ca co ca ra ca ca ca ca ca re co ra ca ca ca re ca ca ca ra ca ra",
+  "ca ra ca co ca ra ca ca ca ca ca re co ra ca ca ca re ca ca ca ra ca ra ca",
   "ca co ca ca co"
  ],
  "probas": [
-  "ca ra ca ra re co ca ca ca ca co co ra ca ra mo ca co mo re ca ra mo re",
+  "ca ra ca ra re co ca ca ca ca co co ra ca ra mo ca co mo re ca ra mo re ra",
   "mo re mo ca co"
  ],
  "proportion": [
-  "ca mo ca re ca ra ca ca mo ca ca ra co ca mo ca mo ca ca ca mo ca ca ra",
+  "ca mo ca re ca ra ca ca mo ca ca ra co ca mo ca mo ca ca ca mo ca ca ra ra",
   "ca mo ca mo co"
  ],
  "fonction": [
-  "ca co ca re ra re ca ca ca co re re ra ra mo ca co re ca ca re mo re mo",
+  "ca co ca re ra re ca ca ca co re re ra ra mo ca co re ca ca re mo re mo ca",
   "ca mo ca ca co"
  ],
  "affines": [
-  "re ra mo ca re ra re ca ca mo re ra ch re ca re ca mo ca re ca mo ra ca",
+  "re ra mo ca re ra re ca ca mo re ra ch re ca re ca mo ca re ca mo ra ca mo",
   "mo ca ca mo ra"
  ],
  "volumes": [
-  "ca ca ca ra ca re ca ca ca ca co ca ca mo ca ca ca co ca ca ca re ca mo",
+  "ca ca ca ra ca re ca ca ca ca co ca ca mo ca ca ca co ca ca ca re ca mo mo",
   "ca mo ca mo mo"
  ],
  "vitesse": [
-  "ca ca ca ca ra ca ca ca ca ca ca co ca ca ch ca ca ca ca ca ca mo mo ra",
+  "ca ca ca ca ra ca ca ca ca ca ca co ca ca ch ca ca ca ca ca ca mo mo ra ca",
   "ca mo ca mo mo"
  ],
  "echelle": [
-  "ca ca ca ra ra co ca ca ca ca ra co ra ca ra ca co ca ca ca ra ra mo ca",
+  "ca ca ca ra ra co ca ca ca ca ra co ra ca ra ca co ca ca ca ra ra mo ca ra",
   "ca mo ca ca co"
  ],
  "solides": [
-  "re re re re co re re re re co re re re re ca re co co re ca re re ca ca",
+  "re re re re co re re re re co re re re re ca re co co re ca re re ca ca re",
   "ca ca ca re co"
  ],
  "angles": [
-  "ca ra ra ra co co ca ca ca co ra ra ra ra ra ca co ca ra ra ca ra ca ra",
+  "ca ra ra ra co co ca ca ca co ra ra ra ra ra ca co ca ra ra ca ra ca ra ra",
   "ca ra ca ca ra"
  ],
  "pythagore": [
-  "ca re ca ra ra co ca ca ca re ra ra mo ca co ca co ca ra ca ca mo ca ca",
+  "ca re ca ra ra co ca ca ca re ra ra mo ca co ca co ca ra ca ca mo ca ca ca",
   "mo ra ca mo ra"
  ],
  "thales": [
-  "ca re ra ra ca mo ca ca ca ra ch ra re ca co ca ca re ca ra mo ca ca ra",
+  "ca re ra ra ca mo ca ca ca ra ch ra re ca co ca ca re ca ra mo ca ca ra mo",
   "ca ra ca mo ra"
  ],
  "semblables": [
-  "ra ca co ra ra ca ca ra ca co ra ra ra ca ra ca ra co ra ca ca re ra mo",
+  "ra ca co ra ra ca ca ra ca co ra ra ra ca ra ca ra co ra ca ca re ra mo ra",
   "ca ra ca ca ra"
  ],
  "trigo": [
-  "re ch ca ca ra ca ca ca ca ch re ch ca mo ra re ca co ca ca ca ca mo ra",
+  "re ch ca ca ra ca ca ca ca ch re ch ca mo ra re ca co ca ca ca ca mo ra mo",
   "mo ca ca ca mo"
  ],
  "transfo": [
-  "co ca re ra re re ca ca re co re ra ra ca re co ca ra ca ca ra re ca ra",
+  "co ca re ra re re ca ca re co re ra ra ca re co ca ra ca ca ra re ca ra re",
   "ca co ca re co"
  ],
  "scratch": [
-  "ca ra ch re co ra ch ch re ch co co ra ch ch ch ch re ch ch mo ch ch ra",
+  "ca ra ch re co ra ch ch re ch co co ra ch ch ch ch re ch ch mo ch ch ra ra",
   "ch mo ch ch mo"
  ],
  "soi": [
-  "tx vo tx tx tx im vo tx tx tx tx im vo tx tx tx tx tx vo tx tx im tx tx ec",
+  "tx vo tx tx tx im vo tx tx tx tx im vo tx tx tx tx tx vo tx tx im tx tx ec tx",
   "tx ec tx tx ec"
  ],
  "satire": [
-  "vo tx im tx vo tx vo tx tx tx vo tx im tx vo tx tx vo tx vo tx tx im tx tx",
+  "vo tx im tx vo tx vo tx tx tx vo tx im tx vo tx tx vo tx vo tx tx im tx tx tx",
   "tx ec vo tx ec"
  ],
  "poesie": [
-  "tx tx tx tx vo tx vo tx vo tx tx tx vo tx tx vo tx tx vo tx tx tx tx tx tx",
+  "tx tx tx tx vo tx vo tx vo tx tx tx vo tx tx vo tx tx vo tx tx tx tx tx tx tx",
   "tx ec vo tx tx"
  ],
  "cite": [
-  "vo tx tx tx tx vo vo tx tx tx tx vo im tx tx tx tx tx vo vo tx tx tx tx ec",
+  "vo tx tx tx tx vo vo tx tx tx tx vo im tx tx tx tx tx vo vo tx tx tx tx ec tx",
   "tx ec tx tx ec"
  ],
  "progres": [
-  "vo tx tx tx tx vo vo tx vo tx tx vo im tx tx tx tx vo vo tx tx tx tx tx ec",
+  "vo tx tx tx tx vo vo tx vo tx tx vo im tx tx tx tx vo vo tx tx tx tx tx ec tx",
   "tx ec vo tx ec"
  ],
  "interpreter": [
-  "tx tx tx tx tx vo vo tx tx tx tx vo ec tx tx tx tx tx tx vo tx tx tx tx ec",
+  "tx tx tx tx tx vo vo tx tx tx tx vo ec tx tx tx tx tx tx vo tx tx tx tx ec ec",
   "tx tx vo tx tx"
  ],
  "image": [
-  "im im im im im im vo im vo im im vo ec im im im im im im vo im im im im ec",
+  "im im im im im im vo im vo im im vo ec im im im im im im vo im im im im ec im",
   "im im vo im im"
  ],
  "classes": [
-  "gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr",
+  "gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr",
   "gr gr gr gr gr"
  ],
  "phrase": [
-  "gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr",
-  "gr gr gr gr gr"
- ],
- "paroles": [
-  "gr gr gr gr gr or gr gr or gr gr gr gr gr gr gr gr gr gr gr gr or gr gr gr",
-  "gr gr gr gr gr"
- ],
- "passif": [
-  "gr gr gr gr gr or gr gr gr gr gr gr or gr tx gr gr gr gr gr gr or gr gr tx",
-  "gr gr or gr gr"
- ],
- "vocab": [
-  "vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo",
-  "vo vo vo vo vo"
- ],
- "accords": [
-  "or or or or or or or or or or or or or or or or or or or or or or or or or",
-  "or or or or or"
- ],
- "participe": [
-  "or or or or or or or or or or or or or or or or or or or or or or or or or",
-  "or or or or or"
- ],
- "conjugaison": [
-  "or or or or or or or or or or or or or or or gr gr or or or or or or or or",
-  "or or or or or"
- ],
- "valeurs": [
   "gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr",
   "gr gr gr gr gr"
  ],
+ "paroles": [
+  "gr gr gr gr gr or gr gr or gr gr gr gr gr gr gr gr gr gr gr gr or gr gr gr gr",
+  "gr gr gr gr gr"
+ ],
+ "passif": [
+  "gr gr gr gr gr or gr gr gr gr gr gr or gr tx gr gr gr gr gr gr or gr gr tx gr",
+  "gr gr or gr gr"
+ ],
+ "vocab": [
+  "vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo vo",
+  "vo vo vo vo vo"
+ ],
+ "accords": [
+  "or or or or or or or or or or or or or or or or or or or or or or or or or or",
+  "or or or or or"
+ ],
+ "participe": [
+  "or or or or or or or or or or or or or or or or or or or or or or or or or or",
+  "or or or or or"
+ ],
+ "conjugaison": [
+  "or or or or or or or or or or or or or or or gr gr or or or or or or or or or",
+  "or or or or or"
+ ],
+ "valeurs": [
+  "gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr gr",
+  "gr gr gr gr gr"
+ ],
  "imagination": [
-  "ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec",
+  "ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec",
   "ec ec ec ec ec"
  ],
  "reflexion": [
-  "ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec",
+  "ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec ec",
   "ec ec ec ec ec"
  ],
  "plaques": [
-  "co co co ra co in co co co co in in ra ra ex co co co in ra in ex in ra",
+  "co co co ra co in co co co co in in ra ra ex co co co in ra in ex in ra co ra co",
   "ra ex co in ra"
  ],
  "climat": [
-  "co co ra co co in co co co co in ra ra in ex co co co in ra ex in ra in",
+  "co co ra co co in co co co co in ra ra in ex co co co in ra ex in ra in co ra ra",
   "ra ex co in ra"
  ],
  "risques": [
-  "co ra co co in ra co co ex ra co in co ra in co co co in ra co ex ra in",
+  "co ra co co in ra co co ex ra co in co ra in co co co in ra co ex ra in co ra ra",
   "ra ex co in ra"
  ],
  "ressources": [
-  "co ra co ra co in co co co ra in ra co in ex co co co in ra ra co in ra",
+  "co ra co ra co in co co co ra in ra co in ex co co co in ra ra co in ra co ra ra",
   "ra ex co in ra"
  ],
  "ecosystemes": [
-  "co ra co co ra in co co co ra ra in co ra ex co co co in in ra co ex ra",
+  "co ra co co ra in co co co ra ra in co ra ex co co co in in ra co ex ra co co ra",
   "ra ex co in ra"
  ],
  "nutrition": [
-  "co co ra co co in co co co in co co ra ra ex co co co in ra ex co in ra",
+  "co co ra co co in co co co in co co ra ra ex co co co in ra ex co in ra co co ra",
   "in ex co in ra"
  ],
  "plantes": [
-  "co co co ra co co co co co co in ra co ra in co co co in ra ex co ra in",
+  "co co co ra co co co co co co in ra co ra in co co co in ra ex co ra in co co in",
   "ra ex co in ra"
  ],
  "populations": [
-  "co co ra ra co in co co co ra co in ra in ra co co co in ra in co ra ex",
+  "co co ra ra co in co co co ra co in ra in ra co co co in ra in co ra ex co ra co",
   "ra ex co in ra"
  ],
  "parente": [
-  "ra co co co ra in co co co ra in in co ra ex co co co in in ra co in ra",
+  "ra co co co ra in co co co ra in in co ra ex co co co in in ra co in ra co ra co",
   "ra ex co in ra"
  ],
  "genetique": [
-  "co co co ra co in co co co co ra co ra ra in co co co in in ra in ra in",
+  "co co co ra co in co co co co ra co ra ra in co co co in in ra in ra in co co ra",
   "ra ex co in ra"
  ],
  "biodiversite": [
-  "co co co co ra in co co co co ra in co ra in co co co ra in co ra in ra",
+  "co co co co ra in co co co co ra in co ra in co co co ra in co ra in ra co ra co",
   "co ex co in ra"
  ],
  "evolution": [
-  "ra co ra co ra in co co co ra ra in co ra ex co co co ra in ra co ra in",
+  "ra co ra co ra in co co co ra ra in co ra ex co co co ra in ra co ra in co ra in",
   "ra ex co in ra"
  ],
  "effort": [
-  "co ra co co co in co co ex in ra in co in ra co co co in in ra ex ra in",
+  "co ra co co co in co co ex in ra in co in ra co co co in in ra ex ra in co ra co",
   "in ex co in ra"
  ],
  "nerveux": [
-  "co co ra co co in co co co co ra co ex ra in co co co in in ra co ra ex",
+  "co co ra co co in co co co co ra co ex ra in co co co in in ra co ra ex co co co",
   "ra ex co in ra"
  ],
  "digestion": [
-  "co co co co ra in co co co co co ra in ra ex co co co ra ex in co in ra",
+  "co co co co ra in co co co co co ra in ra ex co co co ra ex in co in ra co ra co",
   "ra ex co in ra"
  ],
  "microbes": [
-  "co co co co ra co co co co co ra in co ra ex co co co in ra co ex in ra",
+  "co co co co ra co co co co co ra in co ra ex co co co in ra co ex in ra co co co",
   "ra ex co in ra"
  ],
  "immunite": [
-  "co ra co co in co co co co co co ra in ra in co co co in ra in co ra ex",
+  "co ra co co in co co co co co co ra in ra in co co co in ra in co ra ex co co ra",
   "ra ex co in ra"
  ],
  "reproduction": [
-  "co co co co ra co co co co co co in co ra ex co co co in ra co co ra in",
+  "co co co co ra co co co co co co in co ra ex co co co in ra co co ra in co co co",
   "ra ex co in ra"
  ],
  "guerre14": [
-  "te co te in ra ra co te es co in ra te co co ra in ra ra te",
+  "te co te in ra ra co te es co in ra te co co ra in ra ra te co te co",
   "te ec te in"
  ],
  "regimes": [
-  "te co te ra in ra co co co te te in te co co ra te in ra ra",
+  "te co te ra in ra co co co te te in te co co ra te in ra ra co co te",
   "te ec co ra"
  ],
  "guerre39": [
-  "te co es te ra in co te es co in ra te co co co ra in ra te",
+  "te co es te ra in co te es co in ra te co co co ra in ra te co co te",
   "te ec te ra"
  ],
  "occupation": [
-  "te co te in ra ra co co es te in ra te co co in ra co ra ra",
+  "te co te in ra ra co co es te in ra te co co in ra co ra ra co co te",
   "te ec co ra"
  ],
  "independances": [
-  "te co te es ra in co co co te in ra te co co te ra co ra in",
+  "te co te es ra in co co co te in ra te co co te ra co ra in ra co co",
   "te ec te ra"
  ],
  "bipolaire": [
-  "te co es ra in ra co co co es te ra te co co te ra co ra ra",
+  "te co es ra in ra co co co es te ra te co co te ra co ra ra co co ra",
   "te ec te ra"
  ],
  "projet-ue": [
-  "te ra te es in ra co co co te te in te co co ra co te ra in",
+  "te ra te es in ra co co co te te in te co co ra co te ra in co co co",
   "te ec co ra"
  ],
  "apres89": [
-  "te co co ra in ra co es te co ra in te co es ra te in ra co",
+  "te co co ra in ra co es te co ra in te co es ra te in ra co te ra co",
   "te ec co ra"
  ],
  "refonder": [
-  "te co co ra in ra co co te co in ra te co co in co ra ra te",
+  "te co co ra in ra co co te co in ra te co co in co ra ra te co co co",
   "te ec te ra"
  ],
  "ve-republique": [
-  "te co co te ra in co te co co te in te co co ra ra te ra in",
+  "te co co te ra in co te co co te in te co co ra ra te ra in co co co",
   "te ec co ra"
  ],
  "femmes-hommes": [
-  "te te co ra in ra co co te ra in ra te co co in ra ra ra te",
+  "te te co ra in ra co co te ra in ra te co co in ra ra ra te co te ra",
   "te ec te ra"
  ],
  "aires-urbaines": [
-  "co es co ra in ra co co es in ra in co es co ra in ra ra in",
+  "co es co ra in ra co co es in ra in co es co ra in ra ra in co ra co",
   "in ec co ra"
  ],
  "espaces-productifs": [
-  "co es co ra in ra co co es co in ra co es co ra co ra ra in",
+  "co es co ra in ra co co es co in ra co es co ra co ra ra in co ra co",
   "co ec co ra"
  ],
  "faible-densite": [
-  "co es co ra in ra co es co in ra in in co co co ra in ra ra",
+  "co es co ra in ra co es co in ra in in co co co ra in ra ra co co ra",
   "in ec in ra"
  ],
  "amenager": [
-  "co co co ra es in co co co es in ra co es co ra co in ra in",
+  "co co co ra es in co co co es in ra co es co ra co in ra in co ra ra",
   "co ec co ra"
  ],
  "ultramarins": [
-  "es es co ra ra in es co co es ra in es co co ra ra in ra ra",
+  "es es co ra ra in es co co es ra in es co co ra ra in ra ra es co co",
   "es ec es ra"
  ],
  "ue": [
-  "co co es ra in es es co es co ra in es co co ra es in ra ra",
+  "co co es ra in es es co es co ra in es co co ra es in ra ra es co ra",
   "co ec co ra"
  ],
  "france-monde": [
-  "co co co ra ra in co co co es in ra co co co ra ra in ra ra",
+  "co co co ra ra in co co co es in ra co co co ra ra in ra ra co co ra",
   "co ec co ra"
  ],
  "regles": [
-  "co co ra co in ra co co co co in ra co co ra ra",
+  "co co ra co in ra co co co co in ra co co ra ra co co co",
   "co ec co ra"
  ],
  "opinion": [
-  "co co ra in ra ra co co co co in ra co ra ra ra",
+  "co co ra in ra ra co co co co in ra co ra ra ra in in co",
   "co ec co ra"
  ],
  "engagement": [
-  "co co co ra in ra co co co co ra co in ra co ra",
+  "co co co ra in ra co co co co ra co in ra co ra co co ra",
   "co ec co ra"
  ],
  "etats": [
-  "co in co ca ra ra co ca in co ra ca co co ca ca in ra ca ca",
+  "co in co ca ra ra co ca in co ra ca co co ca ca in ra ca ca co co",
   "ca de ca de"
  ],
  "melanges": [
-  "co co ca ra ca de co de ca in ra ca co de ca ca ca co ca ra",
+  "co co ca ra ca de co de ca in ra ca co de ca ca ca co ca ra co ra",
   "ca de ca de"
  ],
  "chimie": [
-  "co co ra ca ra co co co ca ra ra in co co co ca ca ra ra ra",
+  "co co ra ca ra co co co ca ra ra in co co co ca ca ra ra ra co ra",
   "ca ra ca ra"
  ],
  "ph": [
-  "co co ra co ra in co de in ra ra in co co co co in ra ra ra",
+  "co co ra co ra in co de in ra ra in co co co co in ra ra ra in co",
   "co ra de co de"
  ],
  "atome": [
-  "co co ca ca co ra co co ca ra ca in co ca co ca co co ca ra",
+  "co co ca ca co ra co co ca ra ca in co ca co ca co co ca ra co ra",
   "ca ra ca ra"
  ],
  "mouvement": [
-  "co ca ra in ca ra co ca ca in ca ra co ca ca ca ca ra ca in",
+  "co ca ra in ca ra co ca ca in ca ra co ca ca ca ca ra ca in ra in",
   "ca ca ca ra"
  ],
  "forces": [
-  "co co ca ra ra in co ra ra ca in ca co ca co ca ca ra ra in",
+  "co co ca ra ra in co ra ra ca in ca co ca co ca ca ra ra in co ra",
   "ca ra ca ca"
  ],
  "energie": [
-  "co co ca ra ra in co co ca ra ca in co co ca ca ra ra ca ca",
+  "co co ca ra ra in co co ca ra ca in co co ca ca ra ra ca ca co co",
   "ca ra ca ra"
  ],
  "circuits": [
-  "co ra ca ca ca ra co ca de ca in ra co ca ca ca ca ca ra in",
+  "co ra ca ca ca ra co ca de ca in ra co ca ca ca ca ca ra in co de",
   "ca ra ca de"
  ],
  "puissance": [
-  "co ca ca ca in ra co ca ca in ca ra co ca ca ca ca ca ca ra",
+  "co ca ca ca in ra co ca ca in ca ra co ca ca ca ca ca ca ra ra co",
   "ca ra ca ra"
  ],
  "lumiere": [
-  "co co ra ca ra in co co ra ca ca in co ca co co ra co ca ca",
+  "co co ra ca ra in co co ra ca ca in co ca co co ra co ca ca co co",
   "ca de ca ra"
  ],
  "son": [
-  "co co co ca ra ra co co ca in ca ra co ca co ca ca co ra ca",
+  "co co co ca ra ra co co ca in ca ra co ca co ca ca co ra ca co in",
   "ca ra ca ra"
  ],
  "objets": [
-  "co co ra ra in ra co co ra in ra ra co ra ra in",
+  "co co ra ra in ra co co ra in ra ra co ra ra in co ra",
   "co ra co ra"
  ],
  "environnement": [
-  "co co co in ra ra co co co in ra co ra in ra in",
+  "co co co in ra ra co co co in ra co ra in ra in co ra",
   "in ra in ra"
  ],
  "chaines": [
-  "co co in co co ra co co in co co ra in co in in",
+  "co co in co co ra co co in co co ra in co in in co co",
   "co ra co ra"
  ],
  "depanner": [
-  "ra co co co in ra co co co ra in co ra ra in co",
+  "ra co co co in ra co co co ra in co ra ra in co co co",
   "co ra co ra"
  ],
  "programme": [
-  "co pr pr pr pr ra co pr pr pr co pr ra pr pr ra",
+  "co pr pr pr pr ra co pr pr pr co pr ra pr pr ra ra co",
   "pr pr pr pr"
  ],
  "realiser": [
-  "co ce co in ce ra ce co in in ra co ce in ra ra",
+  "co ce co in ce ra ce co in in ra co ce in ra ra co ra",
   "in ce in ce"
  ],
  "tests": [
-  "co ra in co ra ra co in in in ra co ra in in ra ra",
+  "co ra in co ra ra co in in in ra co ra in in ra ra ra co",
   "in ra in ra"
  ],
  "concevoir": [
-  "co pr pr ra pr ra co pr pr pr ra co pr pr ra ra",
+  "co pr pr ra pr ra co pr pr pr ra co pr pr ra ra co ra",
   "pr pr pr pr"
  ]
 }

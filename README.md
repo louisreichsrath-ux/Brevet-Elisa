@@ -6,6 +6,7 @@ Application web de révision du brevet 2027 (DNB, série générale), pour un us
 - **Réviser** : Flash (5 ou 10 min), séance (30 min ou 1 h), chapitres.
 - **Réviser autrement** (onglet « Autrement ») : « Mes erreurs », automatismes, maths intensif, calendrier, méthode, schémas, oral, bilan de la semaine. Trois mini-jeux non notés : le compte est bon, l’intrus, dans l’ordre (`js/jeux.js`). L’intrus se joue avec 112 dessins faits pour l’application (`content/intrus.js`).
 - **Valider** : un appui choisit une réponse, « Valider » la compte. Après une erreur, un rappel du cours s’affiche avec la fiche, qui s’ouvre par-dessus la question. Pendant une évaluation, ces rappels attendent le bilan ; dans un brevet blanc, la correction.
+- **Plusieurs bonnes réponses** (`content/multi-*.js`, 198 questions) : cinq cases, deux ou trois justes, et une explication pour chacune. Score : (cases justes cochées − cases fausses cochées) ÷ nombre de réponses justes, jamais sous zéro (`pointsMulti`, `js/moteur.js`). Une réponse incomplète va dans « Mes erreurs » et « Mes révisions ».
 - **Mes révisions** (`js/revisions.js`, dans « Autrement ») : ces rappels, par matière et par chapitre, sans doublon. Ils sont choisis d’après les mots communs entre la question et la fiche (`cleRappel`, `js/moteur.js`) et enregistrés dans `S.rev`. Ne pas changer l’ordre des lignes d’une fiche : les rappels pointent vers leur numéro.
 - **Activités en pause** (`js/reprise.js`) : séries, évaluations, exercices, schémas, mini-jeux, séance et brevets blancs se reprennent, même après la fermeture de l’application. Une carte « En pause » le propose.
 - **Balayer** à gauche ou à droite change d’onglet, sauf pendant une activité (`js/onglets.js`).
@@ -39,6 +40,7 @@ Les réponses et les moyennes restent dans le navigateur de l’appareil. Un bul
 - `js/` : `moteur.js` (niveaux, calendrier, notes), `vues.js` et `examen.js` (écrans), `app.js` (navigation).
 - `sw.js` : changer `VERSION` à chaque modification, et ajouter les nouveaux fichiers à la liste.
 - `node tests/valider.js` vérifie les contenus et les calculs. Les questions s’ajoutent toujours à la fin d’un chapitre (`tests/ordre.json`, mis à jour avec `--ordre`), pour que les anciennes réponses retrouvent leur question.
+- Ce test refuse aussi qu’une bonne réponse se devine à sa longueur : elle ne peut pas être la plus longue, ni la plus courte, dans plus de 27 % des questions d’une matière, ni dépasser nettement les autres. La mesure par matière s’affiche à chaque lancement.
 - `node tests/interface.js` joue dans Chrome tous les QCM, les exercices et les brevets blancs, ouvre toutes les pages, et vérifie que les progrès d’une ancienne version (`tests/sauvegarde.json`, élève fictive) sont conservés.
 
 ## Mettre en ligne une version

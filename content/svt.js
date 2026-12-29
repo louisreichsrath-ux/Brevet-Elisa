@@ -21,7 +21,7 @@ add('climat', {
   qcm: [
     ['co','« Il pleuvra demain à Lyon. » C’est une information…','météorologique','climatique','géologique','statistique','Un lieu précis et un temps court : c’est la météo.'],
     ['co','Quel gaz à effet de serre est produit en brûlant du pétrole ?','Le CO₂','Le dioxygène','Le diazote','L’hélium','La combustion des énergies fossiles libère du dioxyde de carbone.'],
-    ['ra','Sans effet de serre naturel, la Terre serait…','beaucoup plus froide','plus chaude','identique','sans jour ni nuit','L’effet de serre est utile. Le problème est son augmentation.'],
+    ['ra','Sans effet de serre naturel, la Terre serait…','beaucoup plus froide','beaucoup plus chaude','identique','sans jour ni nuit','L’effet de serre est utile. Le problème est son augmentation.'],
     ['co','Pourquoi fait-il plus chaud à l’équateur qu’aux pôles ?','L’énergie solaire y est reçue sur une surface plus petite','L’équateur est nettement plus près du Soleil que les pôles','Il y a plus de volcans','La Terre tourne plus vite','Aux pôles, les rayons arrivent inclinés et la même énergie s’étale sur une plus grande surface.'],
     ['co','Selon le GIEC, de combien le niveau de la mer a-t-il monté depuis 1900 ?','Environ 20 cm','Environ 2 mm','Environ 2 m','Il a baissé','L’eau chauffée se dilate et les glaces des continents fondent.'],
     ['in','Une courbe de température monte et descend chaque année, mais sa moyenne augmente depuis 50 ans. Que conclure ?','La tendance est au réchauffement','La température moyenne est restée stable','La courbe est fausse','Il fait plus froid','On distingue les variations d’une année à l’autre et la tendance longue.']],
@@ -68,7 +68,7 @@ add('ecosystemes', {
     ['ra','Dans une mare, on supprime les poissons qui mangent les larves de moustiques. Que se passe-t-il d’abord ?','Les moustiques augmentent','Les moustiques disparaissent','Rien','La mare gèle','Leurs larves ne sont plus mangées.'],
     ['co','Une espèce introduite qui prend la place des espèces locales est…','une espèce envahissante','une espèce protégée','un prédateur toujours','une espèce disparue','Elle peut entrer en compétition avec les espèces locales.'],
     ['co','Quelle action a un effet positif sur la biodiversité ?','Planter des haies variées','Bétonner une prairie','Assécher un marais','Couper toute une forêt','Les haies offrent abri, nourriture et lieux de reproduction.'],
-    ['ra','Trop d’engrais arrive dans un étang. Les algues se multiplient, puis meurent et se décomposent. Pourquoi les poissons meurent-ils ?','Le dioxygène de l’eau diminue','L’eau devient trop salée','Ils mangent trop','La lumière est trop forte','La décomposition consomme le dioxygène dissous.'],
+    ['ra','Trop d’engrais arrive dans un étang. Les algues se multiplient, puis meurent et se décomposent. Pourquoi les poissons meurent-ils ?','Le dioxygène de l’eau diminue','L’eau devient trop salée pour eux','Ils mangent trop','La lumière est trop forte','La décomposition consomme le dioxygène dissous.'],
     ['in','Un tableau : 12 espèces d’oiseaux avec haies, 5 sans haies. Que conclure ?','Les haies favorisent la diversité des oiseaux','Les haies font fuir la plupart des oiseaux','Il y a 17 oiseaux','On ne peut rien comparer','On compare les deux valeurs : 12 est supérieur à 5.']],
   exos: [
     ['ra','Une route coupe une forêt en deux. Cite deux conséquences pour les animaux et une solution.',0,'Des animaux sont écrasés en traversant.\nLes populations sont séparées : elles trouvent plus difficilement de la nourriture ou un partenaire.\nSolution : construire un passage à faune au-dessus ou en dessous de la route.','Pense aux déplacements et à la reproduction.'],
@@ -111,7 +111,7 @@ add('populations', {
   qcm: [
     ['co','Qu’est-ce qu’une population ?','Des individus de même espèce vivant au même endroit','Toutes les espèces qui vivent dans un même milieu','Tous les animaux de la Terre','Une famille','Cette définition est demandée dans le sujet de référence 2027 n° 1.'],
     ['co','Quel événement est propre à la reproduction sexuée ?','La fécondation','La bouture','La division simple','Le stolon','Elle unit deux cellules reproductrices.'],
-    ['ra','Un fraisier donne de nouveaux plants par ses stolons. Ces plants sont…','identiques génétiquement au premier','tous différents','issus d’une fécondation','des hybrides de deux fraisiers','C’est une reproduction asexuée.'],
+    ['ra','Un fraisier donne de nouveaux plants par ses stolons. Ces plants sont…','identiques génétiquement au premier','tous différents, comme des frères et sœurs','issus d’une fécondation','des hybrides de deux fraisiers','C’est une reproduction asexuée.'],
     ['ra','Les prédateurs d’un rongeur disparaissent. À court terme, la population de rongeurs…','augmente','diminue','disparaît','ne change jamais','Elle subit moins de prédation. Plus tard, la nourriture peut manquer.'],
     ['co','Chez le saumon, la fécondation a lieu dans l’eau. Elle est…','externe','interne','asexuée','impossible','Les cellules reproductrices se rencontrent hors du corps.'],
     ['in','Nombre de nids : 40 en 2020, 30 en 2022, 20 en 2024. Que peut-on dire ?','Le nombre de nids a été divisé par deux en 4 ans','Il a augmenté','Il est stable','Le nombre de nids a baissé de 10 en tout en 4 ans','De 40 à 20 : division par 2. Citer les valeurs appuie la réponse.']],
@@ -140,7 +140,7 @@ add('genetique', {
   p: 'Le **phénotype** est ce qu’on observe. L’environnement peut aussi le modifier, comme le bronzage.',
   qcm: [
     ['co','Combien de chromosomes contient un spermatozoïde humain ?','23','46','22','92','La méiose sépare les paires. La fécondation donne 23 + 23 = 46.'],
-    ['co','Qu’est-ce qu’un allèle ?','Une version d’un gène','Un chromosome','Une cellule','Une maladie','Exemple : A, B et O sont des allèles du gène du groupe sanguin.'],
+    ['co','Qu’est-ce qu’un allèle ?','Une version d’un gène','Un chromosome','Une cellule','Une maladie héréditaire','Exemple : A, B et O sont des allèles du gène du groupe sanguin.'],
     ['co','La mitose donne…','deux cellules avec la même information génétique','quatre cellules avec deux fois moins de chromosomes','une cellule sans ADN','des cellules toutes différentes','Les chromosomes sont copiés avant la division.'],
     ['ra','Deux parents de groupe A (A et O chacun) peuvent-ils avoir un enfant de groupe O ?','Oui, une chance sur quatre','Non, jamais','Oui, toujours','Oui, dans la moitié des cas','Chacun peut transmettre O : [[1|2]] × [[1|2]] = [[1|4]].'],
     ['co','Où se trouve l’ADN dans une cellule humaine ?','Surtout dans le noyau','Sur la membrane seulement','À l’extérieur','Il n’y en a pas','Il forme les chromosomes, visibles quand la cellule se divise.'],
@@ -201,7 +201,7 @@ add('nerveux', {
   qcm: [
     ['co','Quel est le trajet correct ?','Récepteur, nerf sensitif, centre nerveux, nerf moteur, muscle','Muscle, cerveau, œil','Récepteur, nerf moteur, centre nerveux, nerf sensitif, muscle','Cerveau, œil, muscle','Le message sensitif arrive au centre nerveux, puis le message moteur repart.'],
     ['co','Comment s’appelle la zone de communication entre deux neurones ?','La synapse','Le nerf','Le muscle','La rétine','Des substances chimiques y transmettent le message.'],
-    ['ra','Un nerf moteur du bras est coupé, le nerf sensitif est intact. La personne…','sent sa main mais ne peut pas la bouger','bouge sa main sans la sentir','sent et bouge normalement','devient aveugle','Le message sensitif passe, le message moteur ne passe plus.'],
+    ['ra','Un nerf moteur du bras est coupé, le nerf sensitif est intact. La personne…','sent sa main mais ne peut pas la bouger','bouge sa main sans la sentir','sent et bouge sa main tout à fait normalement','devient aveugle','Le message sensitif passe, le message moteur ne passe plus.'],
     ['co','Pourquoi l’alcool est-il dangereux au volant ?','Il ralentit les réflexes et trouble la vision','Il améliore l’attention','Il agit seulement sur le foie, pas sur le cerveau','Il n’a pas d’effet rapide','Il perturbe la communication entre neurones.'],
     ['co','Un son trop fort peut abîmer définitivement…','des cellules de l’oreille interne','le tympan, mais jamais l’audition','le cerveau entier','la rétine','Ces cellules sensorielles ne se renouvellent pas chez l’humain.'],
     ['in','Temps de réaction : 0,25 s après une bonne nuit, 0,40 s après une nuit courte. Que conclure ?','Le manque de sommeil ralentit la réaction','Le manque de sommeil accélère la réaction','Il n’y a pas de différence','La nuit courte est meilleure','0,40 est plus long que 0,25. (valeurs d’exercice)']],
@@ -214,7 +214,7 @@ add('digestion', {
   x: 'Amidon du pain → glucose, sous l’action d’enzymes de la salive et de l’intestin.',
   p: 'L’estomac n’absorbe presque pas les nutriments. L’absorption se fait surtout dans **l’intestin grêle**.',
   qcm: [
-    ['co','Où passent la plupart des nutriments dans le sang ?','Dans l’intestin grêle','Dans l’estomac','Dans la bouche','Dans l’œsophage','Ses replis forment une très grande surface d’échange.'],
+    ['co','Où passent la plupart des nutriments dans le sang ?','Dans l’intestin grêle','Dans l’estomac','Dans la bouche et la gorge','Dans l’œsophage','Ses replis forment une très grande surface d’échange.'],
     ['co','Que fait une enzyme digestive ?','Elle transforme de grosses molécules en plus petites','Elle transporte les nutriments jusqu’aux organes','Elle stocke les graisses','Elle fabrique de l’amidon','Sans elle, la réaction serait beaucoup trop lente.'],
     ['co','En quoi l’amidon est-il transformé ?','En glucose','En protéines','En vitamines','En dioxygène','L’amidon est formé de nombreuses molécules de glucose.'],
     ['co','Le microbiote intestinal est…','l’ensemble des micro-organismes vivant dans l’intestin','une maladie de l’intestin causée par des bactéries','un organe','un médicament','Il aide à digérer et participe à la santé.'],
@@ -259,7 +259,7 @@ add('reproduction', {
   x: 'La pilule contient des hormones qui bloquent en général l’ovulation. Sans ovule, pas de fécondation.',
   p: 'La pilule ne protège **pas** des IST. Pour toute question, une infirmière scolaire ou un médecin peut répondre, en confidentialité.',
   qcm: [
-    ['co','Quelle contraception protège aussi des IST ?','Le préservatif','La pilule','L’implant','Le stérilet','Il empêche le contact avec les liquides et les muqueuses infectés.'],
+    ['co','Quelle contraception protège aussi des IST ?','Le préservatif','La pilule contraceptive','L’implant','Le stérilet','Il empêche le contact avec les liquides et les muqueuses infectés.'],
     ['co','Que sont les règles ?','L’élimination de la muqueuse de l’utérus','La libération d’un ovule par l’ovaire','Une maladie','La fécondation','Elles surviennent quand il n’y a pas de grossesse.'],
     ['co','Où se produit la fécondation, en général ?','Dans une trompe','Dans l’ovaire','Dans la vessie','Dans l’estomac','L’embryon descend ensuite s’implanter dans l’utérus.'],
     ['co','Quel organe commande le début de la puberté ?','Le cerveau','Le cœur','Le foie','Les poumons','Il agit sur les ovaires et les testicules par des hormones.'],

@@ -35,7 +35,7 @@ const survol = e => { if (!$('.courbe')) return; const c = e.target.closest?.('.
 const lache = c => { $('.bulle', c).hidden = true; $('.vis', c).setAttribute('hidden', ''); $('.cur', c).setAttribute('hidden', ''); };
 document.addEventListener('pointermove', survol); document.addEventListener('pointerdown', survol);
 /* Clavier d'ordinateur : A, B, C, D ou 1, 2, 3, 4 pour répondre à un QCM. Entrée passe à la suite. */
-document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('input,textarea,select,dialog') || !Q?.it || Q.rep || Q.it.type !== 'qcm') return; const k = e.key.toLowerCase(), i = Math.max('abcd'.indexOf(k), '1234'.indexOf(k)), b = i >= 0 && k.length === 1 && document.querySelectorAll('.choix button')[i]; if (b) { e.preventDefault(); b.click(); } });
+document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('input,textarea,select,dialog') || !Q?.it || Q.rep || Q.it.type === 'num') return; const k = e.key.toLowerCase(), i = Math.max('abcde'.indexOf(k), '12345'.indexOf(k)), b = i >= 0 && k.length === 1 && document.querySelectorAll('.choix button')[i]; if (b) { e.preventDefault(); b.click(); } });
 /* Barre de symboles : le clavier du téléphone reste ouvert et le signe s'ajoute à l'endroit du curseur. */
 document.addEventListener('pointerdown', e => { if (e.target.closest('.symb button')) e.preventDefault(); });
 let dernier = null; document.addEventListener('focusin', e => { if (e.target.matches('#br,input,textarea[data-rep]')) dernier = e.target; });
