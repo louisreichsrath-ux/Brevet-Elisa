@@ -14,7 +14,7 @@
 .pc,.c-pc{--r:#0B629A;--c:#BFE6FF;--d:#7DB9DD;--t:#EAF7FF;--on:#1A1D47}
 .techno,.c-techno{--r:#6B46B8;--c:#DCCBFF;--d:#A88FDB;--t:#F4EEFF;--on:#1A1D47}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+html{-webkit-text-size-adjust:100%;scroll-padding:90px 0 130px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-wrap:break-word}
 h1,h2,h3,p,ul,ol,figure{margin:0}
 h1,h2,h3,.btn{font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif}
@@ -212,3 +212,7 @@ body:not(.grand):is([data-bar=gauche],[data-bar=droite]) #voix{flex-direction:co
 html{overscroll-behavior-x:none}.autres summary{font-weight:700}.autres .une{padding:12px 0}.autres .une+.une{border-top:1px solid rgba(27,30,75,.2)}
 @media(prefers-reduced-motion:no-preference){.gli-g main{animation:glig .22s ease-out}.gli-d main{animation:glid .22s ease-out}@keyframes glig{from{transform:translateX(36px);opacity:.3}}@keyframes glid{from{transform:translateX(-36px);opacity:.3}}}
 .bag,.logo,#ouv,img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.bag image{pointer-events:none}
+/* L'intrus en images */
+.images{display:grid;grid-template-columns:1fr 1fr;gap:12px}.images button{position:relative;flex-direction:column;justify-content:center;gap:6px;padding:12px 8px;text-align:center;font-weight:700;min-width:0}.images svg{width:100%;max-width:150px;height:auto}.images span{overflow-wrap:anywhere}.images i{position:absolute;top:8px;right:8px}.images button:active{transform:translateY(2px)}
+@media(min-width:700px){.images{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:no-preference){.images .ok svg{animation:saut .5s}@keyframes saut{40%{transform:translateY(-8px) rotate(-4deg)}70%{transform:rotate(3deg)}}}

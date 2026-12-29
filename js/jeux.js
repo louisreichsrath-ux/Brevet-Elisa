@@ -1,32 +1,4 @@
 /* Mini-jeux de réflexion : une pause utile. Rien n'est noté et rien n'entre dans les progrès. */
-/* L'intrus : matière, consigne facultative, trois éléments qui vont ensemble, l'intrus, l'explication. */
-const INTRUS = [
-  ['maths', ['21', '33', '45'], '35', '21, 33 et 45 sont des multiples de 3. 3 + 5 = 8, donc 35 n’en est pas un.'],
-  ['maths', ['4', '9', '25'], '15', '4, 9 et 25 sont des carrés parfaits : 2², 3² et 5². 15 n’en est pas un.'],
-  ['maths', ['2', '11', '23'], '27', '2, 11 et 23 sont premiers. 27 est divisible par 3 et par 9.'],
-  ['maths', ['[[1|2]]', '0,5', '50 %'], '[[5|2]]', 'Les trois premiers valent tous 0,5. [[5|2]] vaut 2,5.'],
-  ['maths', ['cylindre', 'cône', 'boule'], 'pyramide', 'Une pyramide n’a que des faces planes. Les trois autres ont une surface courbe.'],
-  ['maths', ['10³', '1 000', '10² × 10'], '10 × 3', '10 × 3 = 30. Les trois autres valent 1 000.'],
-  ['fr', ['métaphore', 'comparaison', 'personnification'], 'alexandrin', 'L’alexandrin est un vers de douze syllabes. Les autres sont des figures de style.'],
-  ['fr', ['mais', 'donc', 'car'], 'très', '« Très » est un adverbe. Les autres sont des conjonctions de coordination.'],
-  ['fr', ['doucement', 'rapidement', 'joliment'], 'monument', '« Monument » est un nom. Les autres sont des adverbes en -ment.'],
-  ['fr', ['imparfait', 'passé simple', 'futur simple'], 'subjonctif', 'Le subjonctif est un mode. Les autres sont des temps de l’indicatif.'],
-  ['fr', ['sujet', 'attribut du sujet', 'COD'], 'adjectif', 'L’adjectif est une classe grammaticale. Les autres sont des fonctions.'],
-  ['svt', ['estomac', 'intestin grêle', 'œsophage'], 'poumon', 'Le poumon sert à la respiration. Les autres font partie du tube digestif.'],
-  ['svt', ['pétrole', 'charbon', 'gaz naturel'], 'vent', 'Le vent est une énergie renouvelable. Les autres sont des énergies fossiles.'],
-  ['svt', ['ovaire', 'utérus', 'trompe'], 'testicule', 'Le testicule appartient à l’appareil reproducteur masculin.'],
-  ['svt', ['bactérie', 'virus', 'levure'], 'anticorps', 'Un anticorps est une molécule de défense. Les autres sont des micro-organismes.'],
-  ['svt', ['séisme', 'cyclone', 'éruption'], 'vaccination', 'La vaccination est un geste de santé. Les autres sont des aléas naturels.'],
-  ['hg', ['Guadeloupe', 'Martinique', 'La Réunion'], 'Corse', 'La Corse est en France métropolitaine. Les autres sont des départements et régions d’outre-mer.'],
-  ['hg', ['Staline', 'Hitler', 'Mussolini'], 'Churchill', 'Churchill dirige le Royaume-Uni, une démocratie. Les autres sont des dictateurs.'],
-  ['hg', ['France', 'Allemagne', 'Italie'], 'Suisse', 'La Suisse n’est pas membre de l’Union européenne.'],
-  ['hg', ['Jean Moulin', 'Lucie Aubrac', 'Charles de Gaulle'], 'Philippe Pétain', 'Pétain dirige le régime de Vichy, qui collabore. Les autres incarnent la Résistance.'],
-  ['pc', ['Na⁺', 'Cl⁻', 'Fe²⁺'], 'H₂O', 'H₂O est une molécule. Les autres sont des ions, ils portent une charge.'],
-  ['pc', ['volt', 'ampère', 'watt'], 'pile', 'La pile est un générateur. Les autres sont des unités.'],
-  ['pc', ['fer', 'cuivre', 'aluminium'], 'verre', 'Le verre n’est pas un métal.'],
-  ['techno', ['capteur de lumière', 'capteur de température', 'capteur de distance'], 'moteur', 'Le moteur agit. Les capteurs, eux, mesurent.'],
-  ['emc', ['liberté', 'égalité', 'fraternité'], 'sécurité', 'La devise de la République est « Liberté, Égalité, Fraternité ».']
-];
 /* Dans l'ordre : matière, consigne, éléments déjà dans le bon ordre [texte, repère]. */
 const ORDRES = [
   ['hg', 'Du plus ancien au plus récent', [['Attentat de Sarajevo', '1914'], ['Bataille de Verdun', '1916'], ['Révolution russe', '1917'], ['Armistice du 11 novembre', '1918']]],
@@ -47,7 +19,7 @@ const ORDRES = [
 ];
 let J = null;
 const pioche = (l, cle) => { /* on ne reprend pas les derniers tirés, et on préfère les matières déjà vues */
-  const vu = l.filter(x => vus(x[0]).length), base = vu.length >= 6 ? vu : l, deja = pioche[cle] ||= []; let c = base.filter(x => !deja.includes(x)); if (!c.length) { deja.length = 0; c = base; }
+  const vu = l.filter(x => vus(x.m || x[0]).length), base = vu.length >= 6 ? vu : l, deja = pioche[cle] ||= []; let c = base.filter(x => !deja.includes(x)); if (!c.length) { deja.length = 0; c = base; }
   const x = melange(c)[0]; deja.push(x); return x;
 };
 /* Le compte est bon : on part d'une suite de calculs juste, donc une solution existe toujours. */
@@ -59,7 +31,7 @@ function compte() {
     if (r >= 12 && r <= 99 && !n.includes(r) && pas.filter(p => p.includes('×')).length <= 2) return { k: 'compte', but: r, n: melange(n), dep: null, pas, sel: null, op: null, hist: [], dit: [] };
   }
 }
-const nouveauJeu = k => { const s = J?.k === k ? J.serie : 0; if (k === 'compte') { J = compte(); J.dep = [...J.n]; } else if (k === 'intrus') { const x = pioche(INTRUS, k); J = { k, x, c: melange([...x[1], x[2]]) }; } else { const x = pioche(ORDRES, k); let c; do c = melange(x[2]); while (c.every((e, i) => e === x[2][i])); J = { k, x, c, o: [] }; } J.serie = s; PAUSES.jeu[k] = J; };
+const nouveauJeu = k => { const s = J?.k === k ? J.serie : 0; if (k === 'compte') { J = compte(); J.dep = [...J.n]; } else if (k === 'intrus') { const x = pioche(INTRUS, k); J = { k, x, c: melange([...x.l, x.x]) }; } else { const x = pioche(ORDRES, k); let c; do c = melange(x[2]); while (c.every((e, i) => e === x[2][i])); J = { k, x, c, o: [] }; } J.serie = s; PAUSES.jeu[k] = J; };
 const JEUX = { compte: 'Le compte est bon', intrus: 'L’intrus', ordre: 'Dans l’ordre' };
 V.jeu = k => {
   if (!JEUX[k]) return V.autrement(); if (J?.k !== k) { if (PAUSES.jeu[k]) J = PAUSES.jeu[k]; else nouveauJeu(k); } J.le = Date.now();
@@ -69,13 +41,15 @@ V.jeu = k => {
     const gagne = J.n.includes(J.but);
     return { c: 'violet', haut, h: `<div class="etroit"><section class="card but"><p>Atteins</p><b>${J.but}</b></section><div class="cartes" role="group" aria-label="Nombres">${J.n.map((x, i) => x == null ? '<button class="vide" disabled aria-label="Carte utilisée"></button>' : `<button data-act="jeun" data-i="${i}" aria-pressed="${J.sel === i}" ${gagne || J.vu ? 'disabled' : ''}>${x}</button>`).join('')}</div>${gagne || J.vu ? '' : `<div class="cartes ops" role="group" aria-label="Opérations">${Object.keys(OPS).map(o => `<button data-act="jeuo" data-o="${o}" aria-pressed="${J.op === o}">${o}</button>`).join('')}<button data-act="jeuz" aria-label="Annuler le dernier calcul" ${J.hist.length ? '' : 'disabled'}>↶</button></div>`}<p class="info" role="status">${J.msg || (J.dit.length ? J.dit.join(' puis ') : 'Touche un nombre, une opération, puis un autre nombre. Tu n’es pas obligée d’utiliser toutes les cartes.')}</p>${gagne ? fin(true, J.dit.join('<br>')) : J.vu ? fin(false, 'Une solution :<br>' + J.pas.join('<br>')) : '<button class="lienb" data-act="jeus">Voir une solution</button>' + note}</div>` };
   }
-  if (k === 'intrus') return { c: 'violet', haut, h: `<div class="etroit"><p class="tags"><span class="tag">${MATIERES[J.x[0]].nom}</span></p><h2 class="quest">Trois vont ensemble. Lequel est l’intrus ?</h2><div class="choix">${J.c.map((c, i) => `<button data-act="jeui" data-i="${i}" ${J.r != null ? 'disabled' : ''} class="${J.r == null ? '' : c === J.x[2] ? 'ok' : i === J.r ? 'ko' : 'off'}"><i>${'ABCD'[i]}</i><span>${fmt(c)}</span></button>`).join('')}</div>${J.r == null ? note : fin(J.c[J.r] === J.x[2], fmt(J.x[3]))}</div>` };
+  if (k === 'intrus') { const fini = J.r != null, bon = J.c[J.r] === J.x.x; return { c: 'violet', haut, h: `<div class="etroit"><p class="tags"><span class="tag">${MATIERES[J.x.m].nom}</span></p><h2 class="quest">Trois vont ensemble. Lequel est l’intrus ?</h2><p>${J.x.q}</p><div class="choix images">${J.c.map((c, i) => { const cl = !fini ? '' : c === J.x.x ? 'ok' : i === J.r ? 'ko' : 'off'; return `<button data-act="jeui" data-i="${i}" ${fini ? 'disabled' : ''} class="${cl}" aria-label="${esc(c.a)}${cl === 'ok' ? ', c’est l’intrus' : ''}"><svg viewBox="0 0 100 80" aria-hidden="true">${c.d}</svg>${c.n || (fini && c.a.length < 20) ? `<span>${c.n ? fmt(c.n) : maj(c.a)}</span>` : ''}${cl === 'ok' || cl === 'ko' ? `<i>${ic(cl === 'ok' ? 'check' : 'cross', 18, 4)}</i>` : ''}</button>`; }).join('')}</div>${fini ? fin(bon, (bon ? '' : `L’intrus : <b>${J.x.x.n ? fmt(J.x.x.n) : J.x.x.a}</b>. `) + fmt(J.x.ex) + (S.pref.lire ? `<br>${lireAussi('Écouter l’explication')}` : '')) : (S.pref.lire ? `<button class="btn gris" data-act="jeulire">${ic('son', 20)} Écouter les cartes</button>` : '') + note}</div>` }; }
   const bon = J.x[2];
   return { c: 'violet', haut, h: `<div class="etroit"><p class="tags"><span class="tag">${MATIERES[J.x[0]].nom}</span></p><h2 class="quest">${J.x[1]}</h2><p class="info">${J.fini ? '' : 'Touche les cartes dans le bon ordre. Touche-en une à nouveau pour l’enlever.'}</p><div class="ordre">${(J.fini ? bon : J.c).map((e, i) => { const p = J.o.indexOf(e), juste = J.fini && J.o[i] === e; return `<button data-act="jeur" data-i="${i}" aria-pressed="${!J.fini && p >= 0}" ${J.fini ? 'disabled' : ''} class="${J.fini ? (juste ? 'ok' : 'ko') : ''}"><i>${J.fini ? i + 1 : p >= 0 ? p + 1 : ''}</i><span>${fmt(e[0])}${J.fini && e[1] ? `<small>${e[1]}</small>` : ''}</span></button>`; }).join('')}</div>${J.fini ? fin(J.gagne, J.gagne ? 'Tout est à sa place.' : 'Voici le bon ordre. En vert, ce que tu avais bien placé.') : J.o.length === bon.length ? '<button class="btn" data-act="jeuv">Vérifier</button>' : note}</div>` };
 };
 const jeuFin = ok => { J.serie = ok ? (J.serie || 0) + 1 : 0; };
+const maj = t => t[0].toUpperCase() + t.slice(1);
+A.jeulire = () => dis('Trois vont ensemble. ' + J.x.q + ' ' + J.c.map((c, i) => 'Carte ' + (i + 1) + ' : ' + c.a).join('. ') + '.');
 A.jeunv = () => { nouveauJeu(J.k); rendu(); };
-A.jeui = e => { if (J.r != null) return; J.r = +e.dataset.i; jeuFin(J.c[J.r] === J.x[2]); rendu(true); };
+A.jeui = e => { if (J.r != null) return; J.r = +e.dataset.i; jeuFin(J.c[J.r] === J.x.x); rendu(true); $('main .btn').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
 A.jeur = e => { if (J.fini) return; const x = J.c[+e.dataset.i], p = J.o.indexOf(x); if (p >= 0) J.o.splice(p, 1); else J.o.push(x); rendu(true); };
 A.jeuv = () => { if (J.fini) return; J.fini = 1; J.gagne = J.x[2].every((e, i) => J.o[i] === e); jeuFin(J.gagne); rendu(true); };
 A.jeuo = e => { J.op = J.op === e.dataset.o ? null : e.dataset.o; J.msg = J.sel == null ? 'Choisis d’abord un nombre.' : ''; if (J.sel == null) J.op = null; rendu(true); };

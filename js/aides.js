@@ -14,7 +14,7 @@ function dis(t) {
 }
 const texteQuestion = () => { if (Q?.it) { const it = Q.it; return enMots(it.q) + (/[.?!]$/.test(it.q) ? ' ' : '. ') + (it.type === 'qcm' ? it.choix.map((c, i) => 'Réponse ' + 'ABCD'[i] + ' : ' + enMots(c)).join('. ') + '.' : ''); } return X ? enMots(CONTENU[X.id].exos[X.i][1]) : ''; };
 A.lireq = () => dis(texteQuestion());
-A.lirec = () => { if (Q?.rep) dis((Q.rep.s >= .75 ? 'Bien vu. ' : 'La réponse est : ' + enMots(Q.it.type === 'qcm' ? Q.it.bon : Q.it.rep[0]) + '. ') + enMots(Q.it.exp)); else if (X?.r) dis(enMots(CONTENU[X.id].exos[X.i][3])); };
+A.lirec = () => { if (Q?.rep) dis((Q.rep.s >= .75 ? 'Bien vu. ' : 'La réponse est : ' + enMots(Q.it.type === 'qcm' ? Q.it.bon : Q.it.rep[0]) + '. ') + enMots(Q.it.exp)); else if (J?.r != null && location.hash === '#/jeu/intrus') dis('L’intrus : ' + J.x.x.a + '. ' + enMots(J.x.ex)); else if (X?.r) dis(enMots(CONTENU[X.id].exos[X.i][3])); };
 const lireAussi = t => S.pref.lire ? `<button class="lienb" data-act="lirec">${ic('son', 18)} ${t}</button>` : '';
 A.liref = e => { const d = CONTENU[e.dataset.id]; dis('L’essentiel. ' + d.e.map(enMots).join('. ') + '. Exemple. ' + enMots(d.x) + '. Le piège. ' + enMots(d.p)); };
 /* Bouton visible sur tous les écrans : il autorise ou coupe la lecture. Coupé au départ. */

@@ -27,7 +27,7 @@ function retrouverPauses() {
   try { PAUSES.series = [av, ...(d.series || [])].filter(Boolean).map(q => { try { return ranimer(q); } catch { return null; } }).filter(Boolean).slice(0, MAXP); } catch { PAUSES.series = []; }
   pour(d.exos, (k, x) => { if (CONTENU[k]?.exos[x.i] && x.id === k) PAUSES.exos[k] = x; });
   pour(d.sch, (k, z) => { if (SCHEMAS[k]?.[2] === z.t && z.n === +k && z.ch && SCHEMAS[k][4].every(p => z.ch.includes(p[2]))) PAUSES.sch[k] = z; });
-  pour(d.jeu, (k, j) => { if (!JEUX[k] || j.k !== k) return; if (k === 'ordre') { const x = ORDRES.find(o => JSON.stringify(o) === JSON.stringify(j.x)), m = l => l.map(e => x[2].find(y => y[0] === e[0])); if (!x) return; j = { ...j, x, c: m(j.c), o: m(j.o) }; } PAUSES.jeu[k] = j; });
+  pour(d.jeu, (k, j) => { if (!JEUX[k] || j.k !== k) return; if (k === 'ordre') { const x = ORDRES.find(o => JSON.stringify(o) === JSON.stringify(j.x)), m = l => l.map(e => x[2].find(y => y[0] === e[0])); if (!x) return; j = { ...j, x, c: m(j.c), o: m(j.o) }; } if (k === 'intrus') { const x = INTRUS.find(o => o.ex === j.x.ex), c = x && j.c.map(e => [...x.l, x.x].find(y => y.a === e.a)); if (!x || c.some(e => !e)) return; j = { ...j, x, c }; } PAUSES.jeu[k] = j; });
   try { localStorage.removeItem(CLE + '-serie'); } catch { /* stockage bloqué */ }
 }
 
