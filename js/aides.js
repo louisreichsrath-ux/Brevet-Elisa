@@ -59,10 +59,9 @@ const nombreDit = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]
 /* On montre toujours ce qui a été compris. C'est l'élève qui valide : une mauvaise écoute ne compte jamais comme une erreur. */
 function entendu(l) {
   if (!l.length) return micMsg('Je n’ai rien entendu. Réessaie.');
-  if (Q?.it && !Q.rep && Q.it.type === 'qcm') { const i = choixDit(l, Q.it.choix); if (i < 0) return micMsg('J’ai entendu « ' + l[0] + ' », mais je ne sais pas quelle réponse choisir. Dis « réponse A », B, C ou D.'); Q.voc = { i, it: Q.it }; rendu(true); micMsg('J’ai entendu « ' + l[0] + ' ». Si c’est bien ça, valide.'); return $('[data-act=vocok]')?.focus(); }
+  if (Q?.it && !Q.rep && Q.it.type === 'qcm') { const i = choixDit(l, Q.it.choix); if (i < 0) return micMsg('J’ai entendu « ' + l[0] + ' », mais je ne sais pas quelle réponse choisir. Dis « réponse A », B, C ou D.'); choisir(i); return micMsg('J’ai entendu « ' + l[0] + ' ». Si c’est bien ça, valide.'); }
   const c = $('#rep'), t = $('#txt'); if (c && !c.disabled) { c.value = /\d/.test(nombreDit(l[0])) ? nombreDit(l[0]) : l[0]; micMsg('J’ai entendu « ' + l[0] + ' ». Corrige si besoin, puis valide.'); c.focus(); } else if (t && !t.disabled) { t.value = (t.value ? t.value.trimEnd() + ' ' : '') + l[0]; micMsg('C’est ajouté. Relis et corrige si besoin.'); }
 }
-A.vocok = () => { const v = Q?.voc; if (!v || v.it !== Q.it || Q.rep) return; Q.voc = null; repondre(Q.it.choix[v.i] === Q.it.bon ? 1 : 0, { i: v.i }); };
 
 /* Aide de chaque page : une phrase ou deux, repliable, et désactivable dans Réglages. */
 const AIDES = {
@@ -71,15 +70,16 @@ const AIDES = {
   nouveau: 'Coche ce que tu viens de voir en classe. Quelques questions vérifient ensuite que c’est bien compris.',
   evaluer: 'Choisis une matière. Réponds sans chercher ailleurs, même si tu hésites.',
   reviser: 'Choisis selon le temps que tu as.',
-  autrement: 'Tes erreurs, les fiches résumés, ton calendrier, l’oral, et des petits jeux pour faire une pause utile.',
+  autrement: 'Tes erreurs, tes révisions, les fiches résumés, ton calendrier, l’oral, et des petits jeux pour faire une pause utile.',
   videos: 'Choisis une matière, puis touche un chapitre pour voir ses vidéos et ses cours. Ils s’ouvrent en dehors de l’application.',
   ch: 'Suis les étapes dans l’ordre : la fiche, le QCM, puis les exercices. Tu peux refaire le QCM : les questions changent.',
   fiche: 'Lis l’essentiel, puis l’exemple. Le piège est l’erreur la plus fréquente à éviter.',
   exos: 'Essaie d’abord sans l’indice. Pour les réponses rédigées, la grille te dit quoi améliorer.',
   erreurs: 'Tes questions ratées reviennent le lendemain, puis 3 jours et 7 jours après. Elles partent quand tu les réussis.',
+  revisions: 'Après une erreur, le rappel du cours est gardé ici, par matière et par chapitre. Touche « Je sais » quand tu l’as retenu.',
   automatismes: 'Des calculs rapides, de tête ou au brouillon, comme dans la première partie de l’épreuve de maths, où la calculatrice est interdite. Dans les autres séries de maths, tu as une calculatrice quand il en faut une.',
   intensif: 'Chaque bonne réponse d’une mission ajoute une brique à ta tour. Une mission mélange calculs rapides et chapitres fragiles.',
-  resumes: 'À lire avant une série ou un contrôle. Au brevet, aucune fiche n’est autorisée : elles ne s’ouvrent donc pas pendant les questions.',
+  resumes: 'À lire avant une série ou un contrôle. Au brevet, aucune fiche n’est autorisée : elles ne s’ouvrent donc qu’après ta réponse.',
   resume: 'Lis une ligne, cache-la, puis redis-la. Pour les explications et l’exemple, ouvre la fiche complète.',
   schemas: 'Choisis un dessin. Il montre seulement les chapitres que tu as cochés.',
   schema: 'Choisis la légende du numéro en couleur. Tu peux toucher un autre numéro sur le dessin.',
@@ -102,8 +102,8 @@ const TUTO = [
   ['ok', '1. Coche ce que tu as vu', 'Dans Matières, coche les chapitres vus en classe. Je ne te questionne que sur ceux-là. Plus tard, touche « J’ai vu un nouveau chapitre » pour en ajouter.', 'list'],
   ['ok', '2. Fais une petite évaluation', 'Dix questions au maximum par matière. Ce n’est pas une note : c’est pour savoir par où commencer.', 'check'],
   ['ok', '3. Révise selon ton temps', 'Dans Réviser, choisis 5 minutes, 30 minutes ou une heure. Tu peux aussi ouvrir un chapitre : la fiche, le QCM, puis les exercices. À la fin d’un QCM, « Faire une autre série » te donne d’autres questions.', 'book'],
-  ['hm', '4. Aide-toi pendant les questions', 'Un indice, une calculatrice ou un brouillon s’affichent quand ils sont utiles. Tu dois t’arrêter ? Tu pourras reprendre plus tard au même endroit.', 'calc'],
-  ['ok', '5. Révise autrement', 'Dans Autrement, tes erreurs reviennent jusqu’à ce que tu les réussisses. Tu y trouves aussi les fiches résumés, ton calendrier, l’oral et des mini-jeux. L’onglet Vidéos complète tes fiches.', 'bulb'],
+  ['hm', '4. Aide-toi pendant les questions', 'Choisis ta réponse, puis touche « Valider » : avant, tu peux changer d’avis. Un indice, une calculatrice ou un brouillon s’affichent quand ils sont utiles. Tu peux t’arrêter et reprendre plus tard.', 'calc'],
+  ['ok', '5. Révise autrement', 'Dans Autrement, tes erreurs reviennent jusqu’à ce que tu les réussisses, et « Mes révisions » garde le rappel du cours de chacune. Tu y trouves aussi les fiches résumés, ton calendrier, l’oral et des mini-jeux. L’onglet Vidéos complète tes fiches.', 'bulb'],
   ['ok', '6. Entraîne-toi en vrai', 'Dans Brevet, les épreuves sont chronométrées et notées comme à l’examen. Commence par la première marche.', 'clock'],
   ['ok', '7. Regarde tes progrès', 'Dans Progrès, ton radar et ta courbe avancent avec toi. « Je suis prête » s’affiche quand une matière est solide.', 'bars'],
   ['wow', '8. Règle l’application à ton goût', 'Balaye la page pour changer d’onglet. Tu peux masquer ou déplacer la barre. Dans Réglages, choisis la lecture à voix haute, la réponse orale ou l’écran allumé.', 'gear']];

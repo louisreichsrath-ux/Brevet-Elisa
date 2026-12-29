@@ -27,8 +27,7 @@ A.grok = () => { const g = grille(X.id, X.i); if (X.r.fini) return; X.r.fini = 1
 const CAUSES = { s: 'Je ne savais pas', l: 'J’ai mal lu', c: 'Erreur de calcul' };
 function cause(ch, num) {
   const l = S.log[S.log.length - 1]; if (!l || l.c !== ch) return ''; const m = CH[ch]?.mat, ks = Object.keys(CAUSES).filter(k => k !== 'c' || num || m === 'maths' || m === 'pc');
-  /* Pendant une série, aucun lien vers une fiche : au brevet, elles ne sont pas autorisées. Le bilan propose de les relire. */
-  const CONS = { s: 'Ça s’apprend. À la fin, tu pourras relire la fiche « ' + CH[ch].nom + ' ».', l: 'Le réflexe : relire la question et repérer le verbe, puis les petits mots comme « ne… pas » ou « au moins ».', c: 'Le réflexe : poser le calcul étape par étape, puis vérifier l’ordre de grandeur.' }[l.w];
+  const CONS = { s: 'Ça s’apprend. Relis le rappel et la fiche « ' + CH[ch].nom + ' ».', l: 'Le réflexe : relire la question et repérer le verbe, puis les petits mots comme « ne… pas » ou « au moins ».', c: 'Le réflexe : poser le calcul étape par étape, puis vérifier l’ordre de grandeur.' }[l.w];
   return `<section class="cause"><p><b>Qu’est-ce qui s’est passé ?</b> <small>Facultatif</small></p><div class="row wrap">${ks.map(k => `<button class="jr" data-act="cause" data-k="${k}" aria-pressed="${l.w === k}">${CAUSES[k]}</button>`).join('')}</div>${CONS ? `<p role="status">${CONS}</p>` : ''}</section>`;
 }
 A.cause = e => { const l = S.log[S.log.length - 1], k = e.dataset.k; if (l.w === k) delete l.w; else l.w = k; save(); rendu(true); };
@@ -45,16 +44,17 @@ let Z = null;
 V.schema = n => {
   const s = SCHEMAS[n]; if (!s) return V.schemas(); if (Z?.n !== +n) Z = PAUSES.sch[n] ||= { n: +n, t: s[2], i: 0, ok: {}, err: {}, non: [], ch: melange([...s[4].map(p => p[2]), ...s[5]]) };
   Z.le = Date.now(); const id = s[0], fini = Object.keys(Z.ok).length === s[4].length; if (fini) delete PAUSES.sch[n]; const nb1 = s[4].filter((_, i) => !Z.err[i]).length, pris = s[4].filter((_, i) => Z.ok[i]).map(p => p[2]);
-  return { c: CH[id].mat, haut: barre('ch/' + id, s[2], Object.keys(Z.ok).length + ' sur ' + s[4].length), h: `<div class="etroit"><section class="card">${dessin(s, Z.ok, Z.i)}</section>${fini ? dit(`${nb1} du premier coup sur ${s[4].length}. ${nb1 === s[4].length ? 'Superbe !' : 'Refais-le demain de mémoire, tu verras la différence.'}`, nb1 === s[4].length ? 'wow' : 'ok') + `<section class="card"><h2>Le schéma complet</h2>${legende(s)}</section>${lien('ch/' + id, 'Retour au chapitre')}<button class="lienb" data-act="schr">Recommencer ce schéma</button>` : `<h2 class="quest">Quelle est la légende du numéro ${Z.i + 1} ?</h2><div class="choix">${Z.ch.filter(c => !pris.includes(c)).map(c => `<button data-act="schc" data-l="${esc(c)}" ${Z.non.includes(c) ? 'disabled class="ko"' : ''}><span>${c}</span></button>`).join('')}</div><p class="info" role="status">${Z.msg || 'Touche un autre numéro sur le dessin pour changer de légende.'}</p>`}<button class="lienb" data-act="signaler" data-q="schéma ${esc(s[2])}">Signaler ce schéma</button></div>` };
+  return { c: CH[id].mat, haut: barre('ch/' + id, s[2], Object.keys(Z.ok).length + ' sur ' + s[4].length), h: `<div class="etroit"><section class="card">${dessin(s, Z.ok, Z.i)}</section>${fini ? dit(`${nb1} du premier coup sur ${s[4].length}. ${nb1 === s[4].length ? 'Superbe !' : 'Refais-le demain de mémoire, tu verras la différence.'}`, nb1 === s[4].length ? 'wow' : 'ok') + `<section class="card"><h2>Le schéma complet</h2>${legende(s)}</section>${lien('ch/' + id, 'Retour au chapitre')}<button class="lienb" data-act="schr">Recommencer ce schéma</button>` : `<h2 class="quest">Quelle est la légende du numéro ${Z.i + 1} ?</h2><div class="choix">${Z.ch.filter(c => !pris.includes(c)).map(c => `<button data-act="schc" data-l="${esc(c)}" ${Z.non.includes(c) ? 'disabled class="ko"' : `aria-pressed="${Z.sel === c}" class="${Z.sel === c ? 'sel' : ''}"`}><span>${c}</span></button>`).join('')}</div><button class="btn valider" data-act="schv" ${Z.sel ? '' : 'disabled'}>${Z.sel ? 'Valider' : 'Choisis une légende'}</button><p class="info" role="status">${Z.msg || 'Touche un autre numéro sur le dessin pour changer de légende.'}</p>`}<button class="lienb" data-act="signaler" data-q="schéma ${esc(s[2])}">Signaler ce schéma</button></div>` };
 };
-A.schp = e => { const i = +e.dataset.i; if (Z.ok[i]) return; Z.i = i; Z.non = []; Z.msg = ''; rendu(true); };
-A.schc = e => {
-  const s = SCHEMAS[Z.n], p = s[4][Z.i], l = e.dataset.l;
+A.schp = e => { const i = +e.dataset.i; if (Z.ok[i]) return; Z.i = i; Z.sel = null; Z.non = []; Z.msg = ''; rendu(true); };
+A.schc = e => { Z.sel = e.dataset.l; rendu(true); $('[data-act=schv]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+A.schv = () => {
+  const s = SCHEMAS[Z.n], p = s[4][Z.i], l = Z.sel; if (!l) return; Z.sel = null;
   if (l !== p[2]) { Z.err[Z.i] = 1; Z.non.push(l); const j = s[4].findIndex(x => x[2] === l); Z.msg = j >= 0 ? `« ${l} » est bien sur le dessin, mais pas au numéro ${Z.i + 1}.` : `« ${l} » n’est pas sur ce dessin.`; return rendu(true); }
   Z.ok[Z.i] = 1; Z.non = []; Z.msg = `<b>${p[2]}.</b> ${fmt(p[3])}`; const n = s[4].length;
   if (Object.keys(Z.ok).length === n) noter({ ch: s[0], k: s[1] }, s[4].filter((_, i) => !Z.err[i]).length / n, 'schema');
   else do Z.i = (Z.i + 1) % n; while (Z.ok[Z.i]);
-  rendu(true);
+  rendu(true); scrollTo({ top: 0, behavior: 'smooth' });
 };
 A.schr = () => { delete PAUSES.sch[Z.n]; Z = null; rendu(); };
 V.schemas = () => {

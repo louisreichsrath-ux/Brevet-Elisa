@@ -1,6 +1,6 @@
 /* Navigation, événements, chronomètres, installation. */
 const TABS = [['matieres', 'Matières', 'list'], ['reviser', 'Réviser', 'book'], ['autrement', 'Autrement', 'bulb'], ['videos', 'Vidéos', 'lire'], ['brevet', 'Brevet', 'clock'], ['progres', 'Progrès', 'bars'], ['reglages', 'Réglages', 'gear']];
-const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'autrement', automatismes: 'autrement', intensif: 'autrement', calendrier: 'autrement', methode: 'autrement', oral: 'autrement', jeu: 'autrement', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', schema: 'autrement', schemas: 'autrement', resumes: 'autrement', resume: 'autrement', semaine: 'progres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
+const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'autrement', automatismes: 'autrement', intensif: 'autrement', calendrier: 'autrement', methode: 'autrement', oral: 'autrement', jeu: 'autrement', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', schema: 'autrement', schemas: 'autrement', resumes: 'autrement', resume: 'autrement', revisions: 'autrement', semaine: 'progres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
 function aller(h, remplace) { const u = '#/' + h; if (location.hash === u) return rendu(); if (remplace) { history.replaceState(null, '', u); rendu(); } else location.hash = u; }
 const LANCE = ['mini', 'flash', 'qcm', 'erreurs', 'evaluation', 'automatismes']; /* ces pages démarrent une série */
 alerteSauve = () => toast('Attention : tes réponses ne sont plus enregistrées sur cet appareil. Ouvre Réglages.', 9000);
@@ -43,7 +43,7 @@ A.symb = b => { const f = b.closest('form,.q'), c = dernier && f?.contains(derni
 /* Une seconde : chrono du quiz, de l'épreuve et de l'oral */
 let dern = Date.now();
 function tic() {
-  const c = $('#chrono'); if (c && Q?.fin) { const r = (Q.fin - Date.now()) / 1000; c.textContent = mmss(Math.max(0, r)); if (r <= 0 && !Q.rep) { Q.it = null; Q.termine = true; Q.onEnd?.(Q); rendu(); } }
+  const c = $('#chrono'); if (c && Q?.fin) { const r = (Q.fin - (gelee || Date.now())) / 1000; c.textContent = mmss(Math.max(0, r)); if (r <= 0 && !Q.rep && !gelee) { Q.it = null; Q.termine = true; Q.onEnd?.(Q); rendu(); } }
   const x = $('#xchrono'); if (x && E && st()?.etat === 'cours' && !st().pause) x.textContent = st().rest > 0 ? mmss(st().rest) : 'Temps écoulé';
   const o = $('#otemps'); if (o && O.t) { const s = (Date.now() - O.t) / 1000; o.textContent = mmss(s); o.classList.toggle('trop', s > 300); }
 }

@@ -11,6 +11,7 @@ vm.runInContext(`(() => {
     ok(d.qcm.length - (['classes', 'valeurs', 'vocab'].includes(id) ? 1 : 0) >= ({ maths: 24, svt: 24, fr: 25, hg: 20, pc: 20 }[CH[id].mat] || 16), 'nombre de questions ' + id);
     ok(d.exos.length >= (['maths', 'svt', 'fr'].includes(CH[id].mat) ? 5 : 4), 'nombre d’exercices ' + id + ' ' + d.exos.length);
     { const q = d.qcm.filter(q => typeof q !== 'function').map(q => q[1] + q[2]); ok(new Set(q).size === q.length, 'question en double ' + id); }
+    d.qcm.forEach((_, i) => { const it = item(id, i), k = cleRappel(it); ok(k && texteRappel(id, k), 'rappel du cours ' + it.id); });
     d.exos.forEach((e, i) => { const g = GRILLES[id + ':' + i]; ok(e[2] ? !g : g?.length >= 3 && g.every(x => x.split('|').length === 2 && x.split('|').every(Boolean)), 'grille ' + id + ' ' + i); });
     d.exos.forEach((e, i) => { ok(A[e[0]] && e[3], 'exo ' + id + ' ' + i); if (e[2]) e[2].forEach(r => ok(compare(r, e[2]) === 'oui', 'réponse refusée ' + id + ' ' + r)); }); }
   for (const id in CONTENU) { const l = LIENS[id]; ok(l && l.v.length && l.c.length, 'liens absents ' + id); l?.v.forEach(v => ok(/^[\\w-]{11}$/.test(v[0]) && v[1] && v[2], 'vidéo ' + id)); l?.c.forEach(c => ok(/^https:\\/\\/[^\\s"<>]+$/.test(c[0]) && c[1] && c[2], 'cours ' + id)); }

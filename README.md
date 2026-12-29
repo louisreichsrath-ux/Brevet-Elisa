@@ -5,6 +5,8 @@ Application web de révision du brevet 2027 (DNB, série générale), pour un us
 - **Matières** : cocher les chapitres déjà vus en classe, voir la part du programme vue, puis faire une courte évaluation de départ. Un bouton ajoute les nouveaux chapitres.
 - **Réviser** : Flash (5 ou 10 min), séance (30 min ou 1 h), chapitres.
 - **Réviser autrement** (onglet « Autrement ») : « Mes erreurs », automatismes, maths intensif, calendrier, méthode, schémas, oral, bilan de la semaine. Trois mini-jeux non notés : le compte est bon, l’intrus, dans l’ordre (`js/jeux.js`). L’intrus se joue avec 112 dessins faits pour l’application (`content/intrus.js`).
+- **Valider** : un appui choisit une réponse, « Valider » la compte. Après une erreur, un rappel du cours s’affiche avec la fiche, qui s’ouvre par-dessus la question. Pendant une évaluation, ces rappels attendent le bilan ; dans un brevet blanc, la correction.
+- **Mes révisions** (`js/revisions.js`, dans « Autrement ») : ces rappels, par matière et par chapitre, sans doublon. Ils sont choisis d’après les mots communs entre la question et la fiche (`cleRappel`, `js/moteur.js`) et enregistrés dans `S.rev`. Ne pas changer l’ordre des lignes d’une fiche : les rappels pointent vers leur numéro.
 - **Activités en pause** (`js/reprise.js`) : séries, évaluations, exercices, schémas, mini-jeux, séance et brevets blancs se reprennent, même après la fermeture de l’application. Une carte « En pause » le propose.
 - **Balayer** à gauche ou à droite change d’onglet, sauf pendant une activité (`js/onglets.js`).
 - **Vidéos** : les vidéos et les cours gratuits, par matière et par chapitre. Ces médias sont indépendants, proposés en complément, ni relus ni validés sur le plan pédagogique.

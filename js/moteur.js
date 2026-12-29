@@ -1,6 +1,6 @@
 /* Données de l'élève (gardées sur l'appareil), niveaux, choix des questions, calendrier. */
 const CLE = 'brevet-v1';
-const VIDE = () => ({ seen: {}, log: [], err: {}, niv: {}, et: {}, exam: {}, notes: {}, diag: {}, plan: null, tour: { b: 0, m: 0 }, rep: [], pref: { cible: '', jours: [1, 3, 6], min: 30 }, seance: null, oral: {} });
+const VIDE = () => ({ seen: {}, log: [], err: {}, niv: {}, et: {}, exam: {}, notes: {}, diag: {}, plan: null, tour: { b: 0, m: 0 }, rep: [], pref: { cible: '', jours: [1, 3, 6], min: 30 }, seance: null, oral: {}, rev: {} });
 let S = VIDE(), saveOK = true, alerteSauve = null; /* alerteSauve : prévient dès que la sauvegarde se bloque (app.js) */
 try { S = { ...S, ...JSON.parse(localStorage.getItem(CLE) || '{}') }; } catch { saveOK = false; }
 /* Un champ abîmé reprend sa valeur vide, sans bloquer l'application ni toucher aux autres. Les données d'origine sont copiées avant. */
@@ -37,8 +37,36 @@ function noter(it, score, src) {
     if (score < .5) S.err[it.id] = { d: plusJours(jour(), 1), n: 0 };
     else if (e && score >= .75 && e.d <= jour()) { if (e.n >= 2) delete S.err[it.id]; else S.err[it.id] = { d: plusJours(jour(), [3, 7][e.n]), n: e.n + 1 }; }
   }
+  if (score < .5) garderRappel(it); else if (it.id && score >= .75) rappelsSus(it.ch);
   save();
 }
+/* Rappel du cours après une erreur : la ligne de la fiche la plus proche de la question, d'après les mots en commun.
+   Sans ligne assez proche : l'indice de la question en sciences, sinon la question elle-même avec sa réponse. */
+const OUTILS = new Set('avec dans pour plus sans cette sont être etre leur leurs elle elles nous vous tout tous toute toutes comme quand quel quelle quels quelles entre fait faire peut chaque meme aussi autre autres donc dont mais alors ainsi tres moins apres avant deux trois quatre question phrase texte reponse bonne quoi celle celui ceux lors vers sous est une des les par pas que qui sur aux son ses ont'.split(' '));
+const motsDe = t => [...new Set((String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z]{3,}/g) || []).filter(m => !OUTILS.has(m)).map(m => m.length > 5 ? m.replace(/(es|s|e|x|ent|er|ee|ees)$/, '').slice(0, 7) : m.replace(/s$/, '')))];
+function cleRappel(it) {
+  const d = CONTENU[it.ch]; if (!d) return null; const L = [...d.e.map((t, i) => ['e' + i, t]), ['p', d.p]].map(([k, t]) => ({ k, m: motsDe(t) })), df = {}; L.forEach(l => l.m.forEach(m => { df[m] = (df[m] || 0) + 1; }));
+  const B = motsDe(it.type === 'qcm' ? it.bon : ''), q = motsDe(it.q), x = motsDe(it.exp), n = m => (B.includes(m) ? 2 : 0) + (q.includes(m) ? 1 : 0) + (x.includes(m) ? 1 : 0);
+  L.forEach(l => { l.s = l.m.reduce((a, m) => a + Math.log(1 + L.length / df[m]) * n(m), 0) / Math.sqrt(l.m.length + 4); }); L.sort((a, b) => b.s - a.s);
+  const i = String(it.id || '').split(':')[1]; if (L[0].s >= 1.5) return L[0].k; if (it.g != null && INDICES.auto[it.g]) return 'a' + it.g; if (i && INDICES[it.ch]?.[i]) return 'i' + i; return i ? 'q' + i : it.rx || null;
+}
+/* Texte d'un rappel. « court » : sans la question, quand elle est déjà affichée. */
+function texteRappel(ch, k, court) {
+  const d = CONTENU[ch], n = +k.slice(1); if (!d) return ''; if (k === 'p') return d.p;
+  if (k[0] === 'e') return d.e[n] || ''; if (k[0] === 'a') return INDICES.auto[n] || ''; if (k[0] === 'i') return INDICES[ch]?.[n] || '';
+  if (k[0] === 'x') { const e = d.exos[n]; return !e || court ? '' : e[1] + '\n' + e[3]; }
+  if (k[0] === 'q') { const x = court ? null : item(ch, n); return x ? x.q + '\n**' + x.bon + '**. ' + x.exp : ''; } return '';
+}
+/* Révisions : S.rev[chapitre][rappel] = { d: dernière erreur, n: nombre d'erreurs, q: questions ratées, ok: 1 si c'est su }. Un rappel n'est gardé qu'une fois. */
+function garderRappel(it, d = Date.now()) {
+  const k = cleRappel(it); if (!k) return null; const R = (S.rev[it.ch] ||= {}), e = R[k] ||= { d, n: 0, q: [] }; e.d = d; e.n++; delete e.ok;
+  if (it.id) { const i = +it.id.split(':')[1]; if (!e.q.includes(i)) e.q.push(i); } return k;
+}
+/* Quand toutes les questions d'un rappel sont sorties de « Mes erreurs », il passe dans « Je sais ». */
+const rappelsSus = ch => Object.values(S.rev[ch] || {}).forEach(e => { if (e.q.length && !e.q.some(i => S.err[ch + ':' + i])) e.ok = 1; });
+/* Les erreurs déjà en attente, d'avant cette version, ont elles aussi leur rappel. */
+const completerRappels = () => { let n = 0; Object.keys(S.err).forEach(id => { const [c, i] = id.split(':'); if (Object.values(S.rev[c] || {}).some(e => e.q.includes(+i))) return; const it = itemId(id); if (it && garderRappel(it, S.log.findLast?.(l => l.c === c && l.i === +i)?.d || Date.now())) n++; }); if (n) save(); };
+const rappelsARevoir = m => Object.keys(S.rev).filter(c => CONTENU[c] && (!m || CH[c].mat === m)).reduce((a, c) => a + Object.entries(S.rev[c]).filter(([k, e]) => !e.ok && texteRappel(c, k)).length, 0);
 const moy = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 const matLog = m => S.log.filter(l => l.c && CH[l.c]?.mat === m);
 const maitrise = id => { const a = S.log.filter(l => l.c === id).slice(-8); return a.length ? moy(a.map(l => l.s)) : null; };

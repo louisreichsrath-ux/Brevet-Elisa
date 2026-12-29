@@ -29,7 +29,7 @@ let n = 0, ko = 0, titre = ''; const ok = (c, t) => { n++; if (!c) { ko++; conso
         PAUSES.series.length = 0; Q = null; location.hash = '#/qcm/' + id; await att(25);
         for (let k = 0; Q && !Q.termine && k < 20; k++) {
           nb++; const b = document.querySelectorAll('.choix button'), juste = k % 3 > 0; if (b.length !== 4 || new Set(Q.it.choix).size !== 4) { pb.push('quatre choix différents ' + Q.it.id); break; }
-          b[Q.it.choix.findIndex(x => (x === Q.it.bon) === juste)].click(); if (!q('.cor.' + (juste ? 'ok' : 'ko'))) pb.push('correction absente ' + Q.it.id); lire(Q.it.id); q('[data-act=suite]').click();
+          b[Q.it.choix.findIndex(x => (x === Q.it.bon) === juste)].click(); if (q('.cor') || Q.rep) pb.push('réponse comptée sans validation ' + Q.it.id); q('[data-act=valider]').click(); if (!juste && !q('.rappel [data-act=fiche]')) pb.push('rappel absent ' + Q.it.id); if (!q('.cor.' + (juste ? 'ok' : 'ko'))) pb.push('correction absente ' + Q.it.id); lire(Q.it.id); q('[data-act=suite]').click();
         }
         if (!Q?.termine) pb.push('pas de bilan ' + id); lire('bilan ' + id); if (![...document.querySelectorAll('a')].some(a => a.textContent === 'Faire une autre série')) pb.push('autre série absente ' + id);
         PAUSES.exos = {}; X = null; location.hash = '#/exos/' + id; await att(25);
@@ -68,7 +68,7 @@ let n = 0, ko = 0, titre = ''; const ok = (c, t) => { n++; if (!c) { ko++; conso
 
   for (const w of [320, 360, 1280]) await partie(`Toutes les pages à ${w} pixels de large`, async () => {
     const p = await ouvrir({ viewport: { width: w, height: 740 } }); await tout(p);
-    const H = await p.evaluate(court => [...TABS.map(t => t[0]), 'evaluer', 'oral', 'aide', 'semaine', 'jeux', 'schemas', ...Object.keys(MATIERES).flatMap(m => ['matiere/' + m, 'progres/' + m, 'resume/' + m, 'videos/' + m]), ...METHODES.map(m => 'methode/' + m.id), ...Object.keys(CH).filter((_, i) => !court || i % 4 === 0).flatMap(i => ['ch/' + i, 'fiche/' + i]), 'qcm/zzz', 'inconnu', '%E0%A4%A'], w !== 360);
+    const H = await p.evaluate(court => [...TABS.map(t => t[0]), 'evaluer', 'oral', 'aide', 'semaine', 'revisions', 'jeux', 'schemas', ...Object.keys(MATIERES).flatMap(m => ['matiere/' + m, 'progres/' + m, 'resume/' + m, 'videos/' + m]), ...METHODES.map(m => 'methode/' + m.id), ...Object.keys(CH).filter((_, i) => !court || i % 4 === 0).flatMap(i => ['ch/' + i, 'fiche/' + i]), 'qcm/zzz', 'inconnu', '%E0%A4%A'], w !== 360);
     for (const h of H) { await aller(p, h, 12); const t = await p.evaluate(() => ({ trop: document.documentElement.scrollWidth - innerWidth, x: /undefined|NaN|\[object/.test(document.querySelector('#app').textContent), v: document.querySelector('main')?.children.length })); ok(t.trop <= 0 && !t.x && t.v, h + ' ' + JSON.stringify(t)); }
     ok(await p.locator('#nav a:visible').count() === await p.evaluate(() => TABS.length), 'tous les onglets sont visibles'); await p.context().close();
   });
@@ -94,6 +94,20 @@ let n = 0, ko = 0, titre = ''; const ok = (c, t) => { n++; if (!c) { ko++; conso
     }
     await p.context().close();
     for (const v of ['{', 'null', '[]', '{"seen":5}', '{"log":{"a":1},"exam":null,"plan":"x"}']) { const q = await ouvrir({}, { f: v => localStorage.setItem('brevet-v1', v), a: v }); ok(await q.locator('main').count() === 1 && await q.evaluate(() => Array.isArray(S.log)), 'sauvegarde abîmée ' + v); await q.context().close(); }
+  });
+
+  await partie('Valider, rappel du cours et révisions', async () => {
+    const p = await ouvrir(); await tout(p); await aller(p, 'qcm/pythagore', 150); const ch = p.locator('.choix button');
+    ok(await p.locator('[data-act=valider]').isDisabled(), 'rien à valider au départ'); const faux = await p.evaluate(() => Q.it.choix.findIndex(x => x !== Q.it.bon)), bon = await p.evaluate(() => Q.it.choix.indexOf(Q.it.bon));
+    await ch.nth(bon).click(); await ch.nth(faux).click(); ok(await p.evaluate(() => S.log.length === 0 && !Q.rep), 'changer d’avis ne compte pas'); await p.click('[data-act=valider]'); ok(await p.evaluate(i => S.log.length === 1 && Q.rep.i === i, faux), 'le dernier choix compte une seule fois');
+    await p.click('.rappel [data-act=fiche]'); ok(await p.locator('dialog.vfiche[open]').count() === 1, 'la fiche s’ouvre après la réponse'); await p.click('dialog.vfiche > .btn'); await p.waitForTimeout(60); ok(!await p.locator('dialog').evaluateAll(l => l.some(d => d.open)) && await p.evaluate(() => Q.i === 1 && !!Q.rep) && await p.locator('[data-act=suite]').count() === 1, 'retour à la même question');
+    const e = await p.evaluate(() => Object.keys(S.rev.pythagore || {})); ok(e.length === 1, 'rappel enregistré'); await p.evaluate(() => { const it = Q.it; garderRappel(it); garderRappel(it); }); ok(await p.evaluate(() => Object.keys(S.rev.pythagore).length === 1 && Object.values(S.rev.pythagore)[0].n === 3), 'pas de doublon');
+    await aller(p, 'revisions', 100); ok(await p.locator('.rap').count() === 1, 'page Mes révisions'); await p.click('[data-act=rapok]'); await p.waitForTimeout(60); ok(await p.evaluate(() => rappelsARevoir()) === 0, '« Je sais »');
+    await p.evaluate(() => { S.rev = {}; S.err = { 'thales:1': { d: jour(), n: 0 } }; completerRappels(); }); ok(await p.evaluate(() => Object.values(S.rev.thales)[0].q[0]) === 1, 'une ancienne erreur a son rappel');
+    ok(await p.evaluate(() => { const N = nettoyer(JSON.parse(JSON.stringify(S))); return JSON.stringify(N.rev) === JSON.stringify(S.rev) && JSON.stringify(reunir(S, N).rev) === JSON.stringify(S.rev); }), 'révisions transférées sans doublon');
+    await p.evaluate(() => { PAUSES.series = []; Q = null; }); await aller(p, 'evaluation/maths', 150); await p.evaluate(() => { Q.voc = null; const b = document.querySelectorAll('.choix button'); b[Q.it.choix.findIndex(x => x !== Q.it.bon)].click(); document.querySelector('[data-act=valider]').click(); }); ok(await p.locator('.rappel').count() === 0, 'pas de fiche pendant une évaluation');
+    await aller(p, 'flash/5', 150); await p.evaluate(() => { while (Q.it.type !== 'qcm') { suivante(); } rendu(true); document.querySelectorAll('.choix button')[Q.it.choix.findIndex(x => x !== Q.it.bon)].click(); document.querySelector('[data-act=valider]').click(); }); const f0 = await p.evaluate(() => Q.fin - Date.now()); await p.click('.rappel [data-act=fiche]'); await p.waitForTimeout(1200); await p.keyboard.press('Escape'); await p.waitForTimeout(100); const f1 = await p.evaluate(() => Q.fin - Date.now()); ok(f0 - f1 < 900, 'le chronomètre attend pendant la fiche ' + (f0 - f1));
+    await p.context().close();
   });
 
   await partie('Tutoriel', async () => {

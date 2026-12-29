@@ -234,3 +234,6 @@ html{overscroll-behavior-x:none}.autres summary{font-weight:700}.autres .une{pad
 #toast{pointer-events:none}#toast :is(a,button){pointer-events:auto}
 .mince .eps a{flex-wrap:wrap}.mince .eps a span{min-width:0;overflow-wrap:anywhere}.mince .notes{grid-template-columns:minmax(0,1fr) 84px}.notes input{min-width:0}
 .tutom{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 14px}
+.valider{scroll-margin-bottom:84px}.btn.valider:disabled{background:var(--line);color:var(--sub);box-shadow:none}.choix.images .sel{border-color:var(--ink);background:#FFF3C4}
+.rappel{border-left:6px solid #FFC91F;gap:10px}.rappel h3{font-size:18px;display:flex;align-items:center;gap:8px}.vfiche>*+*{margin-top:12px}.vfiche>.btn{width:100%!important}
+.raps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}.rap{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.rap .row{justify-content:space-between}.rap small{color:var(--sub)}
