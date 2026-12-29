@@ -23,7 +23,7 @@ function retrouverSerie() {
     const suite = q.suite, orig = q.next; delete q.suite; q.next = () => suite.shift() || (q.total ? null : orig?.() || null); SERIE = q;
   } catch { /* série illisible : on l'oublie */ }
 }
-alerteSauve = () => toast('Attention : tes réponses ne sont plus enregistrées sur cet appareil. Ouvre Réglages.', 9000);
+alerteSauve = () => toast('Attention : tes réponses ne sont plus enregistrées sur cet appareil. Ouvre Réglages, avec la roue dentée en haut.', 9000);
 const enCours = () => Object.keys(S.exam).filter(k => S.exam[k].etat === 'cours' && trouveEp(k)[1]);
 function reprises(nom) {
   if (['quiz', 'epreuve', 'tuto', 'import'].includes(nom)) return '';
@@ -54,7 +54,7 @@ function rendu(garde) {
 let tt; const toast = (t, ms = 3500) => { const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, ms); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && b.tagName !== 'FORM') A[b.dataset.act]?.(b); });
 document.addEventListener('submit', e => { const f = e.target; if (f.dataset.act) { e.preventDefault(); A[f.dataset.act](f); } });
-document.addEventListener('input', e => { const r = e.target.dataset.rep; if (r && E) { st().rep[r] = e.target.value; clearTimeout(document._s); document._s = setTimeout(save, 400); } });
+document.addEventListener('input', e => { const r = e.target.dataset.rep; if (r && E) { st().rep[r] = e.target.value; clearTimeout(document._s); document._s = setTimeout(save, 400); } const o = e.target.dataset.oral; if (o) { S.oral[o] = e.target.value.slice(0, 200); clearTimeout(document._s); document._s = setTimeout(save, 400); } });
 document.addEventListener('focusout', e => { if (e.target.dataset?.rep && E) save(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { save(); garderSerie(); } else try { localStorage.removeItem(CLE_SERIE); } catch { /* stockage bloqué */ } });
 document.addEventListener('change', e => { const c = e.target.dataset.chg; if (c === 'cible') { S.pref.cible = e.target.value; save(); } if (c === 'pdf' && e.target.files[0]) lirePdf(e.target.files[0]); if (c === 'imp' && e.target.files[0]) { lireImport(e.target.files[0]); e.target.value = ''; } if (c === 'heure' && e.target.value) { S.pref.heure = e.target.value; save(); } });
 /* Courbe : le point le plus proche du doigt ou de la souris affiche sa valeur. */

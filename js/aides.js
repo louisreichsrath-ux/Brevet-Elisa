@@ -102,13 +102,13 @@ const TUTO = [
   ['hm', '4. Tes erreurs t’aident', 'Une question ratée revient le lendemain, puis quelques jours après. Quand tu la réussis plusieurs fois, elle disparaît.', 'loop'],
   ['ok', '5. Entraîne-toi en vrai', 'Dans Brevet blanc, les épreuves sont chronométrées et notées comme à l’examen. Commence par la première marche.', 'clock'],
   ['ok', '6. Regarde tes progrès', 'Dans Progrès, ton radar et ta courbe avancent avec toi. « Je suis prête » s’affiche quand une matière est solide.', 'bars'],
-  ['wow', '7. À toi de jouer', 'Active « Lecture à voix haute », en bas de l’écran, pour entendre les questions. Dans Réglages, tu peux aussi répondre à voix haute et couper les aides.', 'son']];
+  ['wow', '7. À toi de jouer', 'Active « Lecture à voix haute », en bas de l’écran, pour entendre les questions. Dans Réglages (la roue dentée en haut), tu peux aussi répondre à voix haute et couper les aides.', 'son']];
 V.tuto = n => {
   const i = Math.min(TUTO.length - 1, Math.max(0, +n || 0)), [m, t, x, p] = TUTO[i], fin = i === TUTO.length - 1;
   return { c: 'jaune', tab: 'reglages', haut: barre(i ? 'tuto/' + (i - 1) : 'matieres', 'Découvrir l’application', (i + 1) + ' sur ' + TUTO.length, `<div class="pts" aria-hidden="true">${TUTO.map((_, j) => `<i class="${j <= i ? 'ok' : ''}"></i>`).join('')}</div>`), h: `<div class="etroit tuto">${baghera(170, m)}<h2>${p ? ic(p, 26) + ' ' : ''}${t}</h2><p>${x}</p>${fin ? '<button class="btn" data-act="tutofin">C’est parti !</button>' : lien('tuto/' + (i + 1), 'Suivant')}${fin ? '' : '<button class="lienb" data-act="tutofin">Passer le tutoriel</button>'}</div>` };
 };
 A.tutofin = () => { S.pref.tuto = 1; save(); aller('matieres'); };
-A.tutonon = () => { S.pref.tuto = 1; save(); rendu(true); toast('Tu le retrouveras dans Réglages.'); };
+A.tutonon = () => { S.pref.tuto = 1; save(); rendu(true); toast('Tu le retrouveras dans Réglages, avec la roue dentée en haut.'); };
 const inviteTuto = () => S.pref.tuto ? '' : `<section class="card tutoi"><h2>Première visite ?</h2><p>Je te montre l’application en une minute.</p><a class="btn" href="#/tuto">Voir le tutoriel</a><button class="lienb" data-act="tutonon">Non merci</button></section>`;
 
 /* Réglages : interrupteurs */
