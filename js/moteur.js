@@ -49,7 +49,7 @@ const axeQ = q => q.k || q[0];
 const item = (id, i) => { let q = CONTENU[id]?.qcm[i]; if (typeof q === 'function') q = q(); return q && { id: id + ':' + i, ch: id, k: q[0], q: q[1], bon: q[2], choix: melange(q.slice(2, 6)), exp: q[6], n: +NIVEAUX[id][i], type: 'qcm' }; };
 const itemId = s => { const [c, i] = s.split(':'); return CONTENU[c] && !i.startsWith('e') ? item(c, +i) : null; };
 const items = id => (CONTENU[id]?.qcm || []).map((_, i) => item(id, i));
-const auto = (g) => { const [c, n, k, f] = g, [q, r, e, u] = f(); return { ch: c, k, n, q, rep: r, exp: e, u, type: 'num' }; };
+const auto = (g) => { const [c, n, k, f] = g, [q, r, e, u] = f(); return { g: AUTOS.indexOf(g), ch: c, k, n, q, rep: r, exp: e, u, type: 'num' }; };
 function autos(n, chs) { let l = AUTOS.filter(a => !chs || chs.includes(a[0])); if (!l.length) return []; const out = []; while (out.length < n) out.push(...melange(l)); return out.slice(0, n).map(auto); }
 /* File adaptative : la question suivante est celle dont le niveau est le plus proche du niveau actuel du chapitre. */
 function fileAdapt(chs, n) {

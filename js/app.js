@@ -1,6 +1,6 @@
 /* Navigation, événements, chronomètres, installation. */
 const TABS = [['matieres', 'Matières', 'list'], ['reviser', 'Réviser', 'book'], ['autrement', 'Autrement', 'bulb'], ['videos', 'Vidéos', 'lire'], ['brevet', 'Brevet', 'clock'], ['progres', 'Progrès', 'bars'], ['reglages', 'Réglages', 'gear']];
-const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'autrement', automatismes: 'autrement', intensif: 'autrement', calendrier: 'autrement', methode: 'autrement', oral: 'autrement', jeu: 'autrement', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', schema: 'autrement', schemas: 'autrement', semaine: 'progres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
+const DE = { flash: 'reviser', quiz: 'reviser', ch: 'reviser', fiche: 'reviser', qcm: 'reviser', exos: 'reviser', seance: 'reviser', erreurs: 'autrement', automatismes: 'autrement', intensif: 'autrement', calendrier: 'autrement', methode: 'autrement', oral: 'autrement', jeu: 'autrement', evaluation: 'matieres', evaluer: 'matieres', nouveau: 'matieres', mini: 'matieres', schema: 'autrement', schemas: 'autrement', resumes: 'autrement', resume: 'autrement', semaine: 'progres', matiere: 'matieres', aide: 'reglages', tuto: 'reglages', epreuve: 'brevet', profil: 'progres' };
 function aller(h, remplace) { const u = '#/' + h; if (location.hash === u) return rendu(); if (remplace) { history.replaceState(null, '', u); rendu(); } else location.hash = u; }
 const LANCE = ['mini', 'flash', 'qcm', 'erreurs', 'evaluation', 'automatismes']; /* ces pages démarrent une série */
 alerteSauve = () => toast('Attention : tes réponses ne sont plus enregistrées sur cet appareil. Ouvre Réglages.', 9000);
@@ -38,7 +38,7 @@ document.addEventListener('pointermove', survol); document.addEventListener('poi
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('input,textarea,select,dialog') || !Q?.it || Q.rep || Q.it.type !== 'qcm') return; const k = e.key.toLowerCase(), i = Math.max('abcd'.indexOf(k), '1234'.indexOf(k)), b = i >= 0 && k.length === 1 && document.querySelectorAll('.choix button')[i]; if (b) { e.preventDefault(); b.click(); } });
 /* Barre de symboles : le clavier du téléphone reste ouvert et le signe s'ajoute à l'endroit du curseur. */
 document.addEventListener('pointerdown', e => { if (e.target.closest('.symb button')) e.preventDefault(); });
-let dernier = null; document.addEventListener('focusin', e => { if (e.target.matches('#br,input')) dernier = e.target; });
+let dernier = null; document.addEventListener('focusin', e => { if (e.target.matches('#br,input,textarea[data-rep]')) dernier = e.target; });
 A.symb = b => { const f = b.closest('form,.q'), c = dernier && f?.contains(dernier) ? dernier : f?.querySelector('input'); if (!c || c.disabled) return; if (document.activeElement !== c) c.focus({ preventScroll: true }); c.setRangeText(b.dataset.s, c.selectionStart, c.selectionEnd, 'end'); c.dispatchEvent(new Event('input', { bubbles: true })); };
 /* Une seconde : chrono du quiz, de l'épreuve et de l'oral */
 let dern = Date.now();
