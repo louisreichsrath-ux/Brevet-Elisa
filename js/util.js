@@ -19,8 +19,19 @@ function valeur(e, x) {
   if (!/^[\dx+\-*/().]+$/.test(e)) return NaN;
   try { return Function('x', '"use strict";return ' + e.replace(/x/g, '(x)').replace(/^-\(x\)\*\*/, '-1*(x)**'))(x); } catch { return NaN; }
 }
-/* Renvoie 'oui', 'presque' (bonne valeur, écriture à revoir) ou 'non'. */
+/* Un raisonnement écrit dans la case (« 8² + 15² = 289, la racine carrée est 17 ») compte juste si son dernier résultat est la réponse. Le bon nombre cité ailleurs ne suffit pas. */
 function compare(rep, attendu) {
+  const r = comparer(rep, attendu); if (r === 'oui') return r;
+  const s = String(rep).trim().replace(/[\s.;!]+$/, ''), seul = !attendu.f && attendu.every(a => !/[a-zà-ÿ=]/i.test(a)), eg = s.match(/^(.*)[=≈]([^=≈]+)$/s);
+  if (eg) { /* le membre de gauche ne doit pas être une équation à résoudre (2x = 5) ni un carré (BC² = 17) */
+    const g = eg[1].trim().split(/[=≈,;]|\s(?=\D*$)/).pop().trim(); if (seul && (/\d\s*[a-z]$|^[a-z]\s*[-+−×*/]|[-+−×*/]\s*[a-z]$|[a-z]\)?\s*[²³]$/i.test(g) || /\d*[a-z]\s*[-+−]\s*\d+$/i.test(g))) return r;
+    if (comparer(eg[2], attendu) === 'oui') return 'oui';
+  }
+  const m = seul && s.match(/^(.*?)([-−]?\d[\d\s]*(?:[.,/]\d+)?\s*(?:[a-z°€%][a-z°/²³]{0,5})?)$/is);
+  return m && /(?:^|[\s,’'])(?:donc|est|sont|vaut|valent|fait|font|donne|trouve|mesure|égale?|réponse|résultat|hypoténuse|longueur|soit|obtien[st]|obtient|(?:\d.*racine\s+)carrée)(?:\s+(?:de|à|c[’']est|égale?\s+à))?\s*:?\s*$/is.test(m[1]) && comparer(m[2], attendu) === 'oui' ? 'oui' : r;
+}
+/* Renvoie 'oui', 'presque' (bonne valeur, écriture à revoir) ou 'non'. */
+function comparer(rep, attendu) {
   const u = norm(rep).replace(/^x=/, '').replace(/⁻\^?/g, '^-').replace(/^([-+]?[\d.]+)(km|m|kg|g|n)[.×]?(h|s|l|kg)\^?-1$/, '$1$2/$3').replace(/^([-+]?[\d.]+)g[.×]?cm\^?-3$/, '$1g/cm^3'); if (!u) return 'non';
   if (attendu.f) return attendu.f(u) ? 'oui' : 'non';
   let res = 'non';

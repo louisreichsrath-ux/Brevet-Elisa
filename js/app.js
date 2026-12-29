@@ -15,7 +15,7 @@ function rendu(garde) {
   app.innerHTML = v.haut + `<main id="contenu">${reprises(nom)}${aidePage(nom)}${v.h}</main>`;
   if (ouverts) app.querySelectorAll('details').forEach((d, i) => { if (ouverts[i] != null) d.open = ouverts[i]; });
   document.body.classList.toggle('seul', (nom === 'quiz' && !!Q?.it) || nom === 'exos' && !!X || (nom === 'epreuve' && !!E && st()?.etat === 'cours'));
-  placerBarre();
+  placerBarre(); if (!$('#calc').hidden && !$('[data-act=calc]')) A.calcx(); else if (!$('#calc').hidden) ecranCalc();
   $('#nav').innerHTML = `<span class="logo">${baghera(64)}<b>Objectif brevet</b></span>` + TABS.map(([h, t, i]) => `<a href="#/${h}" ${h === tab ? 'aria-current="page"' : ''}><span>${ic(i)}</span>${t}</a>`).join('');
   document.title = ($('h1', app)?.textContent || 'Révisions') + ' · Objectif brevet';
   const on = $('.onglet[aria-current]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - 60;
@@ -38,7 +38,8 @@ document.addEventListener('pointermove', survol); document.addEventListener('poi
 document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('input,textarea,select,dialog') || !Q?.it || Q.rep || Q.it.type !== 'qcm') return; const k = e.key.toLowerCase(), i = Math.max('abcd'.indexOf(k), '1234'.indexOf(k)), b = i >= 0 && k.length === 1 && document.querySelectorAll('.choix button')[i]; if (b) { e.preventDefault(); b.click(); } });
 /* Barre de symboles : le clavier du téléphone reste ouvert et le signe s'ajoute à l'endroit du curseur. */
 document.addEventListener('pointerdown', e => { if (e.target.closest('.symb button')) e.preventDefault(); });
-A.symb = b => { const c = b.closest('form,.q')?.querySelector('input'); if (!c || c.disabled) return; if (document.activeElement !== c) c.focus({ preventScroll: true }); c.setRangeText(b.dataset.s, c.selectionStart, c.selectionEnd, 'end'); c.dispatchEvent(new Event('input', { bubbles: true })); };
+let dernier = null; document.addEventListener('focusin', e => { if (e.target.matches('#br,input')) dernier = e.target; });
+A.symb = b => { const f = b.closest('form,.q'), c = dernier && f?.contains(dernier) ? dernier : f?.querySelector('input'); if (!c || c.disabled) return; if (document.activeElement !== c) c.focus({ preventScroll: true }); c.setRangeText(b.dataset.s, c.selectionStart, c.selectionEnd, 'end'); c.dispatchEvent(new Event('input', { bubbles: true })); };
 /* Une seconde : chrono du quiz, de l'épreuve et de l'oral */
 let dern = Date.now();
 function tic() {

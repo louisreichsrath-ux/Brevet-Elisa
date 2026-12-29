@@ -1,5 +1,6 @@
 /* Automatismes de maths : questions générées avec des nombres au hasard. La réponse est toujours calculée par le programme.
-   Format de la partie 1 du brevet 2027 : 6 points, 20 minutes, réponses courtes, sans calculatrice.
+   Format de la partie 1 du brevet 2027 : 6 points, 20 minutes, réponses courtes, sans calculatrice (BO spécial n° 4 du 17 septembre 2026).
+   Les nombres sont donc choisis pour un calcul de tête ou au brouillon : racines de carrés jusqu'à 144, divisions qui tombent juste.
    Chaque générateur renvoie [question, [réponses acceptées], explication, unité]. */
 (function () {
   const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), ch = a => a[r(0, a.length - 1)];
@@ -24,12 +25,12 @@
     ['proportion', 2, 'mo', () => { const p = ch([10, 20, 25, 30, 50]), q = r(2, 10) * 20, plus = Math.random() < .5; return ['Un article coûte ' + q + ' €. Son prix ' + (plus ? 'augmente' : 'baisse') + ' de ' + p + ' %. Nouveau prix ?', [n(q * (plus ? 100 + p : 100 - p) / 100)], (plus ? 'La hausse' : 'La baisse') + ' vaut ' + n(q * p / 100) + ' €. Nouveau prix : ' + n(q * (plus ? 100 + p : 100 - p) / 100) + ' €.', '€']; }],
     ['fonction', 1, 'ca', () => { const a = r(2, 6), b = r(1, 9), x = r(-5, 6); return ['f(x) = ' + a + 'x − ' + b + '. Calcule f(' + n(x) + ').', [String(a * x - b)], a + ' × (' + n(x) + ') − ' + b + ' = ' + n(a * x - b) + '.']; }],
     ['fonction', 3, 'ca', () => { const x = -r(2, 6), b = r(1, 9); return ['f(x) = x² + ' + b + '. Quelle est l’image de ' + n(x) + ' ?', [String(x * x + b)], '(' + n(x) + ')² = ' + x * x + ', puis ' + x * x + ' + ' + b + ' = ' + (x * x + b) + '.']; }],
-    ['vitesse', 2, 'ca', () => { const m = r(2, 10) * 5; return ['Convertis ' + n(m * 3.6) + ' km/h en m/s.', [String(m)], n(m * 3.6) + ' ÷ 3,6 = ' + m + '.', 'm/s']; }],
+    ['vitesse', 2, 'ca', () => { const m = r(1, 6) * 5; return ['Convertis ' + n(m * 3.6) + ' km/h en m/s.', [String(m)], n(m * 3.6) + ' ÷ 3,6 = ' + m + '.', 'm/s']; }],
     ['vitesse', 1, 'ca', () => { const h = r(1, 3), q = ch([15, 30, 45]); return ['Écris ' + h + ' h ' + q + ' min en heures, en écriture décimale.', [n(h + q / 60)], q + ' min = ' + n(q / 60) + ' h, donc ' + n(h + q / 60) + ' h.', 'h']; }],
     ['volumes', 1, 'ca', () => { const b = r(3, 12), h = r(1, 6) * 2; return ['Aire d’un triangle de base ' + b + ' cm et de hauteur ' + h + ' cm ?', [String(b * h / 2)], b + ' × ' + h + ' ÷ 2 = ' + b * h / 2 + '.', 'cm²']; }],
     ['echelle', 2, 'ra', () => { const k = r(2, 5), a = r(2, 9); return ['On multiplie les longueurs d’une figure par ' + k + '. Son aire était de ' + a + ' cm². Nouvelle aire ?', [String(a * k * k)], 'L’aire est multipliée par ' + k + '² = ' + k * k + ' : ' + a * k * k + ' cm².', 'cm²']; }],
     ['angles', 1, 'ra', () => { const a = r(4, 14) * 5, b = r(4, 14) * 5; return ['Un triangle a deux angles de ' + a + '° et ' + b + '°. Combien mesure le troisième ?', [String(180 - a - b)], '180 − ' + a + ' − ' + b + ' = ' + (180 - a - b) + '.', '°']; }],
-    ['pythagore', 2, 'ca', () => { const t = ch([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]); return ['Un triangle rectangle a deux côtés de l’angle droit mesurant ' + t[0] + ' cm et ' + t[1] + ' cm. Combien mesure l’hypoténuse ?', [String(t[2])], t[0] + '² + ' + t[1] + '² = ' + t[2] * t[2] + ' et √' + t[2] * t[2] + ' = ' + t[2] + '.', 'cm']; }],
+    ['pythagore', 2, 'ca', () => { const t = ch([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10]]); return ['Un triangle rectangle a deux côtés de l’angle droit mesurant ' + t[0] + ' cm et ' + t[1] + ' cm. Combien mesure l’hypoténuse ?', [String(t[2])], t[0] + '² + ' + t[1] + '² = ' + t[2] * t[2] + ' et √' + t[2] * t[2] + ' = ' + t[2] + '.', 'cm']; }],
     ['thales', 2, 'ca', () => { const k = r(2, 5), a = r(2, 6), b = r(2, 8); return ['(BC) // (DE), B sur [AD], C sur [AE]. AB = ' + a + ', AD = ' + a * k + ' et BC = ' + b + '. Combien vaut DE ?', [String(b * k)], 'Le grand triangle est ' + k + ' fois plus grand : ' + b + ' × ' + k + ' = ' + b * k + '.']; }],
     ['scratch', 2, 'ch', () => { const a = r(1, 9), k = r(3, 6), p = r(2, 7); return ['Mettre x à ' + a + '. Répéter ' + k + ' fois : ajouter ' + p + ' à x. Combien vaut x à la fin ?', [String(a + k * p)], a + ' + ' + k + ' × ' + p + ' = ' + (a + k * p) + '.']; }]
   ];

@@ -77,7 +77,7 @@ const AIDES = {
   fiche: 'Lis l’essentiel, puis l’exemple. Le piège est l’erreur la plus fréquente à éviter.',
   exos: 'Essaie d’abord sans l’indice. Pour les réponses rédigées, la grille te dit quoi améliorer.',
   erreurs: 'Tes questions ratées reviennent le lendemain, puis 3 jours et 7 jours après. Elles partent quand tu les réussis.',
-  automatismes: 'Des calculs rapides, sans calculatrice, comme dans la première partie de l’épreuve de maths.',
+  automatismes: 'Des calculs rapides, de tête ou au brouillon, comme dans la première partie de l’épreuve de maths, où la calculatrice est interdite. Dans les autres séries de maths, tu as une calculatrice quand il en faut une.',
   intensif: 'Chaque bonne réponse d’une mission ajoute une brique à ta tour. Une mission mélange calculs rapides et chapitres fragiles.',
   schemas: 'Choisis un dessin. Il montre seulement les chapitres que tu as cochés.',
   schema: 'Choisis la légende du numéro en couleur. Tu peux toucher un autre numéro sur le dessin.',

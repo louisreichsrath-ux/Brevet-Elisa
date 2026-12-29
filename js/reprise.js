@@ -2,7 +2,7 @@
    Elles sont gardées sur l'appareil, à part des progrès (qui, eux, sont enregistrés à chaque réponse). */
 const CLE_P = CLE + '-pauses', MAXP = 6, VIEP = 30 * 864e5;
 let PAUSES = { series: [], exos: {}, sch: {}, jeu: {} };
-const exoEntame = x => !!(x && (x.i > 0 || x.r || (x.v || '').trim())), schEntame = z => !!z && (Object.keys(z.ok).length + Object.keys(z.err).length > 0) && Object.keys(z.ok).length < SCHEMAS[z.n][4].length, jeuEntame = j => !!j && !j.fini && !j.vu && j.r == null && !j.n?.includes(j.but) && (j.serie > 0 || j.o?.length > 0 || j.hist?.length > 0);
+const exoEntame = x => !!(x && (x.i > 0 || x.r || ((x.v || '') + (x.br || '')).trim())), schEntame = z => !!z && (Object.keys(z.ok).length + Object.keys(z.err).length > 0) && Object.keys(z.ok).length < SCHEMAS[z.n][4].length, jeuEntame = j => !!j && !j.fini && !j.vu && j.r == null && !j.n?.includes(j.but) && (j.serie > 0 || j.o?.length > 0 || j.hist?.length > 0);
 /* L'ordre des questions suivantes est fixé au moment de la pause, pour pouvoir le garder. */
 function figer(q) { if (q.suite) return; const max = q.total ? q.total - q.i : 40, orig = q.next, l = []; while (l.length < max) { const it = orig(); if (!it) break; l.push(it); } q.suite = l; q.next = () => q.suite.shift() || (q.total ? null : orig?.() || null); }
 function pauser() { /* la série affichée passe en pause si au moins une réponse a été donnée */
@@ -54,4 +54,4 @@ A.serie = e => { const q = PAUSES.series[+e.dataset.k || 0]; if (q) reprendreSer
 A.pstop = e => { const { q, k } = e.dataset; if (q === 'series') PAUSES.series.splice(+k, 1); else if (q === 'seance') { S.seance = null; save(); } else { delete PAUSES[q][k]; if (q === 'exos') X = null; } garderPauses(); rendu(true); };
 A.reprex = e => { S.exam[e.dataset.k].pause = 0; save(); aller('epreuve/' + e.dataset.k); };
 /* Le texte commencé dans un exercice est gardé lui aussi. */
-document.addEventListener('input', e => { if (!X || !e.target.matches('#txt,form[data-act=exo] #rep')) return; if (X.r) X.r.v = e.target.value; else X.v = e.target.value; X.le = Date.now(); });
+document.addEventListener('input', e => { if (e.target.id === 'br') { if (location.hash.startsWith('#/exos/')) { if (X) { X.br = e.target.value; X.le = Date.now(); } } else if (Q?.it) Q.it.br = e.target.value; return; } if (!X || !e.target.matches('#txt,form[data-act=exo] #rep')) return; if (X.r) X.r.v = e.target.value; else X.v = e.target.value; X.le = Date.now(); });
